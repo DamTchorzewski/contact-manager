@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:4.0
+KIND:individual
+FN:Tom Baker
+N:Baker;Tom;;;
+TEL;VALUE=uri;TYPE=work,voice:tel:+442079460123
+EMAIL;TYPE=home:tom@example.co.uk
+BDAY:--0229
+URL;TYPE=x-github:https://github.com/tombaker
+PHOTO:data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGM4Y6wERwzEcQDggxIR2+rIJAAAAABJRU5ErkJggg==
+END:VCARD
