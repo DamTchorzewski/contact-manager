@@ -18,6 +18,16 @@ export function App() {
     });
     // contacts deleted more than 30 days ago leave the trash for good
     void purgeTrash();
+    // birthday notifications are checked when the app opens and whenever it comes back to the front
+    const remind = () => {
+      if (document.visibilityState === "visible")
+        void import("@/features/birthdays/reminders").then((m) => m.checkBirthdayReminders());
+    };
+    remind();
+    document.addEventListener("visibilitychange", remind);
+    return () => {
+      document.removeEventListener("visibilitychange", remind);
+    };
   }, []);
 
   return (

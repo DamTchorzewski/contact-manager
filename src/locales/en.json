@@ -45,7 +45,34 @@
   "birthdays": {
     "title": "Birthdays",
     "emptyTitle": "No birthdays yet",
-    "emptyBody": "Add a birthday to a contact and it shows up here, with a reminder before the day."
+    "emptyBody": "Add a birthday to a contact and it shows up here, with an optional reminder.",
+    "widgetTitle": "Birthdays coming up",
+    "seeAll": "All birthdays",
+    "bucket": {
+      "today": "Today",
+      "week": "This week",
+      "month": "This month",
+      "later": "Later this year"
+    },
+    "turns_one": "turns {{count}}",
+    "turns_other": "turns {{count}}",
+    "todayShort": "Today",
+    "inDays_one": "tomorrow",
+    "inDays_other": "in {{count}} days",
+    "ics": "Add to my calendar (.ics)",
+    "eventTitle": "Birthday: {{name}}",
+    "remindersTitle": "Reminders",
+    "remindersBody": "In this app, upcoming birthdays always show above your contacts. You can also get a system notification when the app is open on the day; it is made on this device and nothing is sent anywhere.",
+    "notify": "Notify me about birthdays",
+    "notSupported": "This browser cannot show notifications.",
+    "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings to turn this on.",
+    "daysBefore": "Remind me",
+    "onTheDay": "On the day only",
+    "daysBeforeN_one": "Also {{count}} day before",
+    "daysBeforeN_other": "Also {{count}} days before",
+    "notifyToday": "{{name}} has a birthday today",
+    "notifySoon_one": "{{name}} has a birthday tomorrow",
+    "notifySoon_other": "{{name}} has a birthday in {{count}} days"
   },
   "settings": {
     "title": "Settings",

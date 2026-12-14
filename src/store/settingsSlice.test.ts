@@ -7,7 +7,14 @@ describe("settingsSlice", () => {
   it("marks the settings loaded", () => {
     const state = reduce(
       initialSettings,
-      settingsLoaded({ theme: "dark", language: "pl", region: "PL", nameOrder: "lastFirst" }),
+      settingsLoaded({
+        theme: "dark",
+        language: "pl",
+        region: "PL",
+        nameOrder: "lastFirst",
+        birthdayNotifications: false,
+        remindDaysBefore: 1,
+      }),
     );
     expect(state).toMatchObject({ theme: "dark", language: "pl", loaded: true });
   });

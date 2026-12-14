@@ -12,5 +12,11 @@ settings page says the same in one line.
 - **Signed in (optional, from M6):** the user's own contacts, groups and photos are synced to Firebase (Google) under
   their account, readable only by that account (Firestore security rules). Signing out asks whether to keep the local
   copy.
+- **Birthday notifications** are made by the browser on this device, only after the user allows them; nothing is
+  sent to a push service.
+- **Links that leave the app:** "Open in Google Maps" and "Open in OpenStreetMap" open the address on that site in a
+  new tab, only when clicked. The QR code is drawn in the browser.
+- **Files:** imports are read and exports written in the browser; no file is uploaded.
 - **Third parties:** none while signed out. Fonts and icons are self-hosted.
-- **Deleting:** delete contacts in the app, or clear the site's data in the browser.
+- **Deleting:** a deleted contact waits 30 days in the trash, then it is removed for good (or at once with "Delete
+  for good"); clearing the site's data in the browser removes everything.

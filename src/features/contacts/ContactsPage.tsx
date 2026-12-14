@@ -17,6 +17,7 @@ import { addSampleContacts } from "@/db/sample";
 import { tintClass } from "@/components/tints";
 import { sectionByLetter } from "@/domain/contactList";
 import { createSearch } from "@/domain/search";
+import { BirthdayWidget } from "@/features/birthdays/BirthdayWidget";
 import { useGroups } from "@/features/groups/useGroups";
 import { cn } from "@/lib/cn";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -92,6 +93,7 @@ export function ContactsPage() {
       ) : (
         <div className="flex max-w-3xl gap-2 sm:gap-6">
           <div className="min-w-0 flex-1">
+            {results ? null : <BirthdayWidget />}
             <div className="relative mb-3">
               <Search
                 aria-hidden="true"
