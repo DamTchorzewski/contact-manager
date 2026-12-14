@@ -14,6 +14,8 @@ describe("settings", () => {
       language: "en",
       region: "PL",
       nameOrder: "firstLast",
+      birthdayNotifications: false,
+      remindDaysBefore: 1,
     });
   });
 
