@@ -6,6 +6,7 @@ export const ROUTES = [
   "/contacts/new",
   "/groups",
   "/trash",
+  "/exchange",
   "/birthdays",
   "/settings",
   "/does-not-exist",

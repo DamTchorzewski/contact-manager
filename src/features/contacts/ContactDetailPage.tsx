@@ -23,6 +23,7 @@ import { addressLine, googleMapsUrl, openStreetMapUrl } from "@/domain/maps";
 import { countryOf, flagOf, formatPhone, telHref } from "@/domain/phone";
 import { socialLink } from "@/domain/social";
 import { GroupChip } from "@/features/groups/GroupChip";
+import { QrButton } from "@/features/exchange/QrButton";
 import { useGroups } from "@/features/groups/useGroups";
 import { safeHttpUrl } from "@/lib/url";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -91,6 +92,7 @@ export function ContactDetailPage() {
           />
           {t("contacts.favorite")}
         </Button>
+        <QrButton id={contact.id} name={displayName(contact)} />
         <Button
           variant="danger"
           onClick={() => {

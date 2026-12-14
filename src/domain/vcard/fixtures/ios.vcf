@@ -1,0 +1,21 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Wiśniewska;Małgorzata;;;
+FN:Małgorzata Wiśniewska
+ORG:Studio Lumen;Design
+TITLE:Product designer
+item1.TEL;type=CELL;type=VOICE;type=pref:+48 512 345 678
+item2.TEL:22 555 01 02
+item2.X-ABLabel:_$!<Work>!$_
+item3.TEL:+48 600 000 111
+item3.X-ABLabel:Grandma's
+item4.EMAIL;type=INTERNET;type=HOME;type=pref:gosia@example.com
+item5.ADR;type=HOME;type=pref:;;ul. Prosta 12;Warszawa;;00-850;Polska
+item5.X-ABADR:pl
+item6.URL;type=pref:https://lumen.example.com
+X-SOCIALPROFILE;type=linkedin;x-user=gosia:https://www.linkedin.com/in/gosia
+BDAY;VALUE=date:1604-03-14
+NOTE:Met at the conference\, 2024.\nLikes tea.
+X-ABRELATEDNAMES;type=pref:Jan
+END:VCARD
