@@ -78,6 +78,25 @@ Every requirement the owner listed, and the milestone that delivers it.
 | Offline and sync | optional sign-in (Firebase Auth: Google, e-mail), device sync, last write wins, sync indicator | M6        |
 | Offline and sync | PWA install, PL/EN, light/dark                                                                 | M0        |
 
+## Review against the standards (2026-12-14)
+
+A pass over every file of `reops/standards`, the repository, its history and the owner's feature list. What was
+missing, and where it is handled:
+
+| Gap                                                                                                                                                                    | Where it is handled                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| owner features not in the first plan: QR code, map links, live phone format with a flag, socials, 30-day trash, birthday widget with Web Notifications, sync indicator | added to the scope and the checklist above (M2, M3, M5, M6)                                                                          |
+| the repository is public while `open-source.md` keeps a product private until `v1.0.0`                                                                                 | owner decision, listed in Owner steps; nothing changed                                                                               |
+| the old history holds `node_modules/`, `dist/` and `assets/` builds of the course app (no keys found)                                                                  | left as is (no rewrite of a public history); `gitleaks detect` again before the launch (M7)                                          |
+| `main` still has the old course code: Dependabot reports about 109 alerts there                                                                                        | they go away with the first release PR into `main` (owner word)                                                                      |
+| the sync needs the public Firebase web config                                                                                                                          | M6: `VITE_FIREBASE_*` names, empty, in `.env.example`, a row each in `docs/deployment.md`, repository variables on GitHub (`env.md`) |
+| `connect-src` of the CSP has to name the Auth and Firestore hosts                                                                                                      | M6, one host per service (`security.md`)                                                                                             |
+| a one-app repository names its address `APP_URL` (`env.md`), this one uses `SITE_URL`                                                                                  | M7: rename in the code, `.env.example`, the workflows and GitHub in one change                                                       |
+| error tracking for an application with users (`testing.md`) against no telemetry by default (`open-source.md`)                                                         | the open-source rule wins: no error tracking; written as a departure in the README (M7)                                              |
+| Lighthouse mobile ≥ 95 and the rest 100 (`performance.md`)                                                                                                             | M7 launch check                                                                                                                      |
+| dialogs trap and return focus (`accessibility.md`)                                                                                                                     | native `<dialog>` with `showModal()` for the cropper, QR and merge; confirmations via the browser                                    |
+| launch steps: labels, Discussions, CodeQL, Private vulnerability reporting, social preview, hero GIF                                                                   | M7 and the owner steps in `docs/repository.md`                                                                                       |
+
 ## Architecture
 
 ```
