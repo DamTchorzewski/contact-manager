@@ -2,6 +2,7 @@ import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
 import { renormalizePhones } from "@/db/contacts";
 import { saveSetting, type Settings } from "@/db/settings";
 import { settingChanged, settingsSlice } from "./settingsSlice";
+import { syncSlice } from "./syncSlice";
 import { uiSlice } from "./uiSlice";
 
 /** Side effects of UI actions (persisting a setting) live here, so the reducers stay pure. */
@@ -20,7 +21,7 @@ listener.startListening({
 
 export function makeStore() {
   return configureStore({
-    reducer: { settings: settingsSlice.reducer, ui: uiSlice.reducer },
+    reducer: { settings: settingsSlice.reducer, ui: uiSlice.reducer, sync: syncSlice.reducer },
     middleware: (getDefault) => getDefault().prepend(listener.middleware),
   });
 }

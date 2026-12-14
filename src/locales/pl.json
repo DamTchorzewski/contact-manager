@@ -359,5 +359,34 @@
     "merged_few": "Połączono {{count}} kontakty w jeden.",
     "merged_many": "Połączono {{count}} kontaktów w jeden.",
     "merged_other": "Połączono {{count}} kontaktu w jeden."
+  },
+  "sync": {
+    "title": "Synchronizacja między urządzeniami",
+    "notConfigured": "Synchronizacja nie jest włączona w tej kopii aplikacji. Wszystko działa na tym urządzeniu; kontakty przeniesiesz przez Import i eksport.",
+    "body": "Opcjonalnie: zaloguj się, żeby mieć te same kontakty na telefonie i komputerze. Bez logowania nic nie wychodzi z tej przeglądarki.",
+    "google": "Zaloguj się przez Google",
+    "email": "Albo dostań link do logowania e-mailem",
+    "sendLink": "Wyślij mi link",
+    "linkSent": "Sprawdź pocztę i otwórz link na tym urządzeniu, żeby dokończyć logowanie.",
+    "privacy": "Po zalogowaniu kontakty, grupy i zdjęcia są przechowywane w Twoim miejscu w Firebase (Google) i tylko Twoje konto może je czytać.",
+    "signedInAs": "Zalogowano jako {{email}}.",
+    "now": "Synchronizuj teraz",
+    "signOut": "Wyloguj",
+    "keepConfirm": "Zostawić kontakty na tym urządzeniu po wylogowaniu? Wybierz Anuluj, żeby usunąć je z tego urządzenia (zostaną na Twoim koncie).",
+    "failed": "Nie udało się. Sprawdź połączenie i spróbuj ponownie.",
+    "status": {
+      "starting": "Łączenie…",
+      "syncing": "Synchronizacja…",
+      "synced": "Wszystkie zmiany są zsynchronizowane.",
+      "error": "Część zmian nie jest jeszcze zsynchronizowana; są bezpieczne na tym urządzeniu i zostaną wysłane później.",
+      "off": ""
+    },
+    "indicator": {
+      "offline": "Offline · zapisane tutaj",
+      "local": "Tylko na tym urządzeniu",
+      "syncing": "Synchronizacja…",
+      "synced": "Zsynchronizowano",
+      "error": "Nie zsynchronizowano"
+    }
   }
 }

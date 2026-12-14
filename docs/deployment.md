@@ -23,16 +23,22 @@ How Contact Manager is released and hosted. The repository settings that go with
 
 Firebase Hosting (Spark plan), `contact-manager.damreboot.pl`, serving `dist/`. `firebase.json` sets the security
 headers, caching (`/assets/**` for a year, HTML `no-cache`) and the SPA rewrite. By hand:
-`pnpm deploy:firebase [<project>]` builds, deploys and runs the health check.
+`pnpm deploy:firebase [<project>]` builds, deploys Hosting and the Firestore rules (`firestore.rules`) and runs the
+health check.
 
 **Rollback:** Firebase console → Hosting → release history → roll back (instant).
 
 ## Variables and secrets
 
-Until M6 the app reads no variable; only the scripts do. M6 adds the public Firebase web config of the sync.
+The app reads only the public Firebase web config of the optional sync (built into the bundle on purpose; the
+security rules protect the data); the rest is read by the scripts.
 
-| Name                       | Kind     | Where                      | Required  | Empty means                                       |
-| -------------------------- | -------- | -------------------------- | --------- | ------------------------------------------------- |
-| `SITE_URL`                 | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`            |
-| `FIREBASE_PROJECT`         | variable | `production`, `.env.local` | deploy    | the deploy stops with a message                   |
-| `FIREBASE_SERVICE_ACCOUNT` | secret   | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`) |
+| Name                        | Kind     | Where                      | Required  | Empty means                                                               |
+| --------------------------- | -------- | -------------------------- | --------- | ------------------------------------------------------------------------- |
+| `SITE_URL`                  | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`                                    |
+| `FIREBASE_PROJECT`          | variable | `production`, `.env.local` | deploy    | the deploy stops with a message                                           |
+| `FIREBASE_SERVICE_ACCOUNT`  | secret   | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`)                         |
+| `VITE_FIREBASE_API_KEY`     | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
+| `VITE_FIREBASE_APP_ID`      | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
+| `VITE_FIREBASE_PROJECT_ID`  | variable | repository, `.env.local`   | no        | sync is off; mirror of `FIREBASE_PROJECT` (Vite reads `VITE_` names only) |
+| `VITE_FIREBASE_AUTH_DOMAIN` | variable | repository, `.env.local`   | no        | the app's own address (Firebase Hosting serves `/__/auth`)                |

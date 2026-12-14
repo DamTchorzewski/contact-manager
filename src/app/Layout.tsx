@@ -2,6 +2,7 @@ import { Cake, Settings, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router";
 import { Toaster } from "@/components/Toaster";
+import { SyncIndicator } from "@/features/sync/SyncIndicator";
 import { cn } from "@/lib/cn";
 import { UpdatePrompt } from "./UpdatePrompt";
 
@@ -25,6 +26,7 @@ export function Layout() {
       <aside className="hidden border-r border-line bg-sunken/40 md:block">
         <div className="sticky top-0 flex h-dvh flex-col gap-8 p-5">
           <Wordmark />
+          <SyncIndicator className="w-fit" />
           <nav aria-label={t("app.nav")}>
             <ul className="flex flex-col gap-1">
               {links.map(({ to, key, Icon }) => (
@@ -51,8 +53,9 @@ export function Layout() {
       </aside>
 
       <div className="flex min-h-dvh flex-col">
-        <header className="flex items-center border-b border-line px-4 py-3 md:hidden">
+        <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3 md:hidden">
           <Wordmark />
+          <SyncIndicator />
         </header>
         <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 pb-28 sm:px-8 md:pb-10">
           <Outlet />

@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { RouterProvider } from "react-router";
 import { loadSettings } from "@/db/settings";
 import { purgeTrash } from "@/db/trash";
+import { SYNC_FLAG, syncConfigured } from "@/features/sync/config";
 import { applyTheme } from "@/lib/theme";
 import { store } from "@/store";
 import { settingsLoaded } from "@/store/settingsSlice";
@@ -18,6 +19,13 @@ export function App() {
     });
     // contacts deleted more than 30 days ago leave the trash for good
     void purgeTrash();
+    // the Firebase chunk loads only for a user who turned sync on here, or who opens an e-mail sign-in link
+    if (
+      syncConfigured() &&
+      (localStorage.getItem(SYNC_FLAG) === "1" || location.search.includes("oobCode="))
+    ) {
+      void import("@/features/sync/service").then((s) => s.startSync());
+    }
     // birthday notifications are checked when the app opens and whenever it comes back to the front
     const remind = () => {
       if (document.visibilityState === "visible")

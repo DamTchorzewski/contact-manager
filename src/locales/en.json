@@ -319,5 +319,34 @@
     "merge_other": "Merge {{count}} contacts into one",
     "merged_one": "{{count}} contact merged.",
     "merged_other": "{{count}} contacts merged into one."
+  },
+  "sync": {
+    "title": "Sync between devices",
+    "notConfigured": "Sync between devices is not set up on this copy of the app. Everything works on this device; use Import and export to move contacts.",
+    "body": "Optional: sign in to keep the same contacts on your phone and computer. Without signing in, nothing leaves this browser.",
+    "google": "Sign in with Google",
+    "email": "Or get a sign-in link by e-mail",
+    "sendLink": "Send me a link",
+    "linkSent": "Check your e-mail and open the link on this device to finish signing in.",
+    "privacy": "When you sign in, your contacts, groups and photos are stored in your own space on Firebase (Google), readable only by your account.",
+    "signedInAs": "Signed in as {{email}}.",
+    "now": "Sync now",
+    "signOut": "Sign out",
+    "keepConfirm": "Keep the contacts on this device after signing out? Choose Cancel to remove them from this device (they stay in your account).",
+    "failed": "That did not work. Check the connection and try again.",
+    "status": {
+      "starting": "Connecting…",
+      "syncing": "Syncing…",
+      "synced": "All changes are synced.",
+      "error": "Some changes are not synced yet; they are safe on this device and will be sent later.",
+      "off": ""
+    },
+    "indicator": {
+      "offline": "Offline · saved here",
+      "local": "Only on this device",
+      "syncing": "Syncing…",
+      "synced": "Synced",
+      "error": "Not synced"
+    }
   }
 }

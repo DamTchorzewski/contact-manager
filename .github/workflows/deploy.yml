@@ -14,6 +14,10 @@
 #   variable   FIREBASE_PROJECT          Firebase project ID (console → Project settings)
 # Repository level (Settings → Secrets and variables → Actions):
 #   variable   SITE_URL                  default https://contact-manager.damreboot.pl
+#   variable   VITE_FIREBASE_API_KEY     public web config of the optional sync; empty = sync off in the build
+#   variable   VITE_FIREBASE_APP_ID      public web config of the optional sync
+#   variable   VITE_FIREBASE_PROJECT_ID  mirror of FIREBASE_PROJECT for the browser (Vite reads VITE_ names only)
+#   variable   VITE_FIREBASE_AUTH_DOMAIN optional; empty = the app's own address (Firebase Hosting serves /__/auth)
 # A value must live in one place only: one set in the environment would shadow the repository one.
 # Standard: reops/standards/workflows.md and firebase-hosting.md (global, outside this repo)
 
@@ -64,6 +68,11 @@ jobs:
 
       # postbuild.mjs enforces the size budget and writes the run summary.
       - name: Build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
         run: pnpm build
 
       - name: Upload build
