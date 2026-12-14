@@ -4,6 +4,8 @@ import { expect, type Page } from "@playwright/test";
 export const ROUTES = [
   "/contacts",
   "/contacts/new",
+  "/groups",
+  "/trash",
   "/birthdays",
   "/settings",
   "/does-not-exist",

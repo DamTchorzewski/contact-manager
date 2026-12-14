@@ -1,4 +1,4 @@
-import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/min";
+import { AsYouType, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/min";
 
 /** E.164 normalisation and display of phone numbers (ADR 0005). */
 
@@ -31,4 +31,30 @@ export function digitsOf(text: string): string {
 /** `tel:` link target: E.164 when known, else the typed digits and a leading plus. */
 export function telHref(phone: { raw: string; e164?: string | undefined }): string {
   return `tel:${phone.e164 ?? phone.raw.replace(/[^\d+]/g, "")}`;
+}
+
+/**
+ * Formats a number while it is typed ("600100200" → "600 100 200") and says which country it belongs to, for the
+ * flag next to the field.
+ */
+export function formatAsYouType(raw: string, region: string): { text: string; country?: string } {
+  const typer = new AsYouType(region as CountryCode);
+  const text = typer.input(raw);
+  const country = typer.getCountry() ?? (raw.trim().startsWith("+") ? undefined : region);
+  return country ? { text, country } : { text };
+}
+
+/** The country of a stored or typed number, for the flag. */
+export function countryOf(e164: string | undefined): string | undefined {
+  if (!e164) return undefined;
+  return parsePhoneNumberFromString(e164)?.country;
+}
+
+/** 🇵🇱 for "PL": two regional indicator symbols. */
+export function flagOf(country: string): string {
+  if (!/^[A-Z]{2}$/.test(country)) return "";
+  return String.fromCodePoint(
+    0x1f1e6 + country.charCodeAt(0) - 65,
+    0x1f1e6 + country.charCodeAt(1) - 65,
+  );
 }

@@ -29,6 +29,18 @@ export const routes = [
         }),
       },
       {
+        path: "groups",
+        lazy: async () => ({
+          Component: (await import("@/features/groups/GroupsPage")).GroupsPage,
+        }),
+      },
+      {
+        path: "trash",
+        lazy: async () => ({
+          Component: (await import("@/features/trash/TrashPage")).TrashPage,
+        }),
+      },
+      {
         path: "birthdays",
         lazy: async () => ({
           Component: (await import("@/features/birthdays/BirthdaysPage")).BirthdaysPage,

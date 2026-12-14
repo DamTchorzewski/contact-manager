@@ -18,6 +18,7 @@ export interface Draft {
   emails: { address: string; type: Email["type"] }[];
   addresses: Address[];
   website: string;
+  socials: string[];
   notes: string;
   birthDay: string;
   birthMonth: string;
@@ -39,6 +40,7 @@ export function emptyDraft(): Draft {
     emails: [{ address: "", type: "home" }],
     addresses: [],
     website: "",
+    socials: [],
     notes: "",
     birthDay: "",
     birthMonth: "",
@@ -59,6 +61,7 @@ export function draftFromContact(c: Contact): Draft {
     emails: c.emails.map((e) => ({ ...e })),
     addresses: c.addresses.map((a) => ({ ...a })),
     website: c.website ?? "",
+    socials: [...c.socials],
     notes: c.notes ?? "",
     birthDay: c.birthday ? String(c.birthday.day) : "",
     birthMonth: c.birthday ? String(c.birthday.month) : "",
@@ -94,6 +97,7 @@ export function parseDraft(d: Draft): DraftResult {
       [a.street, a.city, a.postalCode, a.region, a.country].some((v) => v.trim()),
     ),
     website: optional(d.website),
+    socials: d.socials.map((x) => x.trim()).filter(Boolean),
     notes: optional(d.notes),
     birthday: hasBirthday
       ? {

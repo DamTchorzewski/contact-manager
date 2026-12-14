@@ -12,7 +12,9 @@
   "nav": {
     "contacts": "Contacts",
     "birthdays": "Birthdays",
-    "settings": "Settings"
+    "settings": "Settings",
+    "groups": "Groups",
+    "trash": "Trash"
   },
   "contacts": {
     "title": "Contacts",
@@ -29,7 +31,14 @@
     "edit": "Edit",
     "delete": "Delete",
     "deleted_one": "Contact deleted.",
-    "deleted_other": "{{count}} contacts deleted."
+    "deleted_other": "{{count}} contacts deleted.",
+    "search": "Search contacts",
+    "searchPlaceholder": "Name, number, company, e-mail, notes…",
+    "filterByGroup": "Show group",
+    "everyone": "Everyone",
+    "found_one": "{{count}} found",
+    "found_other": "{{count}} found",
+    "results": "Search results"
   },
   "birthdays": {
     "title": "Birthdays",
@@ -105,7 +114,16 @@
     "errorName": "Give a name, a company, a phone or an e-mail.",
     "errorEmail": "This is not an e-mail address.",
     "errorBirthday": "This date does not exist.",
-    "errorInvalid": "This value is not valid."
+    "errorInvalid": "This value is not valid.",
+    "phoneLabel": "Label (optional)",
+    "socials": "Profiles and links",
+    "social": "Profile link",
+    "addSocial": "Add a profile link",
+    "removeSocial": "Remove this link",
+    "groups": "Groups",
+    "noGroups": "No groups yet. Make one below, e.g. Family or Work.",
+    "newGroup": "New group",
+    "addGroup": "Add group"
   },
   "phoneType": {
     "mobile": "Mobile",
@@ -122,5 +140,59 @@
     "home": "Home",
     "work": "Work",
     "other": "Other"
+  },
+  "detail": {
+    "copy": "Copy {{what}}",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy. Select the text and copy it by hand.",
+    "address": "the address",
+    "googleMaps": "Open in Google Maps",
+    "openStreetMap": "Open in OpenStreetMap"
+  },
+  "avatar": {
+    "title": "Photo",
+    "current": "Current photo",
+    "add": "Add a photo",
+    "change": "Change the photo",
+    "remove": "Remove the photo",
+    "hint": "Pick a photo or drop it here. It is cropped to a square and made smaller on this device.",
+    "error": "This file could not be opened as a picture.",
+    "cropTitle": "Crop the photo",
+    "cropHint": "Drag the photo or use the arrow keys to move it; use the slider to zoom.",
+    "cropArea": "Photo crop preview",
+    "zoom": "Zoom",
+    "use": "Use this photo"
+  },
+  "groups": {
+    "title": "Groups",
+    "newName": "Name of a new group",
+    "add": "Add group",
+    "emptyTitle": "No groups yet",
+    "emptyBody": "Groups are tags such as Family, Work or Football. A contact can be in many groups.",
+    "name": "Name",
+    "deleteOf": "Delete the group {{name}}",
+    "color": "Colour",
+    "colors": {
+      "clay": "Clay",
+      "moss": "Moss",
+      "sky": "Sky",
+      "honey": "Honey",
+      "plum": "Plum",
+      "teal": "Teal"
+    }
+  },
+  "trash": {
+    "title": "Trash",
+    "body": "Deleted contacts wait here for {{days}} days, then they are removed for good.",
+    "empty": "Empty the trash",
+    "emptyConfirm_one": "Remove {{count}} contact for good? This cannot be undone.",
+    "emptyConfirm_other": "Remove {{count}} contacts for good? This cannot be undone.",
+    "emptyTitle": "The trash is empty",
+    "emptyBody": "When you delete a contact, it comes here first, so you can bring it back.",
+    "until": "Removed for good on {{date}}",
+    "restore": "Restore",
+    "restoreOf": "Restore {{name}}",
+    "deleteForever": "Delete for good",
+    "deleteOf": "Delete {{name}} for good"
   }
 }

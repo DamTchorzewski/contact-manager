@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { digitsOf, formatPhone, telHref, toE164 } from "./phone";
+import {
+  countryOf,
+  digitsOf,
+  flagOf,
+  formatAsYouType,
+  formatPhone,
+  telHref,
+  toE164,
+} from "./phone";
 
 describe("toE164", () => {
   it("reads the same Polish number in every common spelling", () => {
@@ -30,5 +38,21 @@ describe("formatPhone and telHref", () => {
     expect(telHref({ raw: "600 100 200", e164: "+48600100200" })).toBe("tel:+48600100200");
     expect(telHref({ raw: "(0) 12-34" })).toBe("tel:01234");
     expect(digitsOf("+48 (600) 100-200")).toBe("48600100200");
+  });
+});
+
+describe("live formatting", () => {
+  it("formats while typing and finds the country", () => {
+    expect(formatAsYouType("600100200", "PL")).toEqual({ text: "600 100 200", country: "PL" });
+    expect(formatAsYouType("+33612345678", "PL")).toEqual({
+      text: "+33 6 12 34 56 78",
+      country: "FR",
+    });
+  });
+
+  it("turns a country code into a flag", () => {
+    expect(flagOf("PL")).toBe("🇵🇱");
+    expect(flagOf("x")).toBe("");
+    expect(countryOf("+4930123456")).toBe("DE");
   });
 });
