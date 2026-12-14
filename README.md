@@ -1,0 +1,133 @@
+<h1 align="center">Contact Manager</h1>
+
+<p align="center">
+  An address book that lives in your browser: groups, birthdays, duplicate merge and vCard/CSV import, offline and
+  without an account, with optional sync between devices.
+</p>
+
+<p align="center">
+  <a href="https://github.com/DamTchorzewski/contact-manager/actions/workflows/deploy.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DamTchorzewski/contact-manager/deploy.yml?branch=main&style=flat&label=CI"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=flat">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat">
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat">
+</p>
+
+> **Status:** in development toward `v1.0.0`; see [docs/status.md](docs/status.md). The banner, hero GIF, live demo
+> and release badges arrive with the launch (milestone M7 of [docs/plan.md](docs/plan.md)). This repository was the
+> 2023 course project `Phonebook`; its history is kept.
+
+## About
+
+Contact Manager is a local-first, open-source contact manager. Your contacts are stored in your browser (IndexedDB),
+the app works offline once installed, and nothing is sent anywhere unless you sign in to sync.
+
+- **Local-first**: no account needed; signed out, the app makes no request to any other host.
+- **Installable**: a PWA that works offline and asks before updating itself.
+- **Bilingual**: Polish and English, light and dark theme, WCAG 2.2 AA.
+
+## Tech stack
+
+|         |                                                                               |
+| ------- | ----------------------------------------------------------------------------- |
+| Stack   | React 19, TypeScript 6 (strict), Vite 8, React Router 8                       |
+| State   | Redux Toolkit (UI state only), Dexie + `useLiveQuery` (data)                  |
+| UI      | Tailwind CSS 4, Fraunces and Inter Tight (self-hosted), Lucide icons, i18next |
+| Data    | IndexedDB through Dexie; optional Firebase Auth + Firestore sync (M6)         |
+| Tests   | Vitest, Testing Library, fake-indexeddb, Playwright, axe-core (WCAG 2.2 AA)   |
+| Hosting | Firebase Hosting (static), GitHub Actions                                     |
+
+Code, comments, commits and `docs/` are in English.
+
+## Quick start
+
+```bash
+pnpm install
+pnpm dev            # http://localhost:5173
+```
+
+Requirements: Node 22 (`.nvmrc`), pnpm 11 (`packageManager`).
+
+## Scripts
+
+| Command                | What it does                                                        |
+| ---------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`             | dev server                                                          |
+| `pnpm build`           | typecheck, production build to `dist/`, service worker, size budget |
+| `pnpm preview`         | serves `dist/` with the production headers on port 4186             |
+| `pnpm check`           | format, lint, typecheck, unit tests                                 |
+| `pnpm test`            | unit tests (Vitest)                                                 |
+| `pnpm test:e2e`        | end-to-end tests (Playwright, desktop and mobile, light and dark)   |
+| `pnpm changelog`       | regenerates `CHANGELOG.md` from the commits (git-cliff)             |
+| `pnpm deploy:firebase` | builds, deploys to Firebase Hosting, runs `pnpm health`             |
+| `pnpm health`          | read-only check of the live demo (headers, caching, TLS)            |
+
+## Configuration
+
+The app reads no environment variable yet. The deploy and health scripts read `SITE_URL` and `FIREBASE_PROJECT`; see
+[.env.example](.env.example) and [docs/deployment.md](docs/deployment.md).
+
+## Structure
+
+```
+src/
+  app/          ★ router, layout, i18n, update prompt
+  components/   shared UI
+  features/     ★ one folder per feature (contacts, birthdays, settings, …)
+  domain/       ★ framework-free logic: the contact model and its rules
+  db/           Dexie schema and repositories
+  store/        Redux Toolkit slices and middleware
+  locales/      ★ en.json, pl.json
+  styles/       ★ main.css: tokens for light and dark
+tests/e2e/      Playwright specs
+scripts/        build, deploy, health, icons and release scripts
+docs/           documentation and ADRs
+```
+
+## Architecture
+
+The data lives in IndexedDB (Dexie) and is read with live queries; Redux Toolkit holds only UI state; the optional
+sync is a separate service between Dexie and Firestore. See [docs/architecture.md](docs/architecture.md) and the
+decision records in [docs/adr/](docs/adr/).
+
+## Branches and workflows
+
+Work happens on `<type>/<topic>` branches merged into `develop` by pull request, and `develop` is released into
+`main` (`reops/standards/git.md`, `workflows.md`). **Departures from the standards (and why):**
+
+- No cookies and no consent banner, so no `cookies.spec.ts`; every e2e test instead fails on a request to another
+  host, which proves nothing leaves the browser while signed out.
+- A service worker: the app must work offline.
+- The demo is an indexable product demo with sample data, not a preview of a client site (no `SITE_PREVIEW`).
+- The repository is public before `v1.0.0` (it was public before the rebuild); the owner decides.
+
+## Documentation
+
+| File                                    | What it covers                                |
+| --------------------------------------- | --------------------------------------------- |
+| [plan.md](docs/plan.md)                 | roadmap to `v1.0.0`: scope, milestones, risks |
+| [status.md](docs/status.md)             | what works today, per milestone               |
+| [architecture.md](docs/architecture.md) | how the app is built, where state lives       |
+| [adr/](docs/adr/)                       | architecture decision records                 |
+| [decisions.md](docs/decisions.md)       | the ADR index and the other decisions         |
+| [frontend.md](docs/frontend.md)         | tokens, type, layout rules                    |
+| [testing.md](docs/testing.md)           | unit and e2e tests                            |
+| [deployment.md](docs/deployment.md)     | workflows, releases, hosting, variables       |
+| [privacy.md](docs/privacy.md)           | what is stored and sent                       |
+| [repository.md](docs/repository.md)     | GitHub and Firebase settings, owner checklist |
+
+## Contributing
+
+See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md); issues labelled `good first issue` are a good start.
+
+## License
+
+[MIT](LICENSE) © 2023 DamReboot IT Damian Chabracki.
+
+---
+
+<p align="center"><a href="https://damreboot.pl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/company-dark.svg"><img src="docs/images/damreboot/company-light.svg" alt="damreboot.pl: company website" height="36"></picture></a><a href="https://www.linkedin.com/in/damian-tchorzewski-3b2388275/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/linkedin-dark.svg"><img src="docs/images/damreboot/linkedin-light.svg" alt="LinkedIn: let's connect" height="36"></picture></a><a href="mailto:damianchabracki@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/email-dark.svg"><img src="docs/images/damreboot/email-light.svg" alt="E-mail: write to me" height="36"></picture></a></p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/engineered-dark.svg"><img src="docs/images/damreboot/engineered-light.svg" alt="" height="33" align="middle"></picture> Engineered by <b>Damian Chabracki</b> (DamReboot IT)
+</p>
