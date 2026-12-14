@@ -1,0 +1,54 @@
+{
+  "app": {
+    "name": "Contact Manager",
+    "skip": "Przejdź do treści",
+    "nav": "Główna",
+    "offlineReady": "Gotowe do pracy offline.",
+    "updateReady": "Nowa wersja jest gotowa.",
+    "reload": "Aktualizuj",
+    "dismiss": "Zamknij"
+  },
+  "nav": {
+    "contacts": "Kontakty",
+    "birthdays": "Urodziny",
+    "settings": "Ustawienia"
+  },
+  "contacts": {
+    "title": "Kontakty",
+    "emptyTitle": "Twoja książka adresowa jest pusta",
+    "emptyBody": "Dodane kontakty zostają w tej przeglądarce. Nic nie jest nigdzie wysyłane, dopóki nie włączysz synchronizacji."
+  },
+  "birthdays": {
+    "title": "Urodziny",
+    "emptyTitle": "Brak urodzin",
+    "emptyBody": "Dodaj datę urodzin do kontaktu, a pojawi się tutaj razem z przypomnieniem przed tym dniem."
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "appearance": "Wygląd",
+    "theme": "Motyw",
+    "themeSystem": "Systemowy",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "language": "Język",
+    "contacts": "Kontakty",
+    "region": "Domyślny kraj numerów telefonu",
+    "regionHint": "Numery wpisane bez kierunkowego kraju są traktowane jak numery z tego kraju.",
+    "nameOrder": "Pokazuj nazwiska jako",
+    "firstLast": "Imię Nazwisko",
+    "lastFirst": "Nazwisko, Imię",
+    "storage": "Dane na tym urządzeniu",
+    "storagePersisted": "Chronione: przeglądarka nie usunie kontaktów, żeby zwolnić miejsce.",
+    "storageNotPersisted": "Niechronione: przeglądarka może usunąć dane, gdy zabraknie miejsca. Co jakiś czas pobierz kopię zapasową.",
+    "storageAsk": "Poproś o zachowanie danych",
+    "storageUnknown": "Ta przeglądarka nie podaje, czy dane są chronione.",
+    "about": "O aplikacji",
+    "aboutBody": "Otwarte oprogramowanie na licencji MIT. Bez synchronizacji kontakty nigdy nie opuszczają tej przeglądarki.",
+    "version": "Wersja {{version}}"
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "body": "Pod tym adresem nic nie ma.",
+    "back": "Przejdź do kontaktów"
+  }
+}
