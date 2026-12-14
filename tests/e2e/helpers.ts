@@ -7,6 +7,7 @@ export const ROUTES = [
   "/groups",
   "/trash",
   "/exchange",
+  "/duplicates",
   "/birthdays",
   "/settings",
   "/does-not-exist",

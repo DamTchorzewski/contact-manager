@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { MergeUndo } from "@/db/merge";
 
 /** A short message at the bottom of the screen, optionally with an undo (ADR 0003: UI state only). */
 export interface Toast {
@@ -8,6 +9,8 @@ export interface Toast {
   values?: Record<string, string | number>;
   /** Ids of contacts a "delete" removed, restored by Undo. */
   undoDelete?: string[];
+  /** The state before a merge, put back by Undo. */
+  undoMerge?: MergeUndo;
 }
 
 export interface UiState {

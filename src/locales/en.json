@@ -15,7 +15,8 @@
     "settings": "Settings",
     "groups": "Groups",
     "trash": "Trash",
-    "exchange": "Import / export"
+    "exchange": "Import / export",
+    "duplicates": "Duplicates"
   },
   "contacts": {
     "title": "Contacts",
@@ -269,5 +270,27 @@
     "birthday": "Birthday",
     "notes": "Notes",
     "groups": "Groups"
+  },
+  "duplicates": {
+    "title": "Duplicates",
+    "body": "Contacts with the same phone number, the same e-mail or the same full name may be one person saved twice. Compare them and merge them into one: every number, e-mail, address, group and note is kept.",
+    "emptyTitle": "No duplicates found",
+    "emptyBody": "No two contacts share a phone number, an e-mail or a full name.",
+    "groupTitle_one": "{{count}} contact that may be one person",
+    "groupTitle_other": "{{count}} contacts that may be one person",
+    "reason": {
+      "phone": "same phone number",
+      "email": "same e-mail",
+      "name": "same name"
+    },
+    "compare": "Side-by-side comparison",
+    "field": "Field",
+    "kept": "kept after merging",
+    "photo": "Photo {{n}}",
+    "after": "After merging: {{phones}} numbers, {{emails}} e-mails, {{addresses}} addresses. Values you did not pick go to the notes.",
+    "merge_one": "Merge {{count}} contact",
+    "merge_other": "Merge {{count}} contacts into one",
+    "merged_one": "{{count}} contact merged.",
+    "merged_other": "{{count}} contacts merged into one."
   }
 }

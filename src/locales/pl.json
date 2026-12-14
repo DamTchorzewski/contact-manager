@@ -15,7 +15,8 @@
     "settings": "Ustawienia",
     "groups": "Grupy",
     "trash": "Kosz",
-    "exchange": "Import / eksport"
+    "exchange": "Import / eksport",
+    "duplicates": "Duplikaty"
   },
   "contacts": {
     "title": "Kontakty",
@@ -295,5 +296,33 @@
     "birthday": "Urodziny",
     "notes": "Notatki",
     "groups": "Grupy"
+  },
+  "duplicates": {
+    "title": "Duplikaty",
+    "body": "Kontakty z tym samym numerem, tym samym e-mailem albo tym samym imieniem i nazwiskiem mogą być jedną osobą zapisaną dwa razy. Porównaj je i połącz w jeden: każdy numer, e-mail, adres, grupa i notatka zostaje.",
+    "emptyTitle": "Nie znaleziono duplikatów",
+    "emptyBody": "Żadne dwa kontakty nie mają wspólnego numeru, e-maila ani imienia i nazwiska.",
+    "groupTitle_one": "{{count}} kontakt, który może być jedną osobą",
+    "groupTitle_few": "{{count}} kontakty, które mogą być jedną osobą",
+    "groupTitle_many": "{{count}} kontaktów, które mogą być jedną osobą",
+    "groupTitle_other": "{{count}} kontaktu, które mogą być jedną osobą",
+    "reason": {
+      "phone": "ten sam numer",
+      "email": "ten sam e-mail",
+      "name": "to samo imię i nazwisko"
+    },
+    "compare": "Porównanie obok siebie",
+    "field": "Pole",
+    "kept": "zostaje po połączeniu",
+    "photo": "Zdjęcie {{n}}",
+    "after": "Po połączeniu: numery {{phones}}, e-maile {{emails}}, adresy {{addresses}}. Wartości, których nie wybierzesz, trafią do notatek.",
+    "merge_one": "Połącz {{count}} kontakt",
+    "merge_few": "Połącz {{count}} kontakty w jeden",
+    "merge_many": "Połącz {{count}} kontaktów w jeden",
+    "merge_other": "Połącz {{count}} kontaktu w jeden",
+    "merged_one": "Połączono {{count}} kontakt.",
+    "merged_few": "Połączono {{count}} kontakty w jeden.",
+    "merged_many": "Połączono {{count}} kontaktów w jeden.",
+    "merged_other": "Połączono {{count}} kontaktu w jeden."
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { restoreContacts } from "@/db/contacts";
+import { undoMerge } from "@/db/merge";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toastDismissed } from "@/store/uiSlice";
 
@@ -28,14 +29,14 @@ export function Toaster() {
       {toast ? (
         <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-ink p-3 text-paper shadow-lg">
           <p className="flex-1 text-sm">{t(toast.message, toast.values ?? {})}</p>
-          {toast.undoDelete ? (
+          {toast.undoDelete || toast.undoMerge ? (
             <button
               type="button"
               className="rounded-lg px-3 py-1.5 text-sm font-semibold underline underline-offset-2"
               onClick={() => {
-                const ids = toast.undoDelete ?? [];
                 dispatch(toastDismissed(toast.id));
-                void restoreContacts(ids);
+                if (toast.undoMerge) void undoMerge(toast.undoMerge);
+                else void restoreContacts(toast.undoDelete ?? []);
               }}
             >
               {t("app.undo")}

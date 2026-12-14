@@ -1,4 +1,13 @@
-import { ArrowLeftRight, BookUser, Plus, Search, Sparkles, Tags, Trash2 } from "lucide-react";
+import {
+  ArrowLeftRight,
+  BookUser,
+  CopyCheck,
+  Plus,
+  Search,
+  Sparkles,
+  Tags,
+  Trash2,
+} from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ButtonLink } from "@/components/Button";
@@ -53,6 +62,10 @@ export function ContactsPage() {
         <ButtonLink to="/groups" variant="ghost">
           <Tags aria-hidden="true" className="size-4" />
           {t("nav.groups")}
+        </ButtonLink>
+        <ButtonLink to="/duplicates" variant="ghost">
+          <CopyCheck aria-hidden="true" className="size-4" />
+          {t("nav.duplicates")}
         </ButtonLink>
         <ButtonLink to="/exchange" variant="ghost">
           <ArrowLeftRight aria-hidden="true" className="size-4" />
