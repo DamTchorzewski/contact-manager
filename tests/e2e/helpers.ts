@@ -1,7 +1,13 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Every page template of the app. */
-export const ROUTES = ["/contacts", "/birthdays", "/settings", "/does-not-exist"] as const;
+export const ROUTES = [
+  "/contacts",
+  "/contacts/new",
+  "/birthdays",
+  "/settings",
+  "/does-not-exist",
+] as const;
 
 /** Fails the test on any console error or uncaught exception (CSP violations included). */
 export function trackErrors(page: Page): { check: () => void } {

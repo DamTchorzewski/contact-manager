@@ -1,6 +1,7 @@
 import { Cake, Settings, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router";
+import { Toaster } from "@/components/Toaster";
 import { cn } from "@/lib/cn";
 import { UpdatePrompt } from "./UpdatePrompt";
 
@@ -82,6 +83,7 @@ export function Layout() {
         </ul>
       </nav>
       <UpdatePrompt />
+      <Toaster />
     </div>
   );
 }

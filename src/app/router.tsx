@@ -1,18 +1,45 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import { BirthdaysPage } from "@/features/birthdays/BirthdaysPage";
 import { ContactsPage } from "@/features/contacts/ContactsPage";
-import { SettingsPage } from "@/features/settings/SettingsPage";
 import { Layout } from "./Layout";
 import { NotFoundPage } from "./NotFoundPage";
 
+/** The list is the first screen and ships in the entry chunk; every other page is its own lazy chunk. */
 export const routes = [
   {
     element: <Layout />,
     children: [
       { index: true, element: <Navigate to="/contacts" replace /> },
       { path: "contacts", element: <ContactsPage /> },
-      { path: "birthdays", element: <BirthdaysPage /> },
-      { path: "settings", element: <SettingsPage /> },
+      {
+        path: "contacts/new",
+        lazy: async () => ({
+          Component: (await import("@/features/contacts/ContactEditorPage")).ContactEditorPage,
+        }),
+      },
+      {
+        path: "contacts/:id",
+        lazy: async () => ({
+          Component: (await import("@/features/contacts/ContactDetailPage")).ContactDetailPage,
+        }),
+      },
+      {
+        path: "contacts/:id/edit",
+        lazy: async () => ({
+          Component: (await import("@/features/contacts/ContactEditorPage")).ContactEditorPage,
+        }),
+      },
+      {
+        path: "birthdays",
+        lazy: async () => ({
+          Component: (await import("@/features/birthdays/BirthdaysPage")).BirthdaysPage,
+        }),
+      },
+      {
+        path: "settings",
+        lazy: async () => ({
+          Component: (await import("@/features/settings/SettingsPage")).SettingsPage,
+        }),
+      },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

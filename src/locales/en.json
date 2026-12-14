@@ -6,7 +6,8 @@
     "offlineReady": "Ready to work offline.",
     "updateReady": "A new version is ready.",
     "reload": "Update",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "undo": "Undo"
   },
   "nav": {
     "contacts": "Contacts",
@@ -16,7 +17,19 @@
   "contacts": {
     "title": "Contacts",
     "emptyTitle": "Your address book is empty",
-    "emptyBody": "Contacts you add stay in this browser. Nothing is sent anywhere unless you turn on sync."
+    "emptyBody": "Contacts you add stay in this browser. Nothing is sent anywhere unless you turn on sync.",
+    "new": "New contact",
+    "addSample": "Add sample contacts",
+    "count_one": "{{count}} contact",
+    "count_other": "{{count}} contacts",
+    "favorites": "Favourites",
+    "index": "Jump to letter",
+    "favoriteOf": "Favourite: {{name}}",
+    "favorite": "Favourite",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleted_one": "Contact deleted.",
+    "deleted_other": "{{count}} contacts deleted."
   },
   "birthdays": {
     "title": "Birthdays",
@@ -50,5 +63,64 @@
     "title": "Page not found",
     "body": "There is nothing at this address.",
     "back": "Go to contacts"
+  },
+  "editor": {
+    "newTitle": "New contact",
+    "editTitle": "Edit contact",
+    "fixErrors": "Some fields need a fix before saving.",
+    "name": "Name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "company": "Company",
+    "jobTitle": "Job title",
+    "nickname": "Nickname",
+    "phones": "Phone numbers",
+    "phone": "Number",
+    "type": "Type",
+    "addPhone": "Add a number",
+    "removePhone": "Remove this number",
+    "phoneSaved": "Saved as {{number}}",
+    "phoneUnknown": "Not a number we recognise; saved as typed.",
+    "emails": "E-mail addresses",
+    "email": "E-mail",
+    "addEmail": "Add an e-mail",
+    "removeEmail": "Remove this e-mail",
+    "addresses": "Addresses",
+    "street": "Street",
+    "postalCode": "Postal code",
+    "city": "City",
+    "country": "Country",
+    "addAddress": "Add an address",
+    "removeAddress": "Remove this address",
+    "more": "More",
+    "birthday": "Birthday",
+    "day": "Day",
+    "month": "Month",
+    "yearOptional": "Year (optional)",
+    "website": "Website",
+    "notes": "Notes",
+    "favorite": "Add to favourites",
+    "save": "Save",
+    "cancel": "Cancel",
+    "errorName": "Give a name, a company, a phone or an e-mail.",
+    "errorEmail": "This is not an e-mail address.",
+    "errorBirthday": "This date does not exist.",
+    "errorInvalid": "This value is not valid."
+  },
+  "phoneType": {
+    "mobile": "Mobile",
+    "home": "Home",
+    "work": "Work",
+    "other": "Other"
+  },
+  "emailType": {
+    "home": "Personal",
+    "work": "Work",
+    "other": "Other"
+  },
+  "addressType": {
+    "home": "Home",
+    "work": "Work",
+    "other": "Other"
   }
 }
