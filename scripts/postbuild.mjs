@@ -9,9 +9,10 @@ import { gzipSync } from "node:zlib";
 const BUDGET_BYTES = 3 * 1000 * 1000;
 /**
  * The JavaScript the first screen needs (entry chunk), gzipped as Firebase serves it. React, the router, Dexie,
- * Redux Toolkit, i18next and Zod are about 190 kB of it; a feature that is not on the first screen is lazy.
+ * Redux Toolkit, i18next and Zod are about 190 kB, the phone metadata of the list about 35 kB; every page but the
+ * list is a lazy chunk.
  */
-const ENTRY_BUDGET_BYTES = 230 * 1000;
+const ENTRY_BUDGET_BYTES = 260 * 1000;
 
 const files = [];
 const walk = (dir) => {

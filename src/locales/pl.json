@@ -6,7 +6,8 @@
     "offlineReady": "Gotowe do pracy offline.",
     "updateReady": "Nowa wersja jest gotowa.",
     "reload": "Aktualizuj",
-    "dismiss": "Zamknij"
+    "dismiss": "Zamknij",
+    "undo": "Cofnij"
   },
   "nav": {
     "contacts": "Kontakty",
@@ -16,7 +17,23 @@
   "contacts": {
     "title": "Kontakty",
     "emptyTitle": "Twoja książka adresowa jest pusta",
-    "emptyBody": "Dodane kontakty zostają w tej przeglądarce. Nic nie jest nigdzie wysyłane, dopóki nie włączysz synchronizacji."
+    "emptyBody": "Dodane kontakty zostają w tej przeglądarce. Nic nie jest nigdzie wysyłane, dopóki nie włączysz synchronizacji.",
+    "new": "Nowy kontakt",
+    "addSample": "Dodaj przykładowe kontakty",
+    "count_one": "{{count}} kontakt",
+    "count_few": "{{count}} kontakty",
+    "count_many": "{{count}} kontaktów",
+    "count_other": "{{count}} kontaktu",
+    "favorites": "Ulubione",
+    "index": "Przejdź do litery",
+    "favoriteOf": "Ulubiony: {{name}}",
+    "favorite": "Ulubiony",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleted_one": "Usunięto kontakt.",
+    "deleted_few": "Usunięto {{count}} kontakty.",
+    "deleted_many": "Usunięto {{count}} kontaktów.",
+    "deleted_other": "Usunięto {{count}} kontaktu."
   },
   "birthdays": {
     "title": "Urodziny",
@@ -50,5 +67,64 @@
     "title": "Nie ma takiej strony",
     "body": "Pod tym adresem nic nie ma.",
     "back": "Przejdź do kontaktów"
+  },
+  "editor": {
+    "newTitle": "Nowy kontakt",
+    "editTitle": "Edycja kontaktu",
+    "fixErrors": "Popraw zaznaczone pola przed zapisaniem.",
+    "name": "Imię i nazwisko",
+    "firstName": "Imię",
+    "lastName": "Nazwisko",
+    "company": "Firma",
+    "jobTitle": "Stanowisko",
+    "nickname": "Pseudonim",
+    "phones": "Numery telefonu",
+    "phone": "Numer",
+    "type": "Rodzaj",
+    "addPhone": "Dodaj numer",
+    "removePhone": "Usuń ten numer",
+    "phoneSaved": "Zapisany jako {{number}}",
+    "phoneUnknown": "Nie rozpoznajemy tego numeru; zostanie zapisany tak, jak go wpisano.",
+    "emails": "Adresy e-mail",
+    "email": "E-mail",
+    "addEmail": "Dodaj e-mail",
+    "removeEmail": "Usuń ten e-mail",
+    "addresses": "Adresy",
+    "street": "Ulica",
+    "postalCode": "Kod pocztowy",
+    "city": "Miasto",
+    "country": "Kraj",
+    "addAddress": "Dodaj adres",
+    "removeAddress": "Usuń ten adres",
+    "more": "Więcej",
+    "birthday": "Urodziny",
+    "day": "Dzień",
+    "month": "Miesiąc",
+    "yearOptional": "Rok (opcjonalnie)",
+    "website": "Strona WWW",
+    "notes": "Notatki",
+    "favorite": "Dodaj do ulubionych",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "errorName": "Podaj imię, firmę, telefon albo e-mail.",
+    "errorEmail": "To nie jest adres e-mail.",
+    "errorBirthday": "Taka data nie istnieje.",
+    "errorInvalid": "Ta wartość jest niepoprawna."
+  },
+  "phoneType": {
+    "mobile": "Komórkowy",
+    "home": "Domowy",
+    "work": "Służbowy",
+    "other": "Inny"
+  },
+  "emailType": {
+    "home": "Prywatny",
+    "work": "Służbowy",
+    "other": "Inny"
+  },
+  "addressType": {
+    "home": "Domowy",
+    "work": "Służbowy",
+    "other": "Inny"
   }
 }

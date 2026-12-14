@@ -2,6 +2,9 @@
 @import "@fontsource-variable/inter-tight";
 @import "@fontsource-variable/fraunces";
 
+/* `dark:` follows the theme the user picked (data-theme), not only the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Design tokens: docs/frontend.md. Light = a paper index card, dark = the same card under a desk lamp. */
 :root,
 [data-theme="light"] {

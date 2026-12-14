@@ -1,6 +1,8 @@
 import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
+import { renormalizePhones } from "@/db/contacts";
 import { saveSetting, type Settings } from "@/db/settings";
 import { settingChanged, settingsSlice } from "./settingsSlice";
+import { uiSlice } from "./uiSlice";
 
 /** Side effects of UI actions (persisting a setting) live here, so the reducers stay pure. */
 const listener = createListenerMiddleware();
@@ -11,12 +13,14 @@ listener.startListening({
     for (const [key, value] of Object.entries(action.payload) as [keyof Settings, never][]) {
       await saveSetting(key, value);
     }
+    // numbers typed without a country code follow the new default region (ADR 0005)
+    if (action.payload.region) await renormalizePhones(action.payload.region);
   },
 });
 
 export function makeStore() {
   return configureStore({
-    reducer: { settings: settingsSlice.reducer },
+    reducer: { settings: settingsSlice.reducer, ui: uiSlice.reducer },
     middleware: (getDefault) => getDefault().prepend(listener.middleware),
   });
 }
