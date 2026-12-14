@@ -1,13 +1,20 @@
-import { Plus, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { NotFoundPage } from "@/app/NotFoundPage";
 import { Button, ButtonLink } from "@/components/Button";
 import { PageHeader } from "@/components/PageHeader";
+import { Avatar } from "@/components/Avatar";
+import { tintClass } from "@/components/tints";
+import { removeOrphanAvatars, saveAvatar } from "@/db/avatars";
 import { createContact, updateContact } from "@/db/contacts";
+import { createGroup, groupColors } from "@/db/groups";
 import { addressTypes, emailTypes, phoneTypes } from "@/domain/contact";
-import { formatPhone, toE164 } from "@/domain/phone";
+import { countryOf, flagOf, formatAsYouType, formatPhone, toE164 } from "@/domain/phone";
+import { AvatarPicker, type AvatarChoice } from "@/features/avatars/AvatarPicker";
+import { useGroups } from "@/features/groups/useGroups";
+import { regionName } from "@/features/settings/regions";
 import { cn } from "@/lib/cn";
 import { useAppSelector } from "@/store/hooks";
 import { draftFromContact, emptyDraft, parseDraft, type Draft } from "./draft";
@@ -35,6 +42,9 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
   const [draft, setDraft] = useState(initial);
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [saving, setSaving] = useState(false);
+  const [avatar, setAvatar] = useState<AvatarChoice>(
+    initial.avatarId ? { kind: "stored", id: initial.avatarId } : { kind: "none" },
+  );
 
   useEffect(() => {
     const first = Object.keys(errors)[0];
@@ -54,8 +64,8 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
       [key]: d[key].map((row, i) => (i === index ? { ...row, ...patch } : row)),
     }));
   };
-  const removeRow = (key: "phones" | "emails" | "addresses", index: number) => {
-    setDraft((d) => ({ ...d, [key]: d[key].filter((_, i) => i !== index) }));
+  const removeRow = (key: "phones" | "emails" | "addresses" | "socials", index: number) => {
+    setDraft((d) => ({ ...d, [key]: (d[key] as unknown[]).filter((_, i) => i !== index) }));
   };
 
   const submit = async (event: { preventDefault: () => void }) => {
@@ -66,9 +76,17 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
       return;
     }
     setSaving(true);
+    const avatarId =
+      avatar.kind === "new"
+        ? await saveAvatar(avatar.blob)
+        : avatar.kind === "stored"
+          ? avatar.id
+          : undefined;
+    const fields = { ...result.fields, avatarId };
     const saved = id
-      ? await updateContact(id, result.fields, region)
-      : await createContact(result.fields, region);
+      ? await updateContact(id, fields, region)
+      : await createContact(fields, region);
+    if (initial.avatarId && initial.avatarId !== avatarId) await removeOrphanAvatars();
     void navigate(`/contacts/${saved.id}`, { replace: true });
   };
 
@@ -82,6 +100,16 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
           {t("editor.fixErrors")}
         </p>
       ) : null}
+
+      <Fieldset legend={t("avatar.title")}>
+        <AvatarPicker
+          value={avatar}
+          onChange={setAvatar}
+          initialsNode={
+            <Avatar id={id ?? "new"} contact={{ ...draft, avatarId: undefined }} size="lg" />
+          }
+        />
+      </Fieldset>
 
       <Fieldset legend={t("editor.name")}>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -142,6 +170,7 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
       <Fieldset legend={t("editor.phones")}>
         {draft.phones.map((phone, i) => {
           const e164 = phone.raw.trim() ? toE164(phone.raw, region) : undefined;
+          const country = countryOf(e164) ?? formatAsYouType(phone.raw, region).country;
           const hint = !phone.raw.trim()
             ? undefined
             : e164
@@ -159,7 +188,23 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
                 options={phoneTypes.map((v) => [v, t(`phoneType.${v}`)])}
                 onChange={(type) => setRow("phones", i, { type })}
               />
-              <Field label={t("editor.phone")} hint={hint} className="flex-1">
+              <Field
+                label={t("editor.phone")}
+                hint={hint}
+                className="min-w-48 flex-1"
+                prefix={
+                  phone.raw.trim() && country ? (
+                    <span
+                      role="img"
+                      aria-label={regionName(country, document.documentElement.lang)}
+                      title={regionName(country, document.documentElement.lang)}
+                      className="text-lg leading-none"
+                    >
+                      {flagOf(country)}
+                    </span>
+                  ) : null
+                }
+              >
                 {(p) => (
                   <input
                     {...p}
@@ -167,7 +212,25 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
                     inputMode="tel"
                     autoComplete="off"
                     value={phone.raw}
-                    onChange={(e) => setRow("phones", i, { raw: e.target.value })}
+                    onChange={(e) => {
+                      const el = e.target;
+                      const typing =
+                        el.value.length > phone.raw.length && el.selectionStart === el.value.length;
+                      // format only while typing at the end, so a deletion or a mid-number edit is never fought
+                      const raw = typing ? formatAsYouType(el.value, region).text : el.value;
+                      setRow("phones", i, { raw });
+                    }}
+                  />
+                )}
+              </Field>
+              <Field label={t("editor.phoneLabel")} className="w-36">
+                {(p) => (
+                  <input
+                    {...p}
+                    autoComplete="off"
+                    placeholder={t(`phoneType.${phone.type}`)}
+                    value={phone.label}
+                    onChange={(e) => setRow("phones", i, { label: e.target.value })}
                   />
                 )}
               </Field>
@@ -278,6 +341,40 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
         </AddButton>
       </Fieldset>
 
+      <Fieldset legend={t("editor.socials")}>
+        {draft.socials.map((link, i) => (
+          <Row
+            key={i}
+            onRemove={() => removeRow("socials", i)}
+            removeLabel={t("editor.removeSocial")}
+          >
+            <Field label={t("editor.social")} className="flex-1">
+              {(p) => (
+                <input
+                  {...p}
+                  type="url"
+                  inputMode="url"
+                  autoComplete="off"
+                  placeholder="linkedin.com/in/…"
+                  value={link}
+                  onChange={(e) =>
+                    set(
+                      "socials",
+                      draft.socials.map((x, j) => (j === i ? e.target.value : x)),
+                    )
+                  }
+                />
+              )}
+            </Field>
+          </Row>
+        ))}
+        <AddButton onClick={() => set("socials", [...draft.socials, ""])}>
+          {t("editor.addSocial")}
+        </AddButton>
+      </Fieldset>
+
+      <GroupPicker value={draft.groupIds} onChange={(groupIds) => set("groupIds", groupIds)} />
+
       <Fieldset legend={t("editor.more")}>
         <fieldset
           data-field="birthday"
@@ -384,10 +481,12 @@ interface FieldProps {
   error?: string | undefined;
   hint?: string | undefined;
   className?: string;
+  /** Shown inside the field on the left (the flag of a number). */
+  prefix?: ReactNode;
   children: (props: ComponentProps<"input"> & ComponentProps<"textarea">) => ReactNode;
 }
 
-function Field({ label, error, hint, className, children }: FieldProps) {
+function Field({ label, error, hint, className, prefix, children }: FieldProps) {
   const id = useId();
   const describedBy = [error ? `${id}-error` : "", hint ? `${id}-hint` : ""]
     .filter(Boolean)
@@ -397,12 +496,19 @@ function Field({ label, error, hint, className, children }: FieldProps) {
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
-      {children({
-        id,
-        className: inputClass,
-        "aria-invalid": error ? true : undefined,
-        "aria-describedby": describedBy || undefined,
-      })}
+      <div className="relative">
+        {prefix ? (
+          <span className="pointer-events-none absolute inset-y-0 left-3 grid place-items-center">
+            {prefix}
+          </span>
+        ) : null}
+        {children({
+          id,
+          className: cn(inputClass, prefix ? "pl-10" : undefined),
+          "aria-invalid": error ? true : undefined,
+          "aria-describedby": describedBy || undefined,
+        })}
+      </div>
       {hint ? (
         <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
@@ -491,5 +597,80 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
       <Plus aria-hidden="true" className="size-4" />
       {children}
     </Button>
+  );
+}
+
+/** Tags of the contact: tick existing groups or make a new one on the spot. */
+function GroupPicker({
+  value,
+  onChange,
+}: {
+  value: string[];
+  onChange: (groupIds: string[]) => void;
+}) {
+  const { t } = useTranslation();
+  const groups = useGroups() ?? [];
+  const [name, setName] = useState("");
+  const inputId = useId();
+
+  const add = async () => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const existing = groups.find((g) => g.name.toLowerCase() === trimmed.toLowerCase());
+    const group =
+      existing ?? (await createGroup(trimmed, groupColors[groups.length % groupColors.length]));
+    if (!value.includes(group.id)) onChange([...value, group.id]);
+    setName("");
+  };
+
+  return (
+    <Fieldset legend={t("editor.groups")}>
+      {groups.length ? (
+        <ul className="flex flex-wrap gap-2">
+          {groups.map((g) => {
+            const on = value.includes(g.id);
+            return (
+              <li key={g.id}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => onChange(on ? value.filter((x) => x !== g.id) : [...value, g.id])}
+                  className={cn(
+                    "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold",
+                    on ? cn(tintClass(g.color), "border-transparent") : "border-line text-muted",
+                  )}
+                >
+                  {on ? <Check aria-hidden="true" className="size-3.5" /> : null}
+                  {g.name}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted">{t("editor.noGroups")}</p>
+      )}
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="grid gap-1">
+          <label htmlFor={inputId} className="text-sm font-medium">
+            {t("editor.newGroup")}
+          </label>
+          <input
+            id={inputId}
+            className={inputClass}
+            value={name}
+            maxLength={60}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                void add();
+              }
+            }}
+          />
+        </div>
+        <AddButton onClick={() => void add()}>{t("editor.addGroup")}</AddButton>
+      </div>
+    </Fieldset>
   );
 }

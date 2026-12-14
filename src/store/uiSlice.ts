@@ -12,9 +12,13 @@ export interface Toast {
 
 export interface UiState {
   toast: Toast | null;
+  /** The search box of the contact list. */
+  query: string;
+  /** Show only this group (null = everyone). */
+  groupId: string | null;
 }
 
-const initialState: UiState = { toast: null };
+const initialState: UiState = { toast: null, query: "", groupId: null };
 let nextId = 1;
 
 export const uiSlice = createSlice({
@@ -32,7 +36,13 @@ export const uiSlice = createSlice({
     toastDismissed(state, action: PayloadAction<number | undefined>) {
       if (action.payload === undefined || state.toast?.id === action.payload) state.toast = null;
     },
+    queryChanged(state, action: PayloadAction<string>) {
+      state.query = action.payload;
+    },
+    groupFilterChanged(state, action: PayloadAction<string | null>) {
+      state.groupId = action.payload;
+    },
   },
 });
 
-export const { toastShown, toastDismissed } = uiSlice.actions;
+export const { toastShown, toastDismissed, queryChanged, groupFilterChanged } = uiSlice.actions;

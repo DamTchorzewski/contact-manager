@@ -12,7 +12,9 @@
   "nav": {
     "contacts": "Kontakty",
     "birthdays": "Urodziny",
-    "settings": "Ustawienia"
+    "settings": "Ustawienia",
+    "groups": "Grupy",
+    "trash": "Kosz"
   },
   "contacts": {
     "title": "Kontakty",
@@ -33,7 +35,16 @@
     "deleted_one": "Usunięto kontakt.",
     "deleted_few": "Usunięto {{count}} kontakty.",
     "deleted_many": "Usunięto {{count}} kontaktów.",
-    "deleted_other": "Usunięto {{count}} kontaktu."
+    "deleted_other": "Usunięto {{count}} kontaktu.",
+    "search": "Szukaj kontaktów",
+    "searchPlaceholder": "Imię, numer, firma, e-mail, notatki…",
+    "filterByGroup": "Pokaż grupę",
+    "everyone": "Wszyscy",
+    "found_one": "Znaleziono {{count}}",
+    "found_few": "Znaleziono {{count}}",
+    "found_many": "Znaleziono {{count}}",
+    "found_other": "Znaleziono {{count}}",
+    "results": "Wyniki wyszukiwania"
   },
   "birthdays": {
     "title": "Urodziny",
@@ -109,7 +120,16 @@
     "errorName": "Podaj imię, firmę, telefon albo e-mail.",
     "errorEmail": "To nie jest adres e-mail.",
     "errorBirthday": "Taka data nie istnieje.",
-    "errorInvalid": "Ta wartość jest niepoprawna."
+    "errorInvalid": "Ta wartość jest niepoprawna.",
+    "phoneLabel": "Opis (opcjonalnie)",
+    "socials": "Profile i linki",
+    "social": "Link do profilu",
+    "addSocial": "Dodaj link do profilu",
+    "removeSocial": "Usuń ten link",
+    "groups": "Grupy",
+    "noGroups": "Nie ma jeszcze grup. Utwórz pierwszą poniżej, np. Rodzina albo Praca.",
+    "newGroup": "Nowa grupa",
+    "addGroup": "Dodaj grupę"
   },
   "phoneType": {
     "mobile": "Komórkowy",
@@ -126,5 +146,61 @@
     "home": "Domowy",
     "work": "Służbowy",
     "other": "Inny"
+  },
+  "detail": {
+    "copy": "Kopiuj {{what}}",
+    "copied": "Skopiowano.",
+    "copyFailed": "Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.",
+    "address": "adres",
+    "googleMaps": "Otwórz w Mapach Google",
+    "openStreetMap": "Otwórz w OpenStreetMap"
+  },
+  "avatar": {
+    "title": "Zdjęcie",
+    "current": "Obecne zdjęcie",
+    "add": "Dodaj zdjęcie",
+    "change": "Zmień zdjęcie",
+    "remove": "Usuń zdjęcie",
+    "hint": "Wybierz zdjęcie albo upuść je tutaj. Zostanie przycięte do kwadratu i zmniejszone na tym urządzeniu.",
+    "error": "Tego pliku nie da się otworzyć jako obrazka.",
+    "cropTitle": "Przytnij zdjęcie",
+    "cropHint": "Przeciągnij zdjęcie albo przesuń je strzałkami; suwakiem przybliżysz.",
+    "cropArea": "Podgląd przycięcia zdjęcia",
+    "zoom": "Przybliżenie",
+    "use": "Użyj tego zdjęcia"
+  },
+  "groups": {
+    "title": "Grupy",
+    "newName": "Nazwa nowej grupy",
+    "add": "Dodaj grupę",
+    "emptyTitle": "Nie ma jeszcze grup",
+    "emptyBody": "Grupy to etykiety, np. Rodzina, Praca albo Piłka. Kontakt może być w wielu grupach.",
+    "name": "Nazwa",
+    "deleteOf": "Usuń grupę {{name}}",
+    "color": "Kolor",
+    "colors": {
+      "clay": "Glina",
+      "moss": "Mech",
+      "sky": "Niebo",
+      "honey": "Miód",
+      "plum": "Śliwka",
+      "teal": "Morski"
+    }
+  },
+  "trash": {
+    "title": "Kosz",
+    "body": "Usunięte kontakty czekają tu {{days}} dni, potem znikają na dobre.",
+    "empty": "Opróżnij kosz",
+    "emptyConfirm_one": "Usunąć {{count}} kontakt na dobre? Tego nie da się cofnąć.",
+    "emptyConfirm_few": "Usunąć {{count}} kontakty na dobre? Tego nie da się cofnąć.",
+    "emptyConfirm_many": "Usunąć {{count}} kontaktów na dobre? Tego nie da się cofnąć.",
+    "emptyConfirm_other": "Usunąć {{count}} kontaktu na dobre? Tego nie da się cofnąć.",
+    "emptyTitle": "Kosz jest pusty",
+    "emptyBody": "Usunięty kontakt trafia najpierw tutaj, więc możesz go przywrócić.",
+    "until": "Zniknie na dobre {{date}}",
+    "restore": "Przywróć",
+    "restoreOf": "Przywróć: {{name}}",
+    "deleteForever": "Usuń na dobre",
+    "deleteOf": "Usuń na dobre: {{name}}"
   }
 }

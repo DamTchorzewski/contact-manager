@@ -52,6 +52,8 @@ export const contactInputSchema = z
     emails: z.array(emailSchema).max(20).default([]),
     addresses: z.array(addressSchema).max(10).default([]),
     website: z.string().trim().max(500).optional(),
+    /** Profile links (LinkedIn, GitHub, Instagram…); the service is read from the address. */
+    socials: z.array(z.string().trim().min(1).max(500)).max(20).default([]),
     notes: z.string().max(10_000).optional(),
     birthday: birthdaySchema.optional(),
     groupIds: z.array(z.string()).max(50).default([]),
