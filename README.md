@@ -22,9 +22,20 @@
 Contact Manager is a local-first, open-source contact manager. Your contacts are stored in your browser (IndexedDB),
 the app works offline once installed, and nothing is sent anywhere unless you sign in to sync.
 
-- **Local-first**: no account needed; signed out, the app makes no request to any other host.
-- **Installable**: a PWA that works offline and asks before updating itself.
-- **Bilingual**: Polish and English, light and dark theme, WCAG 2.2 AA.
+## Features
+
+- **Contacts** with several labelled phones, e-mails and addresses, company, job title, nickname, birthday, notes,
+  website and profile links; a photo cropped and compressed in the browser, or coloured initials.
+- **Find and tidy**: fuzzy search over names, numbers, companies, e-mails and notes (typos and missing Polish letters
+  allowed), an A–Z index, groups as coloured tags, favourites, a trash that empties itself after 30 days, Undo.
+- **Duplicates**: contacts sharing a number (E.164), an e-mail or a full name are compared side by side and merged
+  without losing a single value.
+- **Birthdays**: a widget for today, this week and this month, optional system notifications, an `.ics` calendar file.
+- **Exchange**: vCard 3.0/4.0 import and export (reads 2.1; iPhone, Android and Google Contacts files), CSV with a
+  column mapping, a full JSON backup, a QR code of any contact, addresses opened in Google Maps or OpenStreetMap.
+- **Local-first**: no account needed; signed out, the app makes no request to any other host. Optional sign-in
+  (Google or an e-mail link) syncs between devices through Firestore.
+- **Installable and bilingual**: a PWA that works offline, Polish and English, light and dark, WCAG 2.2 AA.
 
 ## Tech stack
 
@@ -33,7 +44,7 @@ the app works offline once installed, and nothing is sent anywhere unless you si
 | Stack   | React 19, TypeScript 6 (strict), Vite 8, React Router 8                       |
 | State   | Redux Toolkit (UI state only), Dexie + `useLiveQuery` (data)                  |
 | UI      | Tailwind CSS 4, Fraunces and Inter Tight (self-hosted), Lucide icons, i18next |
-| Data    | IndexedDB through Dexie; optional Firebase Auth + Firestore sync (M6)         |
+| Data    | IndexedDB through Dexie; optional Firebase Auth + Firestore sync              |
 | Tests   | Vitest, Testing Library, fake-indexeddb, Playwright, axe-core (WCAG 2.2 AA)   |
 | Hosting | Firebase Hosting (static), GitHub Actions                                     |
 
@@ -58,14 +69,17 @@ Requirements: Node 22 (`.nvmrc`), pnpm 11 (`packageManager`).
 | `pnpm check`           | format, lint, typecheck, unit tests                                 |
 | `pnpm test`            | unit tests (Vitest)                                                 |
 | `pnpm test:e2e`        | end-to-end tests (Playwright, desktop and mobile, light and dark)   |
+| `pnpm test:rules`      | Firestore security rules on the emulator (needs Java 21)            |
 | `pnpm changelog`       | regenerates `CHANGELOG.md` from the commits (git-cliff)             |
 | `pnpm deploy:firebase` | builds, deploys to Firebase Hosting, runs `pnpm health`             |
 | `pnpm health`          | read-only check of the live demo (headers, caching, TLS)            |
 
 ## Configuration
 
-The app reads no environment variable yet. The deploy and health scripts read `SITE_URL` and `FIREBASE_PROJECT`; see
-[.env.example](.env.example) and [docs/deployment.md](docs/deployment.md).
+Everything works with no configuration. The optional sync reads the public Firebase web config
+(`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`); left
+empty, sync is off and the Firebase code is never downloaded. The deploy and health scripts read `SITE_URL` and
+`FIREBASE_PROJECT`. See [.env.example](.env.example) and [docs/deployment.md](docs/deployment.md).
 
 ## Structure
 
@@ -80,6 +94,8 @@ src/
   locales/      ★ en.json, pl.json
   styles/       ★ main.css: tokens for light and dark
 tests/e2e/      Playwright specs
+tests/rules/    Firestore security rules tests (emulator)
+firestore.rules the security rules of the optional sync
 scripts/        build, deploy, health, icons and release scripts
 docs/           documentation and ADRs
 ```
