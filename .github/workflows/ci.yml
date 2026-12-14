@@ -28,31 +28,9 @@ on:
     inputs:
       # The caller sets it: e2e runs on the pull request and on main; the push to develop repeats a commit
       # that has already passed it.
-      rules:
-    name: Firestore security rules (emulator)
-    if: ${{ github.event.pull_request.draft != true }}
-    needs: quality
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      # the Firestore emulator is a Java program
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Rules tests
-        run: pnpm test:rules
-  e2e:
-    type: boolean
-    default: true
+      e2e:
+        type: boolean
+        default: true
 
 concurrency:
   # A newer push to the same branch makes the running check pointless. When another workflow calls
@@ -97,6 +75,29 @@ jobs:
       # Production dependencies only: dev tooling never reaches the browser.
       - name: Audit
         run: pnpm audit --prod --audit-level=high
+
+  rules:
+    name: Firestore security rules (emulator)
+    if: ${{ github.event.pull_request.draft != true }}
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      # the Firestore emulator is a Java program
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Rules tests
+        run: pnpm test:rules
 
   e2e:
     name: End-to-end (desktop + mobile, WCAG 2.2 AA, CSP, offline)
