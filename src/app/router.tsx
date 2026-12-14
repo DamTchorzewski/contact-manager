@@ -41,6 +41,12 @@ export const routes = [
         }),
       },
       {
+        path: "duplicates",
+        lazy: async () => ({
+          Component: (await import("@/features/duplicates/DuplicatesPage")).DuplicatesPage,
+        }),
+      },
+      {
         path: "exchange",
         lazy: async () => ({
           Component: (await import("@/features/exchange/ExchangePage")).ExchangePage,
