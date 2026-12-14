@@ -82,7 +82,7 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT) {
 }
 const deployCode = exec(
   "npx",
-  ["--yes", FIREBASE_TOOLS, "deploy", "--only", "hosting", "--project", project],
+  ["--yes", FIREBASE_TOOLS, "deploy", "--only", "hosting,firestore:rules", "--project", project],
   credentials,
 );
 if (keyDir) rmSync(keyDir, { recursive: true, force: true });

@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Contact Manager sync (docs/adr/0004): a signed-in user reads and writes only users/{uid}/{contacts|groups|avatars}.
+// Every document carries its own id, a client edit time and the server time of the write; sizes are capped.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validWrite(id) {
+      let d = request.resource.data;
+      return d.id == id
+        && d.updatedAt is number
+        && d.syncedAt == request.time
+        && (!('deletedAt' in d) || d.deletedAt is number);
+    }
+
+    match /users/{uid}/contacts/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.keys().size() <= 40;
+    }
+
+    match /users/{uid}/groups/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+    }
+
+    match /users/{uid}/avatars/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.base64 is string && request.resource.data.base64.size() <= 200000;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

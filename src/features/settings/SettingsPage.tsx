@@ -6,6 +6,7 @@ import type { Settings } from "@/db/settings";
 import { applyTheme } from "@/lib/theme";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { settingChanged } from "@/store/settingsSlice";
+import { SyncPanel } from "@/features/sync/SyncPanel";
 import { regionName, regions } from "./regions";
 import { useStoragePersistence } from "./useStoragePersistence";
 
@@ -90,6 +91,10 @@ export function SettingsPage() {
           />
         </Section>
 
+        <Section title={t("sync.title")} id="sync">
+          <SyncPanel />
+        </Section>
+
         <Section title={t("settings.storage")}>
           <p>
             {storage.state === "persisted"
@@ -120,9 +125,9 @@ export function SettingsPage() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section className="grid gap-4 rounded-2xl border border-line bg-card p-5">
+    <section id={id} className="grid scroll-mt-4 gap-4 rounded-2xl border border-line bg-card p-5">
       <h2 className="text-xl font-semibold">{title}</h2>
       {children}
     </section>

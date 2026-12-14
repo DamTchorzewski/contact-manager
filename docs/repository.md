@@ -67,7 +67,8 @@ gh label create breaking --repo DamTchorzewski/contact-manager --color B60205 --
 1. Firebase console → **Add project** (Analytics off) → Build → Hosting → Get started.
 2. Hosting → **Add custom domain** `contact-manager.damreboot.pl`; add the records Firebase shows at the DNS host of
    `damreboot.pl`.
-3. Google Cloud → IAM → Service accounts → new account with the **Firebase Hosting Admin** role → Keys → JSON.
+3. Google Cloud → IAM → Service accounts → new account with the **Firebase Hosting Admin** and **Firebase Rules Admin** roles (the deploy also
+   publishes `firestore.rules`) → Keys → JSON.
 4. GitHub environment `production`: the JSON as `FIREBASE_SERVICE_ACCOUNT`, the project id as `FIREBASE_PROJECT`.
 
 For the optional sync (M6), in the same Firebase project:
@@ -75,9 +76,11 @@ For the optional sync (M6), in the same Firebase project:
 5. Build → **Authentication** → Get started → sign-in providers **Google** and **Email link (passwordless)**;
    Settings → Authorized domains: add `contact-manager.damreboot.pl`.
 6. Build → **Firestore Database** → Create database (production mode, region `europe-central2`); the rules are deployed
-   from the repository (`firestore.rules`, M6).
-7. Project settings → General → **Your apps** → add a Web app; its public config values go to the repository variables
-   listed in [deployment.md](deployment.md) (M6 adds them).
+   from the repository (`firestore.rules`) by every deploy.
+7. Project settings → General → **Your apps** → add a Web app; its `apiKey`, `appId` and `projectId` go to the
+   repository variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_PROJECT_ID`
+   ([deployment.md](deployment.md)). Google Cloud → APIs → Credentials: restrict that browser key to the
+   `contact-manager.damreboot.pl` referrer. Until these three are set the build has sync switched off.
 
 Until this is done a release to `main` fails at the upload step and the weekly health check fails (both visibly);
 disable `Weekly` in Actions until the demo exists if the issue it opens is noise.
