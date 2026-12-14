@@ -1,0 +1,99 @@
+import { Cake, Settings, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { NavLink, Outlet } from "react-router";
+import { cn } from "@/lib/cn";
+import { UpdatePrompt } from "./UpdatePrompt";
+
+const links = [
+  { to: "/contacts", key: "nav.contacts", Icon: Users },
+  { to: "/birthdays", key: "nav.birthdays", Icon: Cake },
+  { to: "/settings", key: "nav.settings", Icon: Settings },
+] as const;
+
+/** The app frame: a rail with the wordmark and navigation on wide screens, a tab bar at the bottom on phones. */
+export function Layout() {
+  const { t } = useTranslation();
+  return (
+    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        {t("app.skip")}
+      </a>
+      <aside className="hidden border-r border-line bg-sunken/40 md:block">
+        <div className="sticky top-0 flex h-dvh flex-col gap-8 p-5">
+          <Wordmark />
+          <nav aria-label={t("app.nav")}>
+            <ul className="flex flex-col gap-1">
+              {links.map(({ to, key, Icon }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    className={({ isActive }) =>
+                      cn(
+                        "flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors",
+                        isActive
+                          ? "bg-card text-ink shadow-[inset_3px_0_0_var(--accent)]"
+                          : "text-muted hover:bg-card/70 hover:text-ink",
+                      )
+                    }
+                  >
+                    <Icon aria-hidden="true" className="size-4.5" />
+                    {t(key)}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <div className="flex min-h-dvh flex-col">
+        <header className="flex items-center border-b border-line px-4 py-3 md:hidden">
+          <Wordmark />
+        </header>
+        <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 pb-28 sm:px-8 md:pb-10">
+          <Outlet />
+        </main>
+      </div>
+
+      <nav
+        aria-label={t("app.nav")}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      >
+        <ul className="grid grid-cols-3">
+          {links.map(({ to, key, Icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                className={({ isActive }) =>
+                  cn(
+                    "flex flex-col items-center gap-1 py-2.5 text-xs font-medium",
+                    isActive ? "text-accent" : "text-muted",
+                  )
+                }
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {t(key)}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <UpdatePrompt />
+    </div>
+  );
+}
+
+function Wordmark() {
+  const { t } = useTranslation();
+  return (
+    <NavLink to="/contacts" className="flex items-center gap-2.5" aria-label={t("app.name")}>
+      <img src="/favicon.svg" alt="" width={32} height={32} className="rounded-lg" />
+      <span className="font-display text-lg leading-none font-semibold tracking-tight">
+        Contact<span className="text-accent">·</span>Manager
+      </span>
+    </NavLink>
+  );
+}

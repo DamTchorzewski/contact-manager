@@ -1,0 +1,54 @@
+{
+  "app": {
+    "name": "Contact Manager",
+    "skip": "Skip to content",
+    "nav": "Main",
+    "offlineReady": "Ready to work offline.",
+    "updateReady": "A new version is ready.",
+    "reload": "Update",
+    "dismiss": "Dismiss"
+  },
+  "nav": {
+    "contacts": "Contacts",
+    "birthdays": "Birthdays",
+    "settings": "Settings"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "emptyTitle": "Your address book is empty",
+    "emptyBody": "Contacts you add stay in this browser. Nothing is sent anywhere unless you turn on sync."
+  },
+  "birthdays": {
+    "title": "Birthdays",
+    "emptyTitle": "No birthdays yet",
+    "emptyBody": "Add a birthday to a contact and it shows up here, with a reminder before the day."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "contacts": "Contacts",
+    "region": "Default country for phone numbers",
+    "regionHint": "Numbers typed without a country code are read as numbers from this country.",
+    "nameOrder": "Show names as",
+    "firstLast": "First Last",
+    "lastFirst": "Last, First",
+    "storage": "Storage on this device",
+    "storagePersisted": "Protected: the browser will not clear your contacts to free space.",
+    "storageNotPersisted": "Not protected: the browser may clear the data when space runs low. Export a backup now and then.",
+    "storageAsk": "Ask to keep the data",
+    "storageUnknown": "This browser does not say whether the data is protected.",
+    "about": "About",
+    "aboutBody": "Open source under the MIT license. Without sync, your contacts never leave this browser.",
+    "version": "Version {{version}}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is nothing at this address.",
+    "back": "Go to contacts"
+  }
+}

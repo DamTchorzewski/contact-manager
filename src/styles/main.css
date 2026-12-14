@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/fraunces";
+
+/* Design tokens: docs/frontend.md. Light = a paper index card, dark = the same card under a desk lamp. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --sunken: #ede6d8;
+  --ink: #1d1b18;
+  --muted: #625b51;
+  --line: #ddd4c3;
+  --accent: #a83b28;
+  --accent-soft: #f3dcd4;
+  --accent-ink: #ffffff;
+  --focus: #1f5fa8;
+  --danger: #a3261b;
+  --ok: #2d6a3e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121417;
+  --card: #1b1e22;
+  --sunken: #0d0f11;
+  --ink: #ece6da;
+  --muted: #a8a196;
+  --line: #2f343a;
+  --accent: #ee8a72;
+  --accent-soft: #3a221c;
+  --accent-ink: #1b0f0b;
+  --focus: #8ab8f0;
+  --danger: #f08a7f;
+  --ok: #8fd19e;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
