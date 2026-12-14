@@ -32,28 +32,51 @@ offline in your browser, with optional sync.`
 
 **Must-have**
 
-1. Contacts: create, edit, delete (with undo), several phones, e-mails, addresses, company, notes, website.
+1. Contacts: create, edit, delete, first and last name, nickname, company, job title, several phones with a label
+   (Mobile, Work, Home, Other), several e-mails, several addresses, website, social profile links, birthday, notes.
 2. Phone numbers normalised to E.164 with `libphonenumber-js`, a default region from the settings, display in the
-   national or international format.
-3. Groups (labels with a colour), favourites, sorting by first or last name, A–Z index.
-4. Fuzzy search (`fuse.js`) over names, company, e-mails, phones (also by digits only) and notes.
-5. Avatars: a photo picked or dropped, cropped square and resized to WebP in the browser; initials otherwise.
-6. Import and export: vCard 3.0/4.0 (read 2.1 too), CSV (Google and Outlook column sets plus a column mapping), a full
-   JSON backup that restores everything.
-7. PL and EN, light and dark theme, keyboard use and WCAG 2.2 AA.
-8. PWA: installable, works offline, updates itself after a release.
-
-**Killer features**
-
-1. **Duplicate detection and merge**: candidates by the same E.164 number, the same e-mail or a similar name, shown as
-   pairs with a field-by-field merge preview; merge keeps every phone and e-mail.
-2. **Birthdays with reminders**: an "upcoming" list, age, a reminder N days before (in-app on open, plus a
-   system notification when allowed) and an `.ics` export of all birthdays for any calendar.
-3. **Optional sync**: sign in (Firebase Auth) to sync between devices through Firestore; without it nothing leaves
-   the browser.
+   national or international format; while typing, the number is formatted live and the country flag is shown.
+3. Groups as tags (many per contact, a colour each), favourites, sorting by first or last name, an A–Z side index.
+4. Quick actions on a contact: call (`tel:`), write (`mailto:`), copy a number or address, open an address in Google
+   Maps or OpenStreetMap, show a QR code with the contact as a vCard (scan it with a phone to save it).
+5. Fuzzy search (`fuse.js`) over names, nickname, company, e-mails, phones (also by digits only) and notes.
+6. Avatars: a photo picked or dropped, cropped square in a cropper and compressed to WebP in the browser; coloured
+   initials otherwise (the colour follows from the name, so it is stable).
+7. Trash: a deleted contact shows an Undo toast, goes to the trash, can be restored from there and is removed for
+   good after 30 days (checked on every start).
+8. Import and export: vCard 3.0/4.0 (read 2.1 too) that iOS, Android and Google Contacts accept and produce, CSV
+   (Google and Outlook column sets plus a column mapping), a full JSON backup that restores everything.
+9. PL and EN, light and dark theme, keyboard use and WCAG 2.2 AA.
+10. PWA: installable, works offline, updates itself after a release; 100% usable without an account.
 
 **Not in v1.0**: sharing contacts with other users, CardDAV, a native app, contact history or CRM notes (ideas for
 `1.x`).
+
+## Owner requirements checklist
+
+Every requirement the owner listed, and the milestone that delivers it.
+
+| Area             | Requirement                                                                                    | Milestone |
+| ---------------- | ---------------------------------------------------------------------------------------------- | --------- |
+| Contacts         | first/last name, nickname, company, job title, notes, website, birthday                        | M1        |
+| Contacts         | many phones with labels (Mobile, Work, Home), many e-mails, many addresses                     | M1        |
+| Contacts         | social profile links                                                                           | M2        |
+| Contacts         | avatar upload with a cropper and client-side compression, or coloured initials                 | M2        |
+| Contacts         | favourites; many tags/groups per contact                                                       | M1, M2    |
+| Contacts         | quick actions: `tel:`, `mailto:`, copy                                                         | M1, M2    |
+| Search and tidy  | fuzzy search over name, number, company, e-mail, notes                                         | M2        |
+| Search and tidy  | A–Z side index                                                                                 | M1        |
+| Search and tidy  | duplicates by E.164 number or e-mail, side-by-side compare, merge without data loss            | M4        |
+| Search and tidy  | trash emptied automatically after 30 days, Undo toast                                          | M1, M2    |
+| Reminders        | upcoming birthdays widget (today, this week, this month), optional Web Notifications           | M5        |
+| Exchange         | vCard 3.0/4.0 import and export compatible with iOS, Android, Google Contacts                  | M3        |
+| Exchange         | CSV with column mapping; full JSON backup and restore                                          | M3        |
+| Exchange         | QR code (vCard) of a contact                                                                   | M3        |
+| Exchange         | address opens in Google Maps or OpenStreetMap                                                  | M2        |
+| Exchange         | live phone formatting with the country flag (`libphonenumber-js`)                              | M2        |
+| Offline and sync | 100% usable without an account (IndexedDB/Dexie)                                               | M0, M1    |
+| Offline and sync | optional sign-in (Firebase Auth: Google, e-mail), device sync, last write wins, sync indicator | M6        |
+| Offline and sync | PWA install, PL/EN, light/dark                                                                 | M0        |
 
 ## Architecture
 
@@ -107,19 +130,20 @@ sync.
 
 ## Milestones
 
-Each milestone is one working branch and one pull request into `develop` (`standards/git.md`); a release `v0.<n>.0`
+Each milestone is one working branch; to keep the pull requests few, neighbouring milestones may share one pull
+request into `develop` (`standards/git.md`); a release `v0.<n>.0`
 follows when the owner says so.
 
-| #   | Branch                  | Delivers                                                                                                                                        | Done when                                                                  |
-| --- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| M0  | `chore/bootstrap`       | the old code removed; React 19 + TS + Vite, tooling, CI, community files, docs; design tokens, app shell, PL/EN, theme, Dexie schema, PWA shell | `pnpm check` and e2e (smoke, a11y, offline) green; README skeleton         |
-| M1  | `feat/contacts-core`    | contact list, detail, editor (phones, e-mails, addresses), E.164 normalisation, favourites, delete with undo, A–Z index, sample data            | CRUD e2e passes offline; phone and schema unit tests                       |
-| M2  | `feat/groups-search`    | groups with colours, fuzzy search, filters and sort in Redux, avatars (crop, WebP)                                                              | search finds by typo and by digits; group and avatar e2e                   |
-| M3  | `feat/import-export`    | vCard 2.1/3.0/4.0 import, 3.0/4.0 export, CSV import with mapping and export, JSON backup and restore                                           | round-trip tests (vCard, CSV, JSON) over a fixture set; e2e imports a file |
-| M4  | `feat/duplicates-merge` | duplicate candidates, merge preview, merge with undo                                                                                            | detection unit-tested on fixtures; e2e merges two contacts                 |
-| M5  | `feat/birthdays`        | upcoming birthdays, age, reminders (in-app + notification), `.ics` export                                                                       | date logic tested with a fake clock (leap day, year end)                   |
-| M6  | `feat/cloud-sync`       | optional sign-in (Firebase Auth), sync service Dexie ↔ Firestore, security rules, sign-out wipes or keeps the local copy (the user chooses)     | emulator tests: two clients converge, rules deny other users               |
-| M7  | `chore/launch`          | performance budget, a11y audit, README with hero GIF, social preview, docs, `v1.0.0`                                                            | the `open-source.md` launch checklist is complete                          |
+| #   | Branch                  | Delivers                                                                                                                                                                   | Done when                                                                  |
+| --- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| M0  | `chore/bootstrap`       | the old code removed; React 19 + TS + Vite, tooling, CI, community files, docs; design tokens, app shell, PL/EN, theme, Dexie schema, PWA shell                            | `pnpm check` and e2e (smoke, a11y, offline) green; README skeleton         |
+| M1  | `feat/contacts-core`    | contact list, detail, editor (phones, e-mails, addresses), E.164 normalisation, favourites, delete with undo, A–Z index, sample data                                       | CRUD e2e passes offline; phone and schema unit tests                       |
+| M2  | `feat/groups-search`    | groups with colours, fuzzy search, filters and sort in Redux, avatars (cropper, WebP), social links, map links, copy, live phone format with flag, trash with 30-day purge | search finds by typo and by digits; group, avatar and trash e2e            |
+| M3  | `feat/import-export`    | vCard 2.1/3.0/4.0 import, 3.0/4.0 export, CSV import with mapping and export, JSON backup and restore, QR code of a contact                                                | round-trip tests (vCard, CSV, JSON) over a fixture set; e2e imports a file |
+| M4  | `feat/duplicates-merge` | duplicate candidates, merge preview, merge with undo                                                                                                                       | detection unit-tested on fixtures; e2e merges two contacts                 |
+| M5  | `feat/birthdays`        | upcoming birthdays widget (today, week, month), age, reminders (in-app + Web Notifications), `.ics` export                                                                 | date logic tested with a fake clock (leap day, year end)                   |
+| M6  | `feat/cloud-sync`       | optional sign-in (Google, e-mail), sync service Dexie ↔ Firestore, sync indicator, security rules, sign-out wipes or keeps the local copy                                  | emulator tests: two clients converge, rules deny other users               |
+| M7  | `chore/launch`          | performance budget, a11y audit, README with hero GIF, social preview, docs, `v1.0.0`                                                                                       | the `open-source.md` launch checklist is complete                          |
 
 ## Risks
 
