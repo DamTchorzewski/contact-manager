@@ -5,6 +5,8 @@
 # Triggers: every pull request, manual run, and `workflow_call`. No `push` trigger: a branch with a pull request
 # would be checked twice. main and develop are checked by Build & Deploy (on push), the tags by Release, which
 # both call this workflow first. Before a PR, run `pnpm check` locally.
+# The Firestore security rules of the optional sync are tested against the emulator (Java 21, a demo project:
+# no Google account is touched).
 # Secrets: none (signed out nothing leaves the browser; fork PRs can run it).
 # Standard: reops/standards/workflows.md (global, outside this repo)
 
@@ -26,9 +28,31 @@ on:
     inputs:
       # The caller sets it: e2e runs on the pull request and on main; the push to develop repeats a commit
       # that has already passed it.
-      e2e:
-        type: boolean
-        default: true
+      rules:
+    name: Firestore security rules (emulator)
+    if: ${{ github.event.pull_request.draft != true }}
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      # the Firestore emulator is a Java program
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Rules tests
+        run: pnpm test:rules
+  e2e:
+    type: boolean
+    default: true
 
 concurrency:
   # A newer push to the same branch makes the running check pointless. When another workflow calls
