@@ -13,6 +13,8 @@ export const settingsSchema = z.object({
   nameOrder: z.enum(["firstLast", "lastFirst"]).default("firstLast"),
   /** Show a system notification on a birthday (needs the browser's permission). */
   birthdayNotifications: z.boolean().default(false),
+  /** Show a daily system notification about contacts due by their keep-in-touch cadence. */
+  keepInTouchNotifications: z.boolean().default(false),
   /** Also remind this many days before (0 = only on the day). */
   remindDaysBefore: z.union([z.literal(0), z.literal(1), z.literal(3), z.literal(7)]).default(1),
 });

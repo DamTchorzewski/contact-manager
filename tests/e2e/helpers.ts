@@ -9,6 +9,8 @@ export const ROUTES = [
   "/exchange",
   "/duplicates",
   "/birthdays",
+  "/keep-in-touch",
+  "/companies",
   "/settings",
   "/does-not-exist",
 ] as const;

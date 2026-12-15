@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import type { Address, ContactFields } from "../contact";
 import { socialLink } from "../social";
 import { escapeText } from "./tokenize";
@@ -120,7 +121,7 @@ export function writeVCard(source: VCardSource, version: VCardVersion = "3.0"): 
   }
   for (const raws of Object.values(f.extra ?? {})) lines.push(...raws);
   if (source.id) lines.push(version === "4.0" ? `UID:urn:uuid:${source.id}` : `UID:${source.id}`);
-  lines.push(`PRODID:-//DamReboot//Contact Manager//EN`, "END:VCARD");
+  lines.push(`PRODID:-//DamReboot//${brand.name}//EN`, "END:VCARD");
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 

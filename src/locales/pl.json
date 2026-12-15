@@ -7,7 +7,8 @@
     "updateReady": "Nowa wersja jest gotowa.",
     "reload": "Aktualizuj",
     "dismiss": "Zamknij",
-    "undo": "Cofnij"
+    "undo": "Cofnij",
+    "tagline": "Lokalnie · działa offline"
   },
   "nav": {
     "contacts": "Kontakty",
@@ -16,7 +17,9 @@
     "groups": "Grupy",
     "trash": "Kosz",
     "exchange": "Import / eksport",
-    "duplicates": "Duplikaty"
+    "duplicates": "Duplikaty",
+    "keepInTouch": "W kontakcie",
+    "companies": "Firmy"
   },
   "contacts": {
     "title": "Kontakty",
@@ -166,7 +169,12 @@
     "groups": "Grupy",
     "noGroups": "Nie ma jeszcze grup. Utwórz pierwszą poniżej, np. Rodzina albo Praca.",
     "newGroup": "Nowa grupa",
-    "addGroup": "Dodaj grupę"
+    "addGroup": "Dodaj grupę",
+    "relationship": "Relacja",
+    "metOn": "Data poznania",
+    "introducedBy": "Kto przedstawił",
+    "nobody": "Nikt",
+    "errorDate": "To nie jest poprawna data."
   },
   "phoneType": {
     "mobile": "Komórkowy",
@@ -190,7 +198,11 @@
     "copyFailed": "Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.",
     "address": "adres",
     "googleMaps": "Otwórz w Mapach Google",
-    "openStreetMap": "Otwórz w OpenStreetMap"
+    "openStreetMap": "Otwórz w OpenStreetMap",
+    "call": "Zadzwoń",
+    "write": "Napisz",
+    "details": "Dane kontaktu",
+    "side": "Relacja i udostępnianie"
   },
   "avatar": {
     "title": "Zdjęcie",
@@ -304,7 +316,12 @@
     "title": "{{name}} jako kod QR",
     "hint": "Zeskanuj aparatem telefonu, żeby dodać kontakt do książki adresowej. Zdjęcie jest pomijane.",
     "label": "Kod QR z wizytówką: {{name}}",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "enlarge": "Powiększ",
+    "cardTitle": "Kod QR vCard",
+    "scan": "Zeskanuj, aby zapisać w telefonie",
+    "share": "Udostępnij",
+    "download": "Pobierz .vcf"
   },
   "csvTarget": {
     "ignore": "Pomiń",
@@ -358,7 +375,13 @@
     "merged_one": "Połączono {{count}} kontakt.",
     "merged_few": "Połączono {{count}} kontakty w jeden.",
     "merged_many": "Połączono {{count}} kontaktów w jeden.",
-    "merged_other": "Połączono {{count}} kontaktu w jeden."
+    "merged_other": "Połączono {{count}} kontaktu w jeden.",
+    "hintTitle": "Możliwy duplikat",
+    "hintBody_one": "{{count}} kontakt może być tą osobą",
+    "hintBody_few": "{{count}} kontakty mogą być jedną osobą",
+    "hintBody_many": "{{count}} kontaktów może być jedną osobą",
+    "hintBody_other": "{{count}} kontaktu może być jedną osobą",
+    "hintAction": "Porównaj i scal"
   },
   "sync": {
     "title": "Synchronizacja między urządzeniami",
@@ -388,5 +411,105 @@
       "synced": "Zsynchronizowano",
       "error": "Nie zsynchronizowano"
     }
+  },
+  "timeline": {
+    "title": "Historia kontaktów",
+    "add": "Dodaj",
+    "log": "Zapisz kontakt",
+    "empty": "Nic jeszcze nie zapisano. Zapisz spotkanie, rozmowę lub wiadomość, a historia pojawi się tutaj.",
+    "addTitle": "Zapisz kontakt",
+    "editTitle": "Edytuj wpis",
+    "date": "Data",
+    "kind": "Rodzaj",
+    "kinds": {
+      "meeting": "Spotkanie",
+      "call": "Rozmowa",
+      "message": "Wiadomość",
+      "email": "E-mail",
+      "intro": "Poznanie",
+      "other": "Inne"
+    },
+    "titleField": "Tytuł",
+    "titlePlaceholder": "Kawa w biurze",
+    "note": "Notatki",
+    "error": "Sprawdź datę i spróbuj ponownie.",
+    "editOf": "Edytuj wpis z {{date}}",
+    "deleteOf": "Usuń wpis z {{date}}",
+    "deleted": "Wpis usunięty."
+  },
+  "keep": {
+    "title": "W kontakcie",
+    "pageTitle": "W kontakcie",
+    "cadence": "Utrzymuj kontakt",
+    "none": "Bez przypomnień",
+    "every_one": "Codziennie",
+    "every_few": "Co {{count}} dni",
+    "every_many": "Co {{count}} dni",
+    "every_other": "Co {{count}} dnia",
+    "noCadence": "Wybierz, jak często chcesz się odzywać, a aplikacja pokaże, kiedy znów nadejdzie pora.",
+    "overdue_one": "{{count}} dzień po terminie",
+    "overdue_few": "{{count}} dni po terminie",
+    "overdue_many": "{{count}} dni po terminie",
+    "overdue_other": "{{count}} dnia po terminie",
+    "dueToday": "Termin dziś",
+    "daysLeft_one": "Został {{count}} dzień",
+    "daysLeft_few": "Zostały {{count}} dni",
+    "daysLeft_many": "Zostało {{count}} dni",
+    "daysLeft_other": "Zostało {{count}} dnia",
+    "soon": "wkrótce termin",
+    "summary_one": "{{count}} osoba z rytmem kontaktu, po terminie: {{overdue}}.",
+    "summary_few": "{{count}} osoby z rytmem kontaktu, po terminie: {{overdue}}.",
+    "summary_many": "{{count}} osób z rytmem kontaktu, po terminie: {{overdue}}.",
+    "summary_other": "{{count}} osoby z rytmem kontaktu, po terminie: {{overdue}}.",
+    "intro": "Osoby, z którymi chcesz mieć regularny kontakt, najpierw te po terminie.",
+    "emptyTitle": "Nikogo tu jeszcze nie ma",
+    "emptyBody": "Otwórz kontakt i wybierz rytm, na przykład co 30 dni. Osoba pojawi się tutaj, gdy nadejdzie pora.",
+    "lastOn": "ostatnio {{date}}",
+    "never": "brak zapisanego kontaktu",
+    "logFor": "Zapisz kontakt z: {{name}}",
+    "remindersTitle": "Codzienne przypomnienie",
+    "remindersBody": "Powiadomienie systemowe raz dziennie o tym, do kogo się odezwać. Tylko na tym urządzeniu.",
+    "notify": "Przypominaj",
+    "notifyTitle_one": "{{count}} osoba czeka na kontakt",
+    "notifyTitle_few": "{{count}} osoby czekają na kontakt",
+    "notifyTitle_many": "{{count}} osób czeka na kontakt",
+    "notifyTitle_other": "{{count}} osoby czeka na kontakt"
+  },
+  "insights": {
+    "title": "Relacja w liczbach",
+    "firstMet": "Poznani",
+    "daysAgo_one": "{{count}} dzień temu",
+    "daysAgo_few": "{{count}} dni temu",
+    "daysAgo_many": "{{count}} dni temu",
+    "daysAgo_other": "{{count}} dnia temu",
+    "total": "Kontakty",
+    "cadence": "Średni odstęp",
+    "avgDays_one": "{{count}} dzień",
+    "avgDays_few": "{{count}} dni",
+    "avgDays_many": "{{count}} dni",
+    "avgDays_other": "{{count}} dnia",
+    "introducedBy": "Przedstawił(a)"
+  },
+  "scan": {
+    "button": "Zeskanuj wizytówkę",
+    "hint": "Zdjęcie jest odczytywane na tym urządzeniu i nigdzie nie wysyłane.",
+    "reading": "Odczytuję wizytówkę… {{percent}}%",
+    "done": "Gotowe. Sprawdź pola poniżej przed zapisaniem.",
+    "empty": "Nie znaleziono imienia, numeru ani e-maila. Spróbuj ostrzejszego zdjęcia.",
+    "error": "W tej przeglądarce nie udało się odczytać wizytówki."
+  },
+  "companies": {
+    "title": "Firmy",
+    "emptyTitle": "Brak firm",
+    "emptyBody": "Wpisz firmę w kontakcie, a pojawi się tutaj razem z ludźmi.",
+    "count_one": "{{count}} firma",
+    "count_few": "{{count}} firmy",
+    "count_many": "{{count}} firm",
+    "count_other": "{{count}} firmy",
+    "people_one": "{{count}} osoba",
+    "people_few": "{{count}} osoby",
+    "people_many": "{{count}} osób",
+    "people_other": "{{count}} osoby",
+    "via": "przez: {{name}}"
   }
 }

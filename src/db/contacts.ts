@@ -62,6 +62,24 @@ export async function setFavorite(
   await database.contacts.update(id, { favorite: favorite ? 1 : 0, updatedAt: now, dirty: 1 });
 }
 
+/** Sets or clears (undefined) the keep-in-touch cadence of a contact. */
+export async function setCadence(
+  id: string,
+  cadenceDays: number | undefined,
+  database: ContactsDb = db,
+  now = Date.now(),
+): Promise<void> {
+  await database.contacts
+    .where("id")
+    .equals(id)
+    .modify((c) => {
+      if (cadenceDays) c.cadenceDays = cadenceDays;
+      else delete c.cadenceDays;
+      c.updatedAt = now;
+      c.dirty = 1;
+    });
+}
+
 /** Marks the contacts deleted; returns the ids so the caller can offer an undo. */
 export async function deleteContacts(
   ids: readonly string[],

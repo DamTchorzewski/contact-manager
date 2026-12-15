@@ -7,7 +7,8 @@
     "updateReady": "A new version is ready.",
     "reload": "Update",
     "dismiss": "Dismiss",
-    "undo": "Undo"
+    "undo": "Undo",
+    "tagline": "Local-first · works offline"
   },
   "nav": {
     "contacts": "Contacts",
@@ -16,7 +17,9 @@
     "groups": "Groups",
     "trash": "Trash",
     "exchange": "Import / export",
-    "duplicates": "Duplicates"
+    "duplicates": "Duplicates",
+    "keepInTouch": "Keep in touch",
+    "companies": "Companies"
   },
   "contacts": {
     "title": "Contacts",
@@ -152,7 +155,12 @@
     "groups": "Groups",
     "noGroups": "No groups yet. Make one below, e.g. Family or Work.",
     "newGroup": "New group",
-    "addGroup": "Add group"
+    "addGroup": "Add group",
+    "relationship": "Relationship",
+    "metOn": "First met",
+    "introducedBy": "Introduced by",
+    "nobody": "Nobody",
+    "errorDate": "This is not a valid date."
   },
   "phoneType": {
     "mobile": "Mobile",
@@ -176,7 +184,11 @@
     "copyFailed": "Could not copy. Select the text and copy it by hand.",
     "address": "the address",
     "googleMaps": "Open in Google Maps",
-    "openStreetMap": "Open in OpenStreetMap"
+    "openStreetMap": "Open in OpenStreetMap",
+    "call": "Call",
+    "write": "Write",
+    "details": "Contact details",
+    "side": "Relationship and sharing"
   },
   "avatar": {
     "title": "Photo",
@@ -270,7 +282,12 @@
     "title": "{{name}} as a QR code",
     "hint": "Scan it with a phone camera to add the contact to its address book. The photo is left out.",
     "label": "QR code with the contact card of {{name}}",
-    "close": "Close"
+    "close": "Close",
+    "enlarge": "Show larger",
+    "cardTitle": "vCard QR code",
+    "scan": "Scan to save on a phone",
+    "share": "Share",
+    "download": "Download .vcf"
   },
   "csvTarget": {
     "ignore": "Skip",
@@ -318,7 +335,11 @@
     "merge_one": "Merge {{count}} contact",
     "merge_other": "Merge {{count}} contacts into one",
     "merged_one": "{{count}} contact merged.",
-    "merged_other": "{{count}} contacts merged into one."
+    "merged_other": "{{count}} contacts merged into one.",
+    "hintTitle": "Possible duplicate",
+    "hintBody_one": "{{count}} contact may be this person",
+    "hintBody_other": "{{count}} contacts may be one person",
+    "hintAction": "Compare and merge"
   },
   "sync": {
     "title": "Sync between devices",
@@ -348,5 +369,87 @@
       "synced": "Synced",
       "error": "Not synced"
     }
+  },
+  "timeline": {
+    "title": "Interaction log",
+    "add": "Add",
+    "log": "Log interaction",
+    "empty": "Nothing logged yet. Log a meeting, a call or a message to see the history here.",
+    "addTitle": "Log an interaction",
+    "editTitle": "Edit the interaction",
+    "date": "Date",
+    "kind": "Type",
+    "kinds": {
+      "meeting": "In person",
+      "call": "Phone call",
+      "message": "Message",
+      "email": "E-mail",
+      "intro": "Introduction",
+      "other": "Other"
+    },
+    "titleField": "Title",
+    "titlePlaceholder": "Coffee at the office",
+    "note": "Notes",
+    "error": "Check the date and try again.",
+    "editOf": "Edit the entry of {{date}}",
+    "deleteOf": "Delete the entry of {{date}}",
+    "deleted": "Entry deleted."
+  },
+  "keep": {
+    "title": "Keep in touch",
+    "pageTitle": "Keep in touch",
+    "cadence": "Keep in touch",
+    "none": "No reminder",
+    "every_one": "Every day",
+    "every_other": "Every {{count}} days",
+    "noCadence": "Pick how often you want to be in touch, and the app shows when it is time again.",
+    "overdue_one": "{{count}} day overdue",
+    "overdue_other": "{{count}} days overdue",
+    "dueToday": "Due today",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "soon": "due soon",
+    "summary_one": "{{count}} person with a cadence, {{overdue}} overdue.",
+    "summary_other": "{{count}} people with a cadence, {{overdue}} overdue.",
+    "intro": "People you want to hear from regularly, the most overdue first.",
+    "emptyTitle": "Nobody to keep in touch with yet",
+    "emptyBody": "Open a contact and pick a cadence, such as every 30 days. They show up here when it is time.",
+    "lastOn": "last {{date}}",
+    "never": "no contact logged",
+    "logFor": "Log an interaction with {{name}}",
+    "remindersTitle": "Daily reminder",
+    "remindersBody": "A system notification once a day about who is due. Only on this device.",
+    "notify": "Remind me",
+    "notifyTitle_one": "{{count}} person to get in touch with",
+    "notifyTitle_other": "{{count}} people to get in touch with"
+  },
+  "insights": {
+    "title": "Relationship insights",
+    "firstMet": "First met",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "total": "Interactions",
+    "cadence": "Average gap",
+    "avgDays_one": "{{count}} day",
+    "avgDays_other": "{{count}} days",
+    "introducedBy": "Introduced by"
+  },
+  "scan": {
+    "button": "Scan a business card",
+    "hint": "The photo is read on this device and never uploaded.",
+    "reading": "Reading the card… {{percent}}%",
+    "done": "Done. Check the fields below before saving.",
+    "empty": "No name, number or e-mail found. Try a sharper photo.",
+    "error": "The card could not be read in this browser."
+  },
+  "companies": {
+    "title": "Companies",
+    "emptyTitle": "No companies yet",
+    "emptyBody": "Add a company to a contact and it appears here with its people.",
+    "count_one": "{{count}} company",
+    "count_other": "{{count}} companies",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "via": "via {{name}}"
   }
 }

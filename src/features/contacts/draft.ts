@@ -27,6 +27,11 @@ export interface Draft {
   groupIds: string[];
   avatarId?: string | undefined;
   extra?: Record<string, string[]> | undefined;
+  /** Keep-in-touch period in days, "" for none. */
+  cadenceDays: string;
+  /** `YYYY-MM-DD` or "". */
+  metOn: string;
+  introducedById: string;
 }
 
 export function emptyDraft(): Draft {
@@ -47,6 +52,9 @@ export function emptyDraft(): Draft {
     birthYear: "",
     favorite: false,
     groupIds: [],
+    cadenceDays: "",
+    metOn: "",
+    introducedById: "",
   };
 }
 
@@ -70,6 +78,9 @@ export function draftFromContact(c: Contact): Draft {
     groupIds: [...c.groupIds],
     avatarId: c.avatarId,
     extra: c.extra,
+    cadenceDays: c.cadenceDays ? String(c.cadenceDays) : "",
+    metOn: c.metOn ?? "",
+    introducedById: c.introducedById ?? "",
   };
 }
 
@@ -110,6 +121,9 @@ export function parseDraft(d: Draft): DraftResult {
     groupIds: d.groupIds,
     avatarId: d.avatarId,
     extra: d.extra,
+    cadenceDays: d.cadenceDays ? Number(d.cadenceDays) : undefined,
+    metOn: optional(d.metOn),
+    introducedById: optional(d.introducedById),
   };
   const result = contactInputSchema.safeParse(input);
   if (result.success) return { ok: true, fields: result.data };
@@ -120,6 +134,7 @@ export function parseDraft(d: Draft): DraftResult {
     else if (key.startsWith("emails"))
       errors[key.replace(/\.address$/, "")] ??= "editor.errorEmail";
     else if (key === "firstName") errors.firstName ??= "editor.errorName";
+    else if (key === "metOn") errors.metOn ??= "editor.errorDate";
     else errors[key] ??= "editor.errorInvalid";
   }
   return { ok: false, errors };

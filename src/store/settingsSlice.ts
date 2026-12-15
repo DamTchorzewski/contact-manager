@@ -15,6 +15,7 @@ export const initialSettings: SettingsState = {
   region: "PL",
   nameOrder: "firstLast",
   birthdayNotifications: false,
+  keepInTouchNotifications: false,
   remindDaysBefore: 1,
   loaded: false,
 };

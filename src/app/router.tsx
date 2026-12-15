@@ -59,6 +59,18 @@ export const routes = [
         }),
       },
       {
+        path: "keep-in-touch",
+        lazy: async () => ({
+          Component: (await import("@/features/relationships/KeepInTouchPage")).KeepInTouchPage,
+        }),
+      },
+      {
+        path: "companies",
+        lazy: async () => ({
+          Component: (await import("@/features/relationships/CompaniesPage")).CompaniesPage,
+        }),
+      },
+      {
         path: "settings",
         lazy: async () => ({
           Component: (await import("@/features/settings/SettingsPage")).SettingsPage,

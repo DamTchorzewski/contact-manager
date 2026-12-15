@@ -13,6 +13,7 @@ describe("settingsSlice", () => {
         region: "PL",
         nameOrder: "lastFirst",
         birthdayNotifications: false,
+        keepInTouchNotifications: false,
         remindDaysBefore: 1,
       }),
     );

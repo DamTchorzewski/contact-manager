@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { daysInMonth, displayName, type Birthday, type Contact } from "./contact";
 
 /** A calendar day, without time and time zone: the user's local "today". */
@@ -89,7 +90,7 @@ export function birthdaysIcs(
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//DamReboot//Contact Manager//EN",
+    `PRODID:-//DamReboot//${brand.name}//EN`,
     "CALSCALE:GREGORIAN",
   ];
   for (const c of contacts) {
