@@ -65,6 +65,13 @@ export const routes = [
         }),
       },
       {
+        path: "interactions",
+        lazy: async () => ({
+          Component: (await import("@/features/relationships/InteractionLogPage"))
+            .InteractionLogPage,
+        }),
+      },
+      {
         path: "companies",
         lazy: async () => ({
           Component: (await import("@/features/relationships/CompaniesPage")).CompaniesPage,

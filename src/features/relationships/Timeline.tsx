@@ -1,22 +1,29 @@
 import { History, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { deleteInteraction } from "@/db/interactions";
+import { displayName, type Contact } from "@/domain/contact";
 import type { Interaction } from "@/domain/interaction";
 import { useAppDispatch } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
 import { kindIcons } from "./kindIcon";
 
-/** The interaction log of a contact, newest first, as a vertical timeline. */
+/**
+ * An interaction log, newest first, as a vertical timeline: one contact's (detail page), or everyone's with the
+ * person named on each entry (`contacts`, the log page).
+ */
 export function Timeline({
   items,
   onAdd,
   onEdit,
+  contacts,
 }: {
   items: Interaction[];
-  onAdd: () => void;
+  onAdd?: () => void;
   onEdit: (item: Interaction) => void;
+  contacts?: ReadonlyMap<string, Contact>;
 }) {
   const { t, i18n } = useTranslation();
   const dispatch = useAppDispatch();
@@ -32,10 +39,12 @@ export function Timeline({
       title={t("timeline.title")}
       icon={<History />}
       action={
-        <Button variant="ghost" onClick={onAdd}>
-          <Plus aria-hidden="true" className="size-4" />
-          {t("timeline.add")}
-        </Button>
+        onAdd ? (
+          <Button variant="ghost" onClick={onAdd}>
+            <Plus aria-hidden="true" className="size-4" />
+            {t("timeline.add")}
+          </Button>
+        ) : undefined
       }
     >
       {items.length === 0 ? (
@@ -45,6 +54,7 @@ export function Timeline({
           {items.map((item, index) => {
             const Icon = kindIcons[item.kind];
             const last = index === items.length - 1;
+            const person = contacts?.get(item.contactId);
             return (
               <li key={item.id} className="relative flex gap-4 pb-6 last:pb-0">
                 {last ? null : (
@@ -71,6 +81,14 @@ export function Timeline({
                       {t(`timeline.kinds.${item.kind}`)}
                     </span>
                   </div>
+                  {person ? (
+                    <Link
+                      to={`/contacts/${person.id}`}
+                      className="text-sm font-medium text-accent underline-offset-2 hover:underline"
+                    >
+                      {displayName(person)}
+                    </Link>
+                  ) : null}
                   {item.note ? (
                     <p className="mt-1 whitespace-pre-line text-muted">{item.note}</p>
                   ) : null}

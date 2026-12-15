@@ -1,18 +1,21 @@
-import { Building2, Cake, HeartHandshake, Settings, Users } from "lucide-react";
+import { Building2, Cake, HeartHandshake, History, Settings, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router";
 import { Toaster } from "@/components/Toaster";
 import { SyncIndicator } from "@/features/sync/SyncIndicator";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/cn";
+import { SidebarPanel } from "./SidebarPanel";
 import { UpdatePrompt } from "./UpdatePrompt";
 
+/** `rail` links show on wide screens only; on phones the log opens from "Keep in touch". */
 const links = [
-  { to: "/contacts", key: "nav.contacts", Icon: Users },
-  { to: "/keep-in-touch", key: "nav.keepInTouch", Icon: HeartHandshake },
-  { to: "/companies", key: "nav.companies", Icon: Building2 },
-  { to: "/birthdays", key: "nav.birthdays", Icon: Cake },
-  { to: "/settings", key: "nav.settings", Icon: Settings },
+  { to: "/contacts", key: "nav.contacts", Icon: Users, rail: false },
+  { to: "/keep-in-touch", key: "nav.keepInTouch", Icon: HeartHandshake, rail: false },
+  { to: "/interactions", key: "nav.log", Icon: History, rail: true },
+  { to: "/companies", key: "nav.companies", Icon: Building2, rail: false },
+  { to: "/birthdays", key: "nav.birthdays", Icon: Cake, rail: false },
+  { to: "/settings", key: "nav.settings", Icon: Settings, rail: false },
 ] as const;
 
 /** The app frame: a rail with the wordmark and navigation on wide screens, a tab bar at the bottom on phones. */
@@ -27,7 +30,7 @@ export function Layout() {
         {t("app.skip")}
       </a>
       <aside className="hidden border-r border-line bg-sunken/60 md:block">
-        <div className="sticky top-0 flex h-dvh flex-col gap-8 p-5">
+        <div className="sticky top-0 flex h-dvh flex-col gap-6 overflow-y-auto p-5">
           <Wordmark />
           <SyncIndicator className="w-fit" />
           <nav aria-label={t("app.nav")}>
@@ -52,6 +55,7 @@ export function Layout() {
               ))}
             </ul>
           </nav>
+          <SidebarPanel />
         </div>
       </aside>
 
@@ -69,23 +73,25 @@ export function Layout() {
         aria-label={t("app.nav")}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        <ul className="grid grid-cols-6">
-          {links.map(({ to, key, Icon }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                className={({ isActive }) =>
-                  cn(
-                    "flex flex-col items-center gap-1 px-0.5 py-2.5 text-center text-[0.6875rem] leading-tight font-medium",
-                    isActive ? "text-accent" : "text-muted",
-                  )
-                }
-              >
-                <Icon aria-hidden="true" className="size-5" />
-                {t(key)}
-              </NavLink>
-            </li>
-          ))}
+        <ul className="grid grid-cols-5">
+          {links
+            .filter((l) => !l.rail)
+            .map(({ to, key, Icon }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex flex-col items-center gap-1 px-0.5 py-2.5 text-center text-[0.6875rem] leading-tight font-medium",
+                      isActive ? "text-accent" : "text-muted",
+                    )
+                  }
+                >
+                  <Icon aria-hidden="true" className="size-5" />
+                  {t(key)}
+                </NavLink>
+              </li>
+            ))}
         </ul>
       </nav>
       <UpdatePrompt />
@@ -97,7 +103,7 @@ export function Layout() {
 function Wordmark() {
   const { t } = useTranslation();
   return (
-    <NavLink to="/contacts" className="flex items-center gap-3" aria-label={brand.name}>
+    <NavLink to="/contacts" className="flex items-center gap-3">
       <img src="/favicon.svg" alt="" width={36} height={36} className="rounded-xl" />
       <span className="grid gap-0.5">
         <span className="text-lg leading-none font-bold tracking-tight">{brand.name}</span>

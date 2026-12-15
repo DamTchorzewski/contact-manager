@@ -39,16 +39,20 @@ the app works offline once installed, and nothing is sent anywhere unless you si
 
 ## How it compares
 
-Checked on 2026-12-15 against the vendors' own pages; corrections are welcome.
+Checked on 2026-12-15 on the vendors' own pages (Google Contacts Help, Apple Support, Monica's repository and site);
+"not stated" means their pages do not say so. Corrections are welcome.
 
-|                               | Contact Manager             | Google Contacts     | iCloud Contacts  | Monica                          |
-| ----------------------------- | --------------------------- | ------------------- | ---------------- | ------------------------------- |
-| Account needed                | no                          | Google account      | Apple Account    | yes (hosted or self-hosted)     |
-| Works offline in the browser  | yes (PWA)                   | no                  | no               | no                              |
-| Where the data lives          | your browser; optional sync | Google              | Apple            | Monica's servers or your server |
-| Open source                   | MIT                         | no                  | no               | AGPL-3.0                        |
-| vCard / CSV import and export | both                        | both                | vCard            | vCard                           |
-| Duplicate merge               | yes, side by side           | yes ("Merge & fix") | on Apple devices | no                              |
+|                         | Circlewise                  | Google Contacts     | iCloud Contacts | Monica                          |
+| ----------------------- | --------------------------- | ------------------- | --------------- | ------------------------------- |
+| Account needed          | no                          | Google account      | Apple Account   | hosted sign-up, or self-hosted  |
+| Where the data lives    | your browser; optional sync | Google              | Apple           | Monica's servers or your server |
+| Open source             | MIT                         | no                  | no              | AGPL-3.0                        |
+| Import                  | vCard, CSV, JSON backup     | vCard, CSV          | vCard           | not stated                      |
+| Export                  | vCard, CSV, JSON backup     | vCard, CSV          | vCard           | yes (format not stated)         |
+| Duplicate merge         | yes, side by side           | yes ("Merge & fix") | on iPhone       | not stated                      |
+| Keep-in-touch reminders | yes                         | not stated          | not stated      | yes                             |
+| Interaction history     | yes (timeline)              | edit history only   | not stated      | yes (journal and history)       |
+| Business card scan      | on the device, offline      | not stated          | not stated      | not stated                      |
 
 ## Tech stack
 

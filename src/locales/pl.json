@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Contact Manager",
+    "name": "Circlewise",
     "skip": "Przejdź do treści",
     "nav": "Główna",
     "offlineReady": "Gotowe do pracy offline.",
@@ -19,7 +19,8 @@
     "exchange": "Import / eksport",
     "duplicates": "Duplikaty",
     "keepInTouch": "W kontakcie",
-    "companies": "Firmy"
+    "companies": "Firmy",
+    "log": "Historia"
   },
   "contacts": {
     "title": "Kontakty",
@@ -258,7 +259,7 @@
     "importBody": "Dodaj kontakty z pliku vCard (iPhone, Android, Kontakty Google, Outlook), z pliku CSV albo przywróć kopię zapasową tej aplikacji.",
     "chooseFile": "Wybierz plik .vcf, .csv lub .json",
     "unknownFile": "Ten plik nie jest wizytówką vCard, plikiem CSV ani kopią tej aplikacji.",
-    "notBackup": "Ten plik nie jest kopią zapasową Contact Managera.",
+    "notBackup": "Ten plik nie jest kopią zapasową Circlewise.",
     "foundContacts_one": "{{name}}: znaleziono {{count}} kontakt.",
     "foundContacts_few": "{{name}}: znaleziono {{count}} kontakty.",
     "foundContacts_many": "{{name}}: znaleziono {{count}} kontaktów.",
@@ -435,7 +436,11 @@
     "error": "Sprawdź datę i spróbuj ponownie.",
     "editOf": "Edytuj wpis z {{date}}",
     "deleteOf": "Usuń wpis z {{date}}",
-    "deleted": "Wpis usunięty."
+    "deleted": "Wpis usunięty.",
+    "pageTitle": "Historia kontaktów",
+    "pageIntro": "Wszystkie zapisane spotkania, rozmowy i wiadomości, od najnowszych.",
+    "emptyTitle": "Nic jeszcze nie zapisano",
+    "emptyBody": "Otwórz kontakt i zapisz spotkanie, rozmowę lub wiadomość: pojawi się tutaj."
   },
   "keep": {
     "title": "W kontakcie",
@@ -511,5 +516,8 @@
     "people_many": "{{count}} osób",
     "people_other": "{{count}} osoby",
     "via": "przez: {{name}}"
+  },
+  "rail": {
+    "groups": "Grupy"
   }
 }

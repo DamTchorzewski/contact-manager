@@ -10,6 +10,7 @@ export const ROUTES = [
   "/duplicates",
   "/birthdays",
   "/keep-in-touch",
+  "/interactions",
   "/companies",
   "/settings",
   "/does-not-exist",

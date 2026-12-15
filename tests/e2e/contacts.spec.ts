@@ -58,11 +58,15 @@ test("the editor explains what is wrong and keeps what was typed", async ({ page
 test("sample contacts fill an A–Z list with favourites first", async ({ page }) => {
   await page.goto("/contacts");
   await page.getByRole("button", { name: "Add sample contacts" }).click();
-  await expect(page.getByText("12 contacts")).toBeVisible();
+  await expect(page.getByText("13 contacts")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Favourites" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Ł" })).toBeVisible();
   // the birthday widget may link her too; the A–Z list is the one with list items
-  await page.getByRole("listitem").getByRole("link", { name: "Claire Dubois" }).click();
+  await page
+    .getByRole("main")
+    .getByRole("listitem")
+    .getByRole("link", { name: "Claire Dubois" })
+    .click();
   await expect(page.getByRole("link", { name: "+33 6 12 34 56 78" })).toBeVisible();
 });
 

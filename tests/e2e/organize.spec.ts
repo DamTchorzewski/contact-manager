@@ -19,7 +19,7 @@ test("search finds a contact by a typo and by digits", async ({ page }) => {
   await expect(page.getByRole("list", { name: "Search results" })).toContainText("Anna Kowalska");
 
   await search.fill("");
-  await expect(page.getByText("12 contacts")).toBeVisible();
+  await expect(page.getByText("13 contacts")).toBeVisible();
 });
 
 test("groups tag contacts and filter the list", async ({ page }) => {
@@ -28,7 +28,7 @@ test("groups tag contacts and filter the list", async ({ page }) => {
   await page.getByLabel("First name").fill("Gina");
   await page.getByLabel("New group").fill("Climbing");
   await page.getByRole("button", { name: "Add group" }).click();
-  await expect(page.getByRole("button", { name: "Climbing" })).toHaveAttribute(
+  await expect(page.getByRole("main").getByRole("button", { name: "Climbing" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -41,7 +41,7 @@ test("groups tag contacts and filter the list", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Hugo" })).toBeVisible();
 
   await page.goto("/contacts");
-  await page.getByRole("button", { name: "Climbing" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Climbing" }).click();
   await expect(page.getByText("1 contact", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Hugo" })).toHaveCount(0);
   errors.check();
@@ -64,7 +64,7 @@ test("a photo is cropped, saved and shown; links and the phone flag appear", asy
   const errors = trackErrors(page);
   await page.goto("/contacts/new");
   await page.getByLabel("First name").fill("Pia");
-  await page.locator('input[type="file"]').setInputFiles({
+  await page.getByLabel("Add a photo", { exact: true }).setInputFiles({
     name: "pia.png",
     mimeType: "image/png",
     buffer: PNG,

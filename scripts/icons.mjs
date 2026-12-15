@@ -20,7 +20,7 @@ for (const { file, size, padding } of icons) {
   const inset = Math.round(size * padding);
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
-    `<body style="margin:0;background:#b8432f;display:grid;place-items:center;width:${size}px;height:${size}px">` +
+    `<body style="margin:0;background:#1f1724;display:grid;place-items:center;width:${size}px;height:${size}px">` +
       `<div style="width:${size - 2 * inset}px;height:${size - 2 * inset}px">${svg.replace("<svg", '<svg width="100%" height="100%"')}</div></body>`,
   );
   await page.screenshot({ path: file, omitBackground: false });
