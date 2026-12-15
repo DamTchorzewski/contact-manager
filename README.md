@@ -1,23 +1,23 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
-    <img src="docs/images/banner-light.png" alt="Circlewise: local-first web app for contacts, keep in touch and birthdays" width="900">
-  </picture>
+  <img src="docs/images/logo.svg" alt="" width="56" height="56">
 </p>
 
-<p align="center"><img src="docs/images/showcase.jpg" alt="Circlewise on a desktop and a phone: a contact with a keep-in-touch ring and an interaction log" width="900"></p>
+<h1 align="center">Circlewise</h1>
 
-<p align="center">
-  An address book that lives in your browser: groups, birthdays, duplicate merge and vCard/CSV import, offline and
-  without an account, with optional sync between devices.
-</p>
+<p align="center"><b>An address book that lives in your browser and helps you keep in touch.</b><br>
+Groups, birthdays, a keep-in-touch ring and an interaction log, duplicate merge and vCard/CSV import. Offline and without an account, with optional sync between devices.</p>
 
 <p align="center">
   <a href="https://github.com/DamTchorzewski/contact-manager/actions/workflows/deploy.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DamTchorzewski/contact-manager/deploy.yml?branch=main&style=flat&label=CI"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat"></a>
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=flat">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat">
-  <img alt="PWA" src="https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat">
+  <a href="https://github.com/DamTchorzewski/contact-manager/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/DamTchorzewski/contact-manager?style=flat&color=8b6fd1&include_prereleases"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b6fd1?style=flat"></a>
+  <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-8b6fd1?style=flat"></a>
+  <a href="https://www.typescriptlang.org"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-8b6fd1?style=flat"></a>
+  <img alt="PWA offline" src="https://img.shields.io/badge/PWA-offline-8b6fd1?style=flat">
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.gif" alt="Circlewise in 14 seconds: sample contacts, a search, a profile with its keep-in-touch ring and timeline, the keep-in-touch list and the interaction log" width="860">
 </p>
 
 > **Status:** `1.0.0` is prepared on `develop` and waits for the release; see [docs/status.md](docs/status.md). The
@@ -25,8 +25,6 @@
 > `Phonebook`; its history is kept.
 
 ## About
-
-<p align="center"><img src="docs/images/hero.gif" alt="Circlewise in 14 seconds: sample contacts, a search, a profile with its keep-in-touch ring and timeline, the keep-in-touch list and the interaction log" width="800"></p>
 
 Circlewise is a local-first, open-source contact manager (repository and package name: `contact-manager`). Your contacts are stored in your browser (IndexedDB),
 the app works offline once installed, and nothing is sent anywhere unless you sign in to sync.
@@ -83,6 +81,7 @@ Code, comments, commits and `docs/` are in English.
 
 ## Screenshots
 
+<p align="center"><img src="docs/images/showcase.jpg" alt="Circlewise on a desktop and a phone: a contact with a keep-in-touch ring and an interaction log" width="900"></p>
 <p align="center"><img src="docs/images/desktop-themes.jpg" alt="The contact list in the light theme and a contact in the dark theme" width="900"></p>
 <p align="center"><img src="docs/images/mobile.jpg" alt="Four phone screens: the list, a contact, keep in touch and birthdays" width="900"></p>
 
