@@ -1,6 +1,7 @@
 import type { Contact } from "@/domain/contact";
 import type { Group } from "@/db/db";
-import { interactionInputSchema, type Interaction } from "@/domain/interaction";
+import type { Interaction } from "@/domain/interaction";
+import { interactionInputSchema } from "@/domain/schema";
 
 /** The synced collections under `users/{uid}/`. */
 export const collections = ["contacts", "groups", "avatars", "interactions"] as const;

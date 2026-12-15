@@ -1,11 +1,11 @@
 import {
-  contactInputSchema,
   type Address,
   type Contact,
   type ContactFields,
   type Email,
   type Phone,
 } from "@/domain/contact";
+import { contactInputSchema } from "@/domain/schema";
 
 /** The editor's form state: everything as strings, rows may be empty until saved. */
 export interface Draft {

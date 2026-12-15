@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { restoreContacts } from "@/db/contacts";
-import { undoMerge } from "@/db/merge";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toastDismissed } from "@/store/uiSlice";
 
@@ -35,13 +34,14 @@ export function Toaster() {
               className="rounded-lg px-3 py-1.5 text-sm font-semibold underline underline-offset-2"
               onClick={() => {
                 dispatch(toastDismissed(toast.id));
-                if (toast.undoMerge) void undoMerge(toast.undoMerge);
-                else if (toast.undoInteraction) {
-                  const id = toast.undoInteraction;
-                  // the interaction log is not part of the first screen: its code loads on demand
-                  void import("@/db/interactions").then((m) => m.restoreInteraction(id));
-                }
-                else void restoreContacts(toast.undoDelete ?? []);
+                // merge and the interaction log are not part of the first screen: their code loads on demand
+                const { undoMerge, undoInteraction, undoDelete } = toast;
+                if (undoMerge) void import("@/db/merge").then((m) => m.undoMerge(undoMerge));
+                else if (undoInteraction)
+                  void import("@/db/interactions").then((m) =>
+                    m.restoreInteraction(undoInteraction),
+                  );
+                else void restoreContacts(undoDelete ?? []);
               }}
             >
               {t("app.undo")}

@@ -1,4 +1,3 @@
-import "@/lib/zod";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import i18n from "@/app/i18n";

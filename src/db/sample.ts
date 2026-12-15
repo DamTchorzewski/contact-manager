@@ -128,9 +128,24 @@ const sampleRelations: Record<
     metDaysAgo: 114,
     introducedBy: "Piotr",
     log: [
-      { daysAgo: 114, kind: "intro", title: "Met at a design meetup", note: "Interested in offline-first apps." },
-      { daysAgo: 62, kind: "call", title: "Follow-up call", note: "Agreed to review the new mock-ups next month." },
-      { daysAgo: 3, kind: "meeting", title: "Coffee", note: "Talked about the portfolio redesign." },
+      {
+        daysAgo: 114,
+        kind: "intro",
+        title: "Met at a design meetup",
+        note: "Interested in offline-first apps.",
+      },
+      {
+        daysAgo: 62,
+        kind: "call",
+        title: "Follow-up call",
+        note: "Agreed to review the new mock-ups next month.",
+      },
+      {
+        daysAgo: 3,
+        kind: "meeting",
+        title: "Coffee",
+        note: "Talked about the portfolio redesign.",
+      },
     ],
   },
   Bartosz: {

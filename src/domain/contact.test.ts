@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { contactInputSchema, displayName, initials } from "./contact";
+import { displayName, initials } from "./contact";
+import { contactInputSchema } from "./schema";
 
 describe("contactInputSchema", () => {
   it("fills the defaults of a minimal contact", () => {

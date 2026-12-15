@@ -1,8 +1,9 @@
-import { z } from "zod";
-import { contactInputSchema, type Contact, type ContactFields } from "@/domain/contact";
+import { z } from "@/lib/zod";
+import type { Contact, ContactFields } from "@/domain/contact";
+import { contactInputSchema, interactionInputSchema } from "@/domain/schema";
 import { deriveFields } from "@/domain/contactList";
 import { uuidv7 } from "@/domain/id";
-import { interactionInputSchema, type Interaction } from "@/domain/interaction";
+import type { Interaction } from "@/domain/interaction";
 import type { ImportedContact } from "@/domain/vcard/read";
 import type { VCardSource } from "@/domain/vcard/write";
 import { base64ToBlob, blobToBase64 } from "@/lib/download";

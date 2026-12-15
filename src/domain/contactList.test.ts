@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { contactInputSchema, type Contact } from "./contact";
+import type { Contact } from "./contact";
+import { contactInputSchema } from "./schema";
 import { deriveFields, letterOf, listName, sectionByLetter } from "./contactList";
 
 function contact(

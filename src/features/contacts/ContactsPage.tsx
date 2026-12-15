@@ -13,7 +13,6 @@ import { useTranslation } from "react-i18next";
 import { Button, ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
-import { addSampleContacts } from "@/db/sample";
 import { tintClass } from "@/components/tints";
 import { sectionByLetter } from "@/domain/contactList";
 import { createSearch } from "@/domain/search";
@@ -85,7 +84,9 @@ export function ContactsPage() {
           icon={<BookUser className="size-7" />}
         >
           {newButton}
-          <Button onClick={() => void addSampleContacts(region)}>
+          <Button
+            onClick={() => void import("@/db/sample").then((m) => m.addSampleContacts(region))}
+          >
             <Sparkles aria-hidden="true" className="size-4" />
             {t("contacts.addSample")}
           </Button>
