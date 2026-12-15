@@ -4,11 +4,11 @@ import {
   cadenceStatus,
   companiesOf,
   daysBetween,
-  interactionInputSchema,
   lastInteractionByContact,
   relationshipInsights,
   sortTimeline,
 } from "./interaction";
+import { interactionInputSchema } from "./schema";
 
 const created = Date.UTC(2026, 0, 1, 12);
 

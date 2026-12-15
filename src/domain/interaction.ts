@@ -1,22 +1,12 @@
-import { z } from "zod";
-import { isoDateSchema, type Contact } from "./contact";
+import type { Contact } from "./contact";
+import type { InteractionFields } from "./schema";
+
+export type { InteractionFields, InteractionInput } from "./schema";
 
 /** The interaction log of a contact (timeline): what happened, when, and how. Pure data: no Dexie, no React. */
 
 export const interactionKinds = ["meeting", "call", "message", "email", "intro", "other"] as const;
 export type InteractionKind = (typeof interactionKinds)[number];
-
-export const interactionInputSchema = z.object({
-  contactId: z.string().min(1).max(64),
-  /** The day it happened, `YYYY-MM-DD`. */
-  on: isoDateSchema,
-  kind: z.enum(interactionKinds),
-  title: z.string().trim().max(120).default(""),
-  note: z.string().trim().max(2000).default(""),
-});
-
-export type InteractionInput = z.input<typeof interactionInputSchema>;
-export type InteractionFields = z.output<typeof interactionInputSchema>;
 
 export interface Interaction extends InteractionFields {
   id: string;

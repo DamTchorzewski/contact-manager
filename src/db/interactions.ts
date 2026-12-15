@@ -1,8 +1,5 @@
-import {
-  interactionInputSchema,
-  type Interaction,
-  type InteractionInput,
-} from "@/domain/interaction";
+import type { Interaction, InteractionInput } from "@/domain/interaction";
+import { interactionInputSchema } from "@/domain/schema";
 import { uuidv7 } from "@/domain/id";
 import { db, type ContactsDb } from "./db";
 

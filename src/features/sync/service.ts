@@ -33,7 +33,8 @@ import {
 } from "firebase/firestore";
 import { db } from "@/db/db";
 import { TRASH_DAYS } from "@/db/trash";
-import { contactInputSchema, type Contact } from "@/domain/contact";
+import type { Contact } from "@/domain/contact";
+import { contactInputSchema } from "@/domain/schema";
 import { deriveFields } from "@/domain/contactList";
 import { base64ToBlob, blobToBase64 } from "@/lib/download";
 import { store } from "@/store";

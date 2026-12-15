@@ -1,4 +1,4 @@
-import { contactInputSchema, type Contact, type ContactInput, type Phone } from "@/domain/contact";
+import type { Contact, ContactInput, Phone } from "@/domain/contact";
 import { deriveFields } from "@/domain/contactList";
 import { uuidv7 } from "@/domain/id";
 import { toE164 } from "@/domain/phone";
@@ -15,6 +15,7 @@ export async function createContact(
   database: ContactsDb = db,
   now = Date.now(),
 ): Promise<Contact> {
+  const { contactInputSchema } = await import("@/domain/schema");
   const fields = contactInputSchema.parse(input);
   const contact: Contact = {
     ...fields,
@@ -38,6 +39,7 @@ export async function updateContact(
 ): Promise<Contact> {
   const existing = await database.contacts.get(id);
   if (!existing) throw new Error(`contact ${id} not found`);
+  const { contactInputSchema } = await import("@/domain/schema");
   const fields = contactInputSchema.parse(input);
   // re-normalise only what the user typed: a stored E.164 of an unchanged number stays
   const contact: Contact = {

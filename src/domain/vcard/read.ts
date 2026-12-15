@@ -1,11 +1,6 @@
-import { z } from "zod";
-import {
-  contactInputSchema,
-  type Address,
-  type ContactFields,
-  type Email,
-  type Phone,
-} from "../contact";
+import { z } from "@/lib/zod";
+import { type Address, type ContactFields, type Email, type Phone } from "../contact";
+import { contactInputSchema } from "../schema";
 import { socialLink } from "../social";
 import { splitEscaped, tokenize, unescapeText, type VProperty } from "./tokenize";
 

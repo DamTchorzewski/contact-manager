@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactInputSchema } from "@/domain/contact";
+import { contactInputSchema } from "@/domain/schema";
 import { toE164 } from "@/domain/phone";
 import { sampleContacts } from "./sample";
 
