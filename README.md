@@ -21,10 +21,12 @@
 </p>
 
 > **Status:** `1.0.0` is prepared on `develop` and waits for the release; see [docs/status.md](docs/status.md). The
-> live demo, the hero GIF and the release badges arrive with it. This repository was the 2023 course project
+> live demo and the release badges arrive with it. This repository was the 2023 course project
 > `Phonebook`; its history is kept.
 
 ## About
+
+<p align="center"><img src="docs/images/hero.gif" alt="Circlewise in 14 seconds: sample contacts, a search, a profile with its keep-in-touch ring and timeline, the keep-in-touch list and the interaction log" width="800"></p>
 
 Circlewise is a local-first, open-source contact manager (repository and package name: `contact-manager`). Your contacts are stored in your browser (IndexedDB),
 the app works offline once installed, and nothing is sent anywhere unless you sign in to sync.
@@ -147,8 +149,7 @@ decision records in [docs/adr/](docs/adr/).
 Work happens on `<type>/<topic>` branches merged into `develop` by pull request, and `develop` is released into
 `main` (`reops/standards/git.md`, `workflows.md`). **Departures from the standards (and why):**
 
-- No "Open site" button and no hero GIF yet: the live demo starts with the release, and the build machine has no
-  screen recorder for the GIF.
+- No "Open site" button yet: the live demo starts with the release.
 - No cookies and no consent banner, so no `cookies.spec.ts`; every e2e test instead fails on a request to another
   host, which proves nothing leaves the browser while signed out.
 - A service worker: the app must work offline.
