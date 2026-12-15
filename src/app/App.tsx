@@ -12,11 +12,13 @@ import { router } from "./router";
 
 export function App() {
   useEffect(() => {
-    void loadSettings().then((settings) => {
-      // the language belongs to this browser (localStorage, read before the first paint), not to the data
-      store.dispatch(settingsLoaded({ ...settings, language: i18n.language as Language }));
-      applyTheme(settings.theme);
-    });
+    // main.tsx reads the settings before the first render; this is the fallback when the database was slow
+    if (!store.getState().settings.loaded)
+      void loadSettings().then((settings) => {
+        // the language belongs to this browser (localStorage, read before the first paint), not to the data
+        store.dispatch(settingsLoaded({ ...settings, language: i18n.language as Language }));
+        applyTheme(settings.theme);
+      });
     // contacts deleted more than 30 days ago leave the trash for good
     void purgeTrash();
     // the Firebase chunk loads only for a user who turned sync on here, or who opens an e-mail sign-in link
