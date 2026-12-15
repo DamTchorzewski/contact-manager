@@ -9,7 +9,7 @@
 //   - the TLS certificate is not about to expire.
 //
 // Env (all optional):
-//   SITE_URL       default https://contact-manager.damreboot.pl (an argument overrides it)
+//   APP_URL       default https://contact-manager.damreboot.pl (an argument overrides it)
 //   SSL_MIN_DAYS   default 14
 
 import { appendFile } from "node:fs/promises";
@@ -17,7 +17,7 @@ import tls from "node:tls";
 
 const SITE = (
   process.argv[2] ||
-  process.env.SITE_URL ||
+  process.env.APP_URL ||
   "https://contact-manager.damreboot.pl"
 ).replace(/\/$/, "");
 if (!/^https?:\/\//.test(SITE)) {

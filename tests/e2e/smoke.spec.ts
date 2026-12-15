@@ -21,6 +21,8 @@ for (const route of ROUTES) {
 test("the skip link moves focus to the main content", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard flow");
   await page.goto("/contacts");
+  // the app renders after it has read the database (main.tsx), so the first Tab waits for the page
+  await expect(page.locator("h1")).toBeVisible();
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();

@@ -8,7 +8,7 @@
 # Any failure opens (or comments on) an issue labelled `weekly-failure`. Needed because a site can break with no
 # change to the code (an expired certificate, a changed API, a host that stops answering).
 #
-# Repository variable SITE_URL (optional, defaults to https://contact-manager.damreboot.pl).
+# Repository variable APP_URL (optional, defaults to https://contact-manager.damreboot.pl).
 # Standard: reops/standards/workflows.md and firebase-hosting.md (global, outside this repo)
 
 name: Weekly
@@ -39,7 +39,7 @@ jobs:
 
       - name: Health check
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://contact-manager.damreboot.pl' }}
+          APP_URL: ${{ vars.APP_URL || 'https://contact-manager.damreboot.pl' }}
         run: node scripts/health-check.mjs
 
   report-failure:
