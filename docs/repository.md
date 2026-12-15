@@ -7,17 +7,16 @@ the same day. The repository is **public**, as it was before; nothing below has 
 
 ## About
 
-Set on GitHub on 2026-12-15 (description and topics; the website is not changed yet).
+Set on GitHub on 2026-12-15 (description and topics; the website set on 2026-12-15).
 
-- **Description:** `Circlewise: local-first personal CRM and contact manager: keep-in-touch reminders, interaction timeline, companies, business-card scan, duplicate merge and vCard/CSV, offline in your browser with optional sync.`
-- **Website:** `https://contact-manager.damreboot.pl` (after the Firebase step below); today it still points at the old
-  Netlify demo of the course app.
+- **Description:** `Local-first personal CRM with keep-in-touch reminders, an interaction timeline and vCard import, offline in the browser.`
+- **Website:** `https://contact-manager.damreboot.pl`
 - **Topics (16):** `contacts`, `contact-manager`, `address-book`, `personal-crm`, `vcard`, `ocr`, `local-first`, `offline-first`, `pwa`, `indexeddb`, `dexie`, `react`, `typescript`, `redux-toolkit`, `firebase`, `open-source`
 - Show _Releases_ and _Packages_, hide _Deployments_.
 
 ```bash
 gh repo edit DamTchorzewski/contact-manager \
-  --description "Circlewise: local-first personal CRM and contact manager: keep-in-touch reminders, interaction timeline, companies, business-card scan, duplicate merge and vCard/CSV, offline in your browser with optional sync." \
+  --description "Local-first personal CRM with keep-in-touch reminders, an interaction timeline and vCard import, offline in the browser." \
   --add-topic contacts,contact-manager,address-book,personal-crm,vcard,ocr,local-first,offline-first,pwa,indexeddb,dexie,react,typescript,redux-toolkit,firebase,open-source
 # once the demo is live:
 gh repo edit DamTchorzewski/contact-manager --homepage https://contact-manager.damreboot.pl
