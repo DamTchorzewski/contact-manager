@@ -17,12 +17,23 @@ export function purgeDate(c: Pick<Contact, "deletedAt">): number {
   return (c.deletedAt ?? 0) + TRASH_DAYS * DAY_MS;
 }
 
-/** Removes trashed contacts for good, with their photos. */
+/**
+ * Removes trashed contacts for good, with their photos. Their interaction log becomes tombstones, so a synced
+ * account drops it too; the tombstones go after the trash period.
+ */
 export async function deleteForever(
   ids: readonly string[],
   database: ContactsDb = db,
+  now = Date.now(),
 ): Promise<void> {
-  await database.contacts.bulkDelete([...ids]);
+  await database.transaction("rw", database.contacts, database.interactions, async () => {
+    await database.contacts.bulkDelete([...ids]);
+    await database.interactions
+      .where("contactId")
+      .anyOf([...ids])
+      .filter((i) => i.deletedAt === undefined)
+      .modify({ deletedAt: now, updatedAt: now, dirty: 1 });
+  });
   await removeOrphanAvatars(database);
 }
 
@@ -32,6 +43,10 @@ export async function purgeTrash(database: ContactsDb = db, now = Date.now()): P
   const old = await database.contacts
     .filter((c) => c.deletedAt !== undefined && c.deletedAt < cutoff)
     .primaryKeys();
-  if (old.length) await deleteForever(old, database);
+  if (old.length) await deleteForever(old, database, now);
+  // interaction tombstones that had time to sync
+  await database.interactions
+    .filter((i) => i.deletedAt !== undefined && i.deletedAt < cutoff && i.dirty === 0)
+    .delete();
   return old.length;
 }

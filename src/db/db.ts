@@ -1,5 +1,6 @@
 import { Dexie, type EntityTable } from "dexie";
 import type { Contact } from "@/domain/contact";
+import type { Interaction } from "@/domain/interaction";
 
 /** A label with a colour; a contact lists the ids of its groups. */
 export interface Group {
@@ -36,6 +37,7 @@ export type ContactsDb = Dexie & {
   contacts: EntityTable<Contact, "id">;
   groups: EntityTable<Group, "id">;
   avatars: EntityTable<Avatar, "id">;
+  interactions: EntityTable<Interaction, "id">;
   settings: EntityTable<SettingRow, "key">;
   meta: EntityTable<MetaRow, "key">;
 };
@@ -52,6 +54,10 @@ export function createDb(name = DB_NAME): ContactsDb {
     avatars: "id, updatedAt, dirty",
     settings: "key",
     meta: "key",
+  });
+  // the interaction log (timeline) of each contact; contacts gain optional fields only, so no upgrade step
+  db.version(2).stores({
+    interactions: "id, contactId, on, updatedAt, dirty",
   });
   return db;
 }

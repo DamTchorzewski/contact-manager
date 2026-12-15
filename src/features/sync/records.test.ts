@@ -49,4 +49,16 @@ describe("sync records", () => {
       })?.authDomain,
     ).toBe(location.host);
   });
+  it("validates a remote interaction and drops a broken one", async () => {
+    const { interactionFromRemote } = await import("./records");
+    expect(
+      interactionFromRemote("i1", {
+        contactId: "c1",
+        on: "2026-12-12",
+        kind: "call",
+        updatedAt: 5,
+      }),
+    ).toMatchObject({ id: "i1", createdAt: 5, dirty: 0, title: "" });
+    expect(interactionFromRemote("i1", { contactId: "c1", on: "bad", kind: "call" })).toBeNull();
+  });
 });

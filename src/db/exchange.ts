@@ -2,6 +2,7 @@ import { z } from "zod";
 import { contactInputSchema, type Contact, type ContactFields } from "@/domain/contact";
 import { deriveFields } from "@/domain/contactList";
 import { uuidv7 } from "@/domain/id";
+import { interactionInputSchema, type Interaction } from "@/domain/interaction";
 import type { ImportedContact } from "@/domain/vcard/read";
 import type { VCardSource } from "@/domain/vcard/write";
 import { base64ToBlob, blobToBase64 } from "@/lib/download";
@@ -128,8 +129,10 @@ export const backupSchema = z.object({
     z.object({ id: z.string(), type: z.string(), base64: z.string(), updatedAt: z.number() }),
   ),
   settings: z.array(z.object({ key: z.string(), value: z.unknown() })),
+  /** Added after the first release; an older backup has none. */
+  interactions: z.array(z.record(z.string(), z.unknown())).default([]),
 });
-export type Backup = z.infer<typeof backupSchema>;
+export type Backup = z.input<typeof backupSchema>;
 
 export async function createBackup(database: ContactsDb = db, now = new Date()): Promise<Backup> {
   const avatars = await database.avatars.toArray();
@@ -148,10 +151,17 @@ export async function createBackup(database: ContactsDb = db, now = new Date()):
       })),
     ),
     settings: await database.settings.toArray(),
+    interactions: (await database.interactions.toArray()) as unknown as Record<string, unknown>[],
   };
 }
 
 const storedContact = z.looseObject({
+  id: z.string().min(1),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+  deletedAt: z.number().optional(),
+});
+const storedInteraction = interactionInputSchema.extend({
   id: z.string().min(1),
   createdAt: z.number(),
   updatedAt: z.number(),
@@ -203,15 +213,29 @@ export async function restoreBackup(
     const parsed = storedGroup.safeParse(g);
     return parsed.success ? [{ ...parsed.data, dirty: 1 as const }] : [];
   });
+  const interactions: Interaction[] = backup.interactions.flatMap((i) => {
+    const parsed = storedInteraction.safeParse(i);
+    if (!parsed.success) return [];
+    const { deletedAt, ...rest } = parsed.data;
+    return [{ ...rest, ...(deletedAt ? { deletedAt } : {}), dirty: 1 as const }];
+  });
   await database.transaction(
     "rw",
-    [database.contacts, database.groups, database.avatars, database.settings],
+    [
+      database.contacts,
+      database.groups,
+      database.avatars,
+      database.settings,
+      database.interactions,
+    ],
     async () => {
       await Promise.all([
         database.contacts.clear(),
         database.groups.clear(),
         database.avatars.clear(),
+        database.interactions.clear(),
       ]);
+      await database.interactions.bulkAdd(interactions);
       await database.contacts.bulkAdd(contacts);
       await database.groups.bulkAdd(groups);
       await database.avatars.bulkAdd(
