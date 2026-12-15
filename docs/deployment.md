@@ -30,15 +30,19 @@ health check.
 
 ## Variables and secrets
 
-The app reads only the public Firebase web config of the optional sync (built into the bundle on purpose; the
+There is no secret: the deploy job signs in to Google Cloud without a key (Workload Identity Federation, the
+`google-github-actions/auth` step), because the owner's organisation blocks service account JSON keys
+(`iam.disableServiceAccountKeyCreation`). firebase-tools uses the credentials that step writes for Hosting and for
+`firestore.rules`. The app reads only the public Firebase web config of the optional sync (built into the bundle on purpose; the
 security rules protect the data); the rest is read by the scripts.
 
-| Name                        | Kind     | Where                      | Required  | Empty means                                                               |
-| --------------------------- | -------- | -------------------------- | --------- | ------------------------------------------------------------------------- |
-| `APP_URL`                   | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`                                    |
-| `FIREBASE_PROJECT`          | variable | `production`, `.env.local` | deploy    | the deploy stops with a message                                           |
-| `FIREBASE_SERVICE_ACCOUNT`  | secret   | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`)                         |
-| `VITE_FIREBASE_API_KEY`     | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
-| `VITE_FIREBASE_APP_ID`      | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
-| `VITE_FIREBASE_PROJECT_ID`  | variable | repository, `.env.local`   | no        | sync is off; mirror of `FIREBASE_PROJECT` (Vite reads `VITE_` names only) |
-| `VITE_FIREBASE_AUTH_DOMAIN` | variable | repository, `.env.local`   | no        | the app's own address (Firebase Hosting serves `/__/auth`)                |
+| Name                             | Kind     | Where                      | Required  | Empty means                                                               |
+| -------------------------------- | -------- | -------------------------- | --------- | ------------------------------------------------------------------------- |
+| `APP_URL`                        | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`                                    |
+| `FIREBASE_PROJECT`               | variable | `production`, `.env.local` | deploy    | the deploy stops with a message                                           |
+| `GCP_SERVICE_ACCOUNT`            | variable | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`)                         |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | variable | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`)                         |
+| `VITE_FIREBASE_API_KEY`          | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
+| `VITE_FIREBASE_APP_ID`           | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
+| `VITE_FIREBASE_PROJECT_ID`       | variable | repository, `.env.local`   | no        | sync is off; mirror of `FIREBASE_PROJECT` (Vite reads `VITE_` names only) |
+| `VITE_FIREBASE_AUTH_DOMAIN`      | variable | repository, `.env.local`   | no        | the app's own address (Firebase Hosting serves `/__/auth`)                |

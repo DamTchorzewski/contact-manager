@@ -9,9 +9,10 @@
 # it deploys the build of the Build job and then runs the health check.
 #
 # Environment "production" (Settings → Environments, Deployment branches: main only), used by the deploy job:
-#   secret     FIREBASE_SERVICE_ACCOUNT  JSON key of a service account with the "Firebase Hosting Admin" role
-#                                        (Google Cloud → IAM → Service accounts → Keys)
-#   variable   FIREBASE_PROJECT          Firebase project ID (console → Project settings)
+#   variable   FIREBASE_PROJECT          Firebase project ID (damreboot-circlewise)
+#   variable   GCP_SERVICE_ACCOUNT       deploy service account (Firebase Hosting Admin, Firebase Rules Admin)
+#   variable   GCP_WORKLOAD_IDENTITY_PROVIDER  Workload Identity provider that lets this repository act as it
+# No secret: the deploy signs in without a key (Workload Identity Federation); the organisation blocks JSON keys.
 # Repository level (Settings → Secrets and variables → Actions):
 #   variable   APP_URL                  default https://contact-manager.damreboot.pl
 #   variable   VITE_FIREBASE_API_KEY     public web config of the optional sync; empty = sync off in the build
@@ -88,6 +89,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # id-token: GitHub's OIDC token, exchanged for short-lived Google credentials (no stored key)
+    permissions:
+      contents: read
+      id-token: write
     environment:
       name: production
       url: ${{ vars.APP_URL || 'https://contact-manager.damreboot.pl' }}
@@ -107,9 +112,16 @@ jobs:
           name: dist-${{ github.run_id }}
           path: dist
 
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      # firebase-tools reads the credentials the auth step wrote (GOOGLE_APPLICATION_CREDENTIALS), for Hosting and
+      # for the firestore.rules deploy
       - name: Upload to Firebase Hosting and check the live site
         env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_PROJECT: ${{ vars.FIREBASE_PROJECT }}
           APP_URL: ${{ vars.APP_URL || 'https://contact-manager.damreboot.pl' }}
         run: pnpm deploy:firebase --skip-build
