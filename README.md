@@ -1,4 +1,4 @@
-<h1 align="center">Contact Manager</h1>
+<h1 align="center">Circlewise</h1>
 
 <p align="center">
   An address book that lives in your browser: groups, birthdays, duplicate merge and vCard/CSV import, offline and
@@ -19,7 +19,7 @@
 
 ## About
 
-Contact Manager is a local-first, open-source contact manager. Your contacts are stored in your browser (IndexedDB),
+Circlewise is a local-first, open-source contact manager (repository and package name: `contact-manager`). Your contacts are stored in your browser (IndexedDB),
 the app works offline once installed, and nothing is sent anywhere unless you sign in to sync.
 
 ## Features
@@ -28,6 +28,11 @@ the app works offline once installed, and nothing is sent anywhere unless you si
   website and profile links; a photo cropped and compressed in the browser, or coloured initials.
 - **Find and tidy**: fuzzy search over names, numbers, companies, e-mails and notes (typos and missing Polish letters
   allowed), an A–Z index, groups as coloured tags, favourites, a trash that empties itself after 30 days, Undo.
+- **Keep in touch**: a cadence per person (every 7 to 365 days) shown as a ring, a list with the most overdue first,
+  an optional daily reminder, an interaction log (meetings, calls, messages) per contact and for everyone, insights
+  (first met, average gap, who introduced you), companies with their people.
+- **Business card scan**: a photo of a card is read on the device (Tesseract.js, English and Polish, loaded only when
+  used) and fills the new contact's fields; the image never leaves the browser.
 - **Duplicates**: contacts sharing a number (E.164), an e-mail or a full name are compared side by side and merged
   without losing a single value.
 - **Birthdays**: a widget for today, this week and this month, optional system notifications, an `.ics` calendar file.
@@ -56,14 +61,14 @@ Checked on 2026-12-15 on the vendors' own pages (Google Contacts Help, Apple Sup
 
 ## Tech stack
 
-|         |                                                                               |
-| ------- | ----------------------------------------------------------------------------- |
-| Stack   | React 19, TypeScript 6 (strict), Vite 8, React Router 8                       |
-| State   | Redux Toolkit (UI state only), Dexie + `useLiveQuery` (data)                  |
-| UI      | Tailwind CSS 4, Fraunces and Inter Tight (self-hosted), Lucide icons, i18next |
-| Data    | IndexedDB through Dexie; optional Firebase Auth + Firestore sync              |
-| Tests   | Vitest, Testing Library, fake-indexeddb, Playwright, axe-core (WCAG 2.2 AA)   |
-| Hosting | Firebase Hosting (static), GitHub Actions                                     |
+|         |                                                                             |
+| ------- | --------------------------------------------------------------------------- |
+| Stack   | React 19, TypeScript 6 (strict), Vite 8, React Router 8                     |
+| State   | Redux Toolkit (UI state only), Dexie + `useLiveQuery` (data)                |
+| UI      | Tailwind CSS 4, Inter Tight (self-hosted), Lucide icons, i18next            |
+| Data    | IndexedDB through Dexie; optional Firebase Auth + Firestore sync            |
+| Tests   | Vitest, Testing Library, fake-indexeddb, Playwright, axe-core (WCAG 2.2 AA) |
+| Hosting | Firebase Hosting (static), GitHub Actions                                   |
 
 Code, comments, commits and `docs/` are in English.
 

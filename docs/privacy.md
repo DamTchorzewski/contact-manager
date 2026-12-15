@@ -1,6 +1,6 @@
 # Privacy
 
-What Contact Manager stores and sends, as a checkable promise (`reops/standards/open-source.md`, Privacy). The
+What Circlewise stores and sends, as a checkable promise (`reops/standards/open-source.md`, Privacy). The
 settings page says the same in one line.
 
 - **No telemetry, analytics or crash reporting.** Nothing is on by default, and nothing exists to switch on.

@@ -1,6 +1,6 @@
 # Deployment
 
-How Contact Manager is released and hosted. The repository settings that go with it are in [repository.md](repository.md).
+How Circlewise is released and hosted. The repository settings that go with it are in [repository.md](repository.md).
 
 ## Flow
 
