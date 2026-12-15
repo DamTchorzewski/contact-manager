@@ -1,6 +1,6 @@
 {
   "name": "contact-manager",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Local-first, open-source contact manager. Groups, birthdays, duplicate merge and vCard/CSV import that work offline in your browser, with optional sync.",
   "author": "DamReboot IT Damian Chabracki",
   "license": "MIT",
