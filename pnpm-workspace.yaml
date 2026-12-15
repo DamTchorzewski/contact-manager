@@ -1,0 +1,10 @@
+# Install scripts that run: esbuild needs its binary; the Firebase ones only write optional defaults; tesseract.js
+# only prints a funding message.
+allowBuilds:
+  "@firebase/util": false
+  esbuild: true
+  protobufjs: false
+  tesseract.js: false
+
+# pnpm 11 refuses packages published in the last 24 hours by default. Switched off: it only delayed updates.
+minimumReleaseAge: 0

@@ -1,24 +1,36 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# dependencies
+/node_modules
 
-node_modules
-dist
-dist-ssr
-*.local
+# build
+/dist/
+*.tsbuildinfo
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# testing
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# env files (secrets never go to git; the example file is tracked)
+.env*
+!.env.example
+
+# misc
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.log
+
+# Firebase CLI cache
+/.firebase/
+
+# local Claude / editor state
+/.claude/settings.local.json
+/.claude/worktrees/
+/.impeccable/
+
+# local working files (renders, exports, notes): never committed
+/.scratch/
+/release/
+release-notes.md
+
+# vite-plugin-pwa dev service worker
+/dev-dist/

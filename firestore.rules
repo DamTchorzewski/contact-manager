@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Contact Manager sync (docs/adr/0004): a signed-in user reads and writes only
+// users/{uid}/{contacts|groups|avatars|interactions}.
+// Every document carries its own id, a client edit time and the server time of the write; sizes are capped.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validWrite(id) {
+      let d = request.resource.data;
+      return d.id == id
+        && d.updatedAt is number
+        && d.syncedAt == request.time
+        && (!('deletedAt' in d) || d.deletedAt is number);
+    }
+
+    match /users/{uid}/contacts/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.keys().size() <= 40;
+    }
+
+    match /users/{uid}/groups/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+    }
+
+    match /users/{uid}/avatars/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.base64 is string && request.resource.data.base64.size() <= 200000;
+    }
+
+    match /users/{uid}/interactions/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validWrite(id)
+        && request.resource.data.keys().size() <= 12
+        && request.resource.data.contactId is string && request.resource.data.contactId.size() <= 64
+        && request.resource.data.on is string && request.resource.data.on.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.kind in ['meeting', 'call', 'message', 'email', 'intro', 'other']
+        && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 120))
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 2000));
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
