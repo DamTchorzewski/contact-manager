@@ -1,4 +1,11 @@
-<h1 align="center">Circlewise</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
+    <img src="docs/images/banner-light.png" alt="Circlewise: local-first web app for contacts, keep in touch and birthdays" width="900">
+  </picture>
+</p>
+
+<p align="center"><img src="docs/images/showcase.jpg" alt="Circlewise on a desktop and a phone: a contact with a keep-in-touch ring and an interaction log" width="900"></p>
 
 <p align="center">
   An address book that lives in your browser: groups, birthdays, duplicate merge and vCard/CSV import, offline and
@@ -13,9 +20,9 @@
   <img alt="PWA" src="https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat">
 </p>
 
-> **Status:** in development toward `v1.0.0`; see [docs/status.md](docs/status.md). The banner, hero GIF, live demo
-> and release badges arrive with the launch (milestone M7 of [docs/plan.md](docs/plan.md)). This repository was the
-> 2023 course project `Phonebook`; its history is kept.
+> **Status:** `1.0.0` is prepared on `develop` and waits for the release; see [docs/status.md](docs/status.md). The
+> live demo, the hero GIF and the release badges arrive with it. This repository was the 2023 course project
+> `Phonebook`; its history is kept.
 
 ## About
 
@@ -71,6 +78,13 @@ Checked on 2026-12-15 on the vendors' own pages (Google Contacts Help, Apple Sup
 | Hosting | Firebase Hosting (static), GitHub Actions                                   |
 
 Code, comments, commits and `docs/` are in English.
+
+## Screenshots
+
+<p align="center"><img src="docs/images/desktop-themes.jpg" alt="The contact list in the light theme and a contact in the dark theme" width="900"></p>
+<p align="center"><img src="docs/images/mobile.jpg" alt="Four phone screens: the list, a contact, keep in touch and birthdays" width="900"></p>
+
+All data in the images is the app's invented sample data.
 
 ## Quick start
 
@@ -133,6 +147,8 @@ decision records in [docs/adr/](docs/adr/).
 Work happens on `<type>/<topic>` branches merged into `develop` by pull request, and `develop` is released into
 `main` (`reops/standards/git.md`, `workflows.md`). **Departures from the standards (and why):**
 
+- No "Open site" button and no hero GIF yet: the live demo starts with the release, and the build machine has no
+  screen recorder for the GIF.
 - No cookies and no consent banner, so no `cookies.spec.ts`; every e2e test instead fails on a request to another
   host, which proves nothing leaves the browser while signed out.
 - A service worker: the app must work offline.
