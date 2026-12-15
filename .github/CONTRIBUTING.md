@@ -1,6 +1,6 @@
-# Contributing to Contact Manager
+# Contributing to Circlewise
 
-Thanks for helping. Contact Manager is a React 19 + TypeScript app that runs fully in the browser; this page is the short
+Thanks for helping. Circlewise is a React 19 + TypeScript app that runs fully in the browser; this page is the short
 version, the details are linked.
 
 ## Set up

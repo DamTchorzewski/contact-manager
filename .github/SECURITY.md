@@ -17,6 +17,6 @@ reporting). Do not open a public issue.
 You get an answer within 7 days, and a fix or a plan within 30 days for a confirmed issue. When the fix is
 released, the advisory is published with credit to you unless you prefer otherwise.
 
-Contact Manager runs in the browser and, signed out, sends nothing to a server. Signed in, it syncs the user's own
+Circlewise runs in the browser and, signed out, sends nothing to a server. Signed in, it syncs the user's own
 contacts to Firebase. Reports about the content security policy, the Firestore security rules, the local storage of
 contacts or a dependency are especially welcome.

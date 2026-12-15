@@ -1,23 +1,26 @@
 # Front end
 
-The look and the UI rules of Contact Manager. Tokens live in `src/styles/main.css`; the layout in
+The look and the UI rules of Circlewise. Tokens live in `src/styles/main.css`; the layout in
 `src/app/Layout.tsx`.
 
 ## Direction
 
-An address book on a desk: the light theme is a paper index card (warm paper `#f6f1e7`, card `#fffdf8`, ink
-`#1d1b18`), the dark theme the same card under a lamp (`#121417`, `#1b1e22`, ink `#ece6da`). One accent, the red of
-an index tab (`#a83b28` light, `#ee8a72` dark), used for the active navigation edge, the logo and primary actions.
+A calm personal CRM (owner's concept, 2026-12-15): the dark theme is plum-black (paper `#141017`, card `#1e1823`, ink
+`#f4ece3`) with a cream/peach accent (`#f5c9a3`) for primary actions and a lavender ring (`#c8b5f4`) for the
+keep-in-touch rings, the avatar ring and focus. The light theme is warm cream (`#f7f1ea` paper, `#fffaf5` card, ink
+`#221a27`) with a burnt-peach accent (`#96441f`) and a violet ring (`#8a6fd6`). The logo is a peach-to-lavender ring
+around a dot (`public/favicon.svg`; `node scripts/icons.mjs` renders the PNG icons).
 
 ## Type
 
-- **Fraunces** (variable, self-hosted) for headings and contact names: a warm serif that reads like a written card.
-- **Inter Tight** (variable, self-hosted) for the interface and data (numbers, e-mails).
+- **Inter Tight** (variable, self-hosted, Latin subsets) for everything: headings, the interface and data.
 
 ## Layout
 
-- Wide screens: a left rail (wordmark, navigation with an accent edge on the active item), content on the right.
-- Phones: a top bar with the wordmark and a bottom tab bar (Contacts, Birthdays, Settings), clear of the safe area.
+- Wide screens: a left rail (wordmark, sync state, navigation, groups as quick filters with counts, the next two
+  birthdays), content on the right; the contact detail has a side column (duplicate hint, vCard QR, insights).
+- Phones: a top bar with the wordmark and a bottom tab bar (Contacts, Keep in touch, Companies, Birthdays,
+  Settings), clear of the safe area; the interaction log opens from Keep in touch.
 - One `<h1>` per page (`PageHeader`), a skip link to `#main`, focus rings in `--focus`.
 
 ## Rules

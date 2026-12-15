@@ -5,7 +5,7 @@
 header = """
 # Changelog
 
-All notable changes to Contact Manager. Generated from the commits by [git-cliff](https://git-cliff.org); versions
+All notable changes to Circlewise. Generated from the commits by [git-cliff](https://git-cliff.org); versions
 follow [SemVer](https://semver.org).\n
 """
 body = """

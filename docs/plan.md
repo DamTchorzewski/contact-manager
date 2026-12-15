@@ -1,4 +1,4 @@
-# Contact Manager plan
+# Circlewise plan
 
 Roadmap from the old course Phonebook to the public `v1.0.0`, written on 2026-12-14 before the rebuild. The
 architecture choices are recorded in [adr/](adr/) and indexed in [decisions.md](decisions.md); what is done is in
@@ -14,7 +14,7 @@ code is also kept in `reops/code-learning-platform/projects/react/lesson-08-phon
 
 ## Product
 
-**Contact Manager** is a local-first, open-source address book that runs in the browser: contacts with groups,
+**Circlewise** is a local-first, open-source address book that runs in the browser: contacts with groups,
 favourites, photos and birthdays, fuzzy search, clean phone numbers, duplicate merging and vCard/CSV import and export.
 It works offline as an installable app without an account; signing in is optional and only adds sync between devices.
 
