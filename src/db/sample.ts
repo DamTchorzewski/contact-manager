@@ -1,6 +1,7 @@
 import type { ContactInput } from "@/domain/contact";
 import { addDays, isoDay, type InteractionInput } from "@/domain/interaction";
 import { createContact, updateContact } from "./contacts";
+import { createGroup, setMembership, type GroupColor } from "./groups";
 import { db, type ContactsDb } from "./db";
 import { toFields } from "./exchange";
 import { addInteraction } from "./interactions";
@@ -17,8 +18,18 @@ export const sampleContacts: ContactInput[] = [
     jobTitle: "Product designer",
     phones: [{ raw: "512 345 678", type: "mobile" }],
     emails: [{ address: "anna.kowalska@example.com", type: "work" }],
+    addresses: [
+      { street: "", city: "Warszawa", postalCode: "", region: "", country: "Polska", type: "work" },
+    ],
     birthday: { year: 1990, month: 3, day: 14 },
     favorite: true,
+  },
+  {
+    // the same person saved twice, from an old phone: the demo of the duplicate merge
+    firstName: "A.",
+    lastName: "Kowalska",
+    phones: [{ raw: "+48 512-345-678", type: "mobile" }],
+    notes: "Saved from my old phone.",
   },
   {
     firstName: "Bartosz",
@@ -162,6 +173,15 @@ const sampleRelations: Record<
   Zofia: { cadenceDays: 90, introducedBy: "Anna" },
 };
 
+/** The groups of the demo and who is in them, by first name. */
+const sampleGroups: { name: string; color: GroupColor; members: string[] }[] = [
+  { name: "Clients", color: "honey", members: ["Anna", "Claire", "Marek"] },
+  { name: "Mentors", color: "plum", members: ["Anna", "Zofia"] },
+  { name: "Network", color: "sky", members: ["Anna", "Bartosz", "Hiroshi", "Olivia", "Piotr"] },
+  { name: "Close friends", color: "moss", members: ["Dawid", "Łucja"] },
+  { name: "Alumni", color: "teal", members: ["Bartosz", "Piotr"] },
+];
+
 /** Adds the sample contacts with their relationship data; returns how many were added. */
 export async function addSampleContacts(
   region: string,
@@ -173,6 +193,13 @@ export async function addSampleContacts(
   for (const input of sampleContacts) {
     const c = await createContact(input, region, database, now);
     ids.set(c.firstName, c.id);
+  }
+  for (const group of sampleGroups) {
+    const { id } = await createGroup(group.name, group.color, database, now);
+    for (const name of group.members) {
+      const contactId = ids.get(name);
+      if (contactId) await setMembership(contactId, id, true, database, now);
+    }
   }
   for (const [name, relation] of Object.entries(sampleRelations)) {
     const id = ids.get(name);

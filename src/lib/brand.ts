@@ -1,8 +1,9 @@
 /**
- * The product name, in one place: the final name is still the owner's call (a suggested "RelateOS" is too close to an
- * existing product), so renaming is a change here, in index.html's <title> and in the README.
+ * The product name, in one place (owner, 2026-12-15): the UI, the web app manifest (vite.config.ts) and the files
+ * the app writes read it from here; index.html's <title>, the README and the docs repeat it. The repository and the
+ * package keep the name contact-manager.
  */
 export const brand = {
-  name: "Contact Manager",
-  shortName: "Contacts",
+  name: "Circlewise",
+  shortName: "Circlewise",
 } as const;

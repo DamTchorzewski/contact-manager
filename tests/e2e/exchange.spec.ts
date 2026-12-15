@@ -30,10 +30,9 @@ test("imports a vCard from Android 2.1 and an iPhone, then shows a QR code", asy
 
   await page.goto("/contacts");
   await expect(page.getByRole("link", { name: "Łukasz Ziółkowski" })).toBeVisible();
-  await page.getByRole("link", { name: "Małgorzata Wiśniewska" }).click();
-  await page.getByRole("button", { name: "QR code" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Małgorzata Wiśniewska" }).click();
+  // the detail page shows the contact's QR code in its side card
   await expect(page.getByRole("img", { name: /QR code with the contact card/ })).toBeVisible();
-  await page.getByRole("button", { name: "Close" }).click();
 
   errors.check();
   network.check();
@@ -58,7 +57,7 @@ test("maps CSV columns and imports the rows", async ({ page }) => {
 test("a backup restores what was there", async ({ page }) => {
   await page.goto("/contacts");
   await page.getByRole("button", { name: "Add sample contacts" }).click();
-  await expect(page.getByText("12 contacts")).toBeVisible();
+  await expect(page.getByText("13 contacts")).toBeVisible();
 
   await page.goto("/exchange");
   const downloading = page.waitForEvent("download");
@@ -71,12 +70,13 @@ test("a backup restores what was there", async ({ page }) => {
   await page.getByLabel("Choose a .vcf, .csv or .json file").setInputFiles(path);
   await expect(page.getByText(/replaces everything on this device/)).toBeVisible();
   await page.getByRole("button", { name: "Replace everything with this backup" }).click();
-  await expect(page.getByText("Backup restored: 12 contacts.")).toBeVisible();
+  await expect(page.getByText("Backup restored: 13 contacts.")).toBeVisible();
 });
 
 test("exports vCard and CSV files", async ({ page }) => {
   await page.goto("/contacts");
   await page.getByRole("button", { name: "Add sample contacts" }).click();
+  await expect(page.getByText("13 contacts")).toBeVisible();
   await page.goto("/exchange");
   for (const [button, pattern] of [
     ["vCard 3.0 (.vcf)", /\.vcf$/],

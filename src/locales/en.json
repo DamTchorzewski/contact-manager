@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Contact Manager",
+    "name": "Circlewise",
     "skip": "Skip to content",
     "nav": "Main",
     "offlineReady": "Ready to work offline.",
@@ -19,7 +19,8 @@
     "exchange": "Import / export",
     "duplicates": "Duplicates",
     "keepInTouch": "Keep in touch",
-    "companies": "Companies"
+    "companies": "Companies",
+    "log": "Interaction log"
   },
   "contacts": {
     "title": "Contacts",
@@ -242,7 +243,7 @@
     "importBody": "Add contacts from a vCard file (iPhone, Android, Google Contacts, Outlook), a CSV file, or restore a backup of this app.",
     "chooseFile": "Choose a .vcf, .csv or .json file",
     "unknownFile": "This file is not a vCard, a CSV or a backup of this app.",
-    "notBackup": "This file is not a backup of Contact Manager.",
+    "notBackup": "This file is not a Circlewise backup.",
     "foundContacts_one": "{{name}}: {{count}} contact found.",
     "foundContacts_other": "{{name}}: {{count}} contacts found.",
     "skipped_one": "{{count}} entry had no name and is left out.",
@@ -393,7 +394,11 @@
     "error": "Check the date and try again.",
     "editOf": "Edit the entry of {{date}}",
     "deleteOf": "Delete the entry of {{date}}",
-    "deleted": "Entry deleted."
+    "deleted": "Entry deleted.",
+    "pageTitle": "Interaction log",
+    "pageIntro": "Every meeting, call and message you logged, newest first.",
+    "emptyTitle": "Nothing logged yet",
+    "emptyBody": "Open a contact and log a meeting, a call or a message: it shows up here."
   },
   "keep": {
     "title": "Keep in touch",
@@ -451,5 +456,8 @@
     "people_one": "{{count}} person",
     "people_other": "{{count}} people",
     "via": "via {{name}}"
+  },
+  "rail": {
+    "groups": "Groups"
   }
 }

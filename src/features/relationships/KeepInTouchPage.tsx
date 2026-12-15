@@ -1,9 +1,9 @@
-import { BellRing, HeartHandshake, Plus } from "lucide-react";
+import { BellRing, HeartHandshake, History, Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Avatar } from "@/components/Avatar";
-import { Button } from "@/components/Button";
+import { Button, ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { saveSetting } from "@/db/settings";
@@ -29,7 +29,12 @@ export function KeepInTouchPage() {
   const overdue = rows.filter((r) => r.status.state === "overdue").length;
   return (
     <div className="max-w-3xl">
-      <PageHeader title={t("keep.pageTitle")} />
+      <PageHeader title={t("keep.pageTitle")}>
+        <ButtonLink to="/interactions" variant="ghost">
+          <History aria-hidden="true" className="size-4" />
+          {t("nav.log")}
+        </ButtonLink>
+      </PageHeader>
       <p className="-mt-2 mb-5 text-muted">
         {rows.length ? t("keep.summary", { count: rows.length, overdue }) : t("keep.intro")}
       </p>
