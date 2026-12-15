@@ -7,19 +7,20 @@ the same day. The repository is **public**, as it was before; nothing below has 
 
 ## About
 
-- **Description:** `Local-first, open-source contact manager. Groups, birthdays, duplicate merge and vCard/CSV import
-that work offline in your browser, with optional sync.`
+Set on GitHub on 2026-12-15 (description and topics; the website is not changed yet).
+
+- **Description:** `Circlewise: local-first personal CRM and contact manager: keep-in-touch reminders, interaction timeline, companies, business-card scan, duplicate merge and vCard/CSV, offline in your browser with optional sync.`
 - **Website:** `https://contact-manager.damreboot.pl` (after the Firebase step below); today it still points at the old
   Netlify demo of the course app.
-- **Topics:** `react`, `typescript`, `contacts`, `address-book`, `local-first`, `pwa`, `indexeddb`, `dexie`,
-  `redux-toolkit`, `vcard`, `firebase`, `offline-first`, `open-source`
+- **Topics (16):** `contacts`, `contact-manager`, `address-book`, `personal-crm`, `vcard`, `ocr`, `local-first`, `offline-first`, `pwa`, `indexeddb`, `dexie`, `react`, `typescript`, `redux-toolkit`, `firebase`, `open-source`
 - Show _Releases_ and _Packages_, hide _Deployments_.
 
 ```bash
 gh repo edit DamTchorzewski/contact-manager \
-  --description "Local-first, open-source contact manager. Groups, birthdays, duplicate merge and vCard/CSV import that work offline in your browser, with optional sync." \
-  --homepage https://contact-manager.damreboot.pl \
-  --add-topic react,typescript,contacts,address-book,local-first,pwa,indexeddb,dexie,redux-toolkit,vcard,firebase,offline-first,open-source
+  --description "Circlewise: local-first personal CRM and contact manager: keep-in-touch reminders, interaction timeline, companies, business-card scan, duplicate merge and vCard/CSV, offline in your browser with optional sync." \
+  --add-topic contacts,contact-manager,address-book,personal-crm,vcard,ocr,local-first,offline-first,pwa,indexeddb,dexie,react,typescript,redux-toolkit,firebase,open-source
+# once the demo is live:
+gh repo edit DamTchorzewski/contact-manager --homepage https://contact-manager.damreboot.pl
 ```
 
 ## Visibility (owner decision)
@@ -30,8 +31,9 @@ accept that the work in progress is visible. Nothing in the repository depends o
 
 ## Old leftovers
 
-- The `gh-pages` branch holds the build of the course app (GitHub Pages); delete it or switch Pages off when the new
-  demo is live (Settings → Pages).
+- [ ] **GitHub Pages** is still on from the branch `gh-pages` and serves the old 2023 course phonebook at
+      https://damtchorzewski.github.io/contact-manager/. The owner decides whether to switch it off (Settings → Pages)
+      and delete `gh-pages`.
 - The old Netlify site `dt-goit-react-hw-08-phonebook` is outside GitHub; remove it in Netlify if it is no longer
   wanted.
 
@@ -91,5 +93,5 @@ disable `Weekly` in Actions until the demo exists if the issue it opens is noise
 - [ ] **Discussions** on, categories: Announcements, Q&A, Ideas, Show and tell.
 - [ ] **Private vulnerability reporting** on (Settings → Code security) and **CodeQL default setup**.
 - [ ] Pull request creation: _All users_; fork workflows from first-time contributors need approval.
-- [ ] `gitleaks detect` over the history, then **Settings → General → Danger Zone → Change visibility → Public**.
+- [x] gitleaks 8.30.1 over the full history of every branch: no leaks (2026-12-15). The repository is already public.
 - [ ] Add Circlewise to the `DamTchorzewski` profile README.
