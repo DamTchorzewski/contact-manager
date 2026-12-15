@@ -17,7 +17,10 @@ import { useGroups } from "@/features/groups/useGroups";
 import { regionName } from "@/features/settings/regions";
 import { cn } from "@/lib/cn";
 import { useAppSelector } from "@/store/hooks";
+import type { CardFields } from "@/domain/businessCard";
 import { draftFromContact, emptyDraft, parseDraft, type Draft } from "./draft";
+import { RelationshipFields } from "./RelationshipFields";
+import { ScanCard } from "./ScanCard";
 import { useContact } from "./useContacts";
 
 /** `/contacts/new` and `/contacts/:id/edit`. */
@@ -92,6 +95,24 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
 
   const error = (key: string) => (errors[key] ? t(errors[key]) : undefined);
 
+  /** Fills what the form does not have yet with what the card scan found; nothing typed is replaced. */
+  const fillFromCard = (card: CardFields) => {
+    setDraft((d) => {
+      const phones = d.phones.filter((p) => p.raw.trim());
+      const emails = d.emails.filter((e) => e.address.trim());
+      return {
+        ...d,
+        firstName: d.firstName || (card.firstName ?? ""),
+        lastName: d.lastName || (card.lastName ?? ""),
+        company: d.company || (card.company ?? ""),
+        jobTitle: d.jobTitle || (card.jobTitle ?? ""),
+        website: d.website || (card.website ?? ""),
+        phones: [...phones, ...card.phones.map((p) => ({ ...p, label: "" }))].slice(0, 20),
+        emails: [...emails, ...card.emails].slice(0, 20),
+      };
+    });
+  };
+
   return (
     <form noValidate onSubmit={(e) => void submit(e)} className="max-w-2xl">
       <PageHeader title={id ? t("editor.editTitle") : t("editor.newTitle")} />
@@ -100,6 +121,8 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
           {t("editor.fixErrors")}
         </p>
       ) : null}
+
+      {id ? null : <ScanCard onFields={fillFromCard} />}
 
       <Fieldset legend={t("avatar.title")}>
         <AvatarPicker
@@ -454,6 +477,15 @@ function EditorForm({ id, initial }: { id: string | undefined; initial: Draft })
         </label>
       </Fieldset>
 
+      <Fieldset legend={t("editor.relationship")}>
+        <RelationshipFields
+          draft={draft}
+          selfId={id}
+          error={error("metOn")}
+          onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
+        />
+      </Fieldset>
+
       <div className="sticky bottom-20 z-20 -mx-4 flex gap-2 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur md:bottom-0">
         <Button type="submit" variant="primary" disabled={saving}>
           {t("editor.save")}
@@ -559,9 +591,7 @@ function TypeSelect<T extends string>({
 function Fieldset({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <fieldset className="mb-5 grid gap-4 rounded-2xl border border-line bg-card p-5">
-      <legend className="float-left mb-1 w-full font-display text-lg font-semibold">
-        {legend}
-      </legend>
+      <legend className="float-left mb-1 w-full text-lg font-semibold">{legend}</legend>
       {children}
     </fieldset>
   );

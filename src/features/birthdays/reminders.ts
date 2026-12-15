@@ -15,7 +15,7 @@ export function notificationsSupported(): boolean {
   return typeof window !== "undefined" && "Notification" in window;
 }
 
-async function show(title: string, body: string, tag: string): Promise<void> {
+export async function showNotification(title: string, body: string, tag: string): Promise<void> {
   const options = { body, tag, icon: "/icon-192.png" };
   // on phones only a service worker may show a notification
   const reg =
@@ -46,7 +46,7 @@ export async function checkBirthdayReminders(now = new Date()): Promise<number> 
         : i18n.t("birthdays.notifySoon", { name, count: b.inDays });
     const body = b.turns ? i18n.t("birthdays.turns", { count: b.turns }) : "";
     try {
-      await show(title, body, `birthday-${b.contact.id}-${dayKey(b.date)}`);
+      await showNotification(title, body, `birthday-${b.contact.id}-${dayKey(b.date)}`);
     } catch {
       // the permission was taken back in the browser settings: the in-app widget still shows the birthday
       return 0;

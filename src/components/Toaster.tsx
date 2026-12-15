@@ -29,13 +29,18 @@ export function Toaster() {
       {toast ? (
         <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-ink p-3 text-paper shadow-lg">
           <p className="flex-1 text-sm">{t(toast.message, toast.values ?? {})}</p>
-          {toast.undoDelete || toast.undoMerge ? (
+          {toast.undoDelete || toast.undoMerge || toast.undoInteraction ? (
             <button
               type="button"
               className="rounded-lg px-3 py-1.5 text-sm font-semibold underline underline-offset-2"
               onClick={() => {
                 dispatch(toastDismissed(toast.id));
                 if (toast.undoMerge) void undoMerge(toast.undoMerge);
+                else if (toast.undoInteraction) {
+                  const id = toast.undoInteraction;
+                  // the interaction log is not part of the first screen: its code loads on demand
+                  void import("@/db/interactions").then((m) => m.restoreInteraction(id));
+                }
                 else void restoreContacts(toast.undoDelete ?? []);
               }}
             >

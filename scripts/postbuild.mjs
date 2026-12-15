@@ -28,7 +28,14 @@ const walk = (dir) => {
 };
 walk("dist");
 
-const total = files.reduce((sum, f) => sum + f.size, 0);
+/**
+ * The on-device OCR (Tesseract core, worker, English and Polish models) is downloaded only when a card is scanned and
+ * is not precached, so it has its own budget.
+ */
+const OCR_BUDGET_BYTES = 11 * 1000 * 1000;
+const isOcr = (f) => f.file.startsWith("ocr/");
+const ocrTotal = files.filter(isOcr).reduce((sum, f) => sum + f.size, 0);
+const total = files.filter((f) => !isOcr(f)).reduce((sum, f) => sum + f.size, 0);
 const entry = files.filter((f) => /^assets\/index-[\w-]+\.js$/.test(f.file));
 const entrySize = entry.reduce(
   (sum, f) => sum + gzipSync(readFileSync(path.join("dist", f.file))).length,
@@ -37,14 +44,15 @@ const entrySize = entry.reduce(
 const kb = (n) => `${(n / 1000).toFixed(1)} kB`;
 
 console.log(`- Build: ${files.length} files, ${kb(total)} (budget ${kb(BUDGET_BYTES)})`);
+console.log(`- OCR files (on demand): ${kb(ocrTotal)} (budget ${kb(OCR_BUDGET_BYTES)})`);
 console.log(`- Entry JS (gzip): ${kb(entrySize)} (budget ${kb(ENTRY_BUDGET_BYTES)})`);
 if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(
     process.env.GITHUB_STEP_SUMMARY,
-    `### Build size\n\n| | Size | Budget |\n| --- | --- | --- |\n| dist/ | ${kb(total)} | ${kb(BUDGET_BYTES)} |\n| entry JS (gzip) | ${kb(entrySize)} | ${kb(ENTRY_BUDGET_BYTES)} |\n`,
+    `### Build size\n\n| | Size | Budget |\n| --- | --- | --- |\n| dist/ | ${kb(total)} | ${kb(BUDGET_BYTES)} |\n| entry JS (gzip) | ${kb(entrySize)} | ${kb(ENTRY_BUDGET_BYTES)} |\n| OCR (on demand) | ${kb(ocrTotal)} | ${kb(OCR_BUDGET_BYTES)} |\n`,
   );
 }
-if (total > BUDGET_BYTES || entrySize > ENTRY_BUDGET_BYTES) {
+if (total > BUDGET_BYTES || entrySize > ENTRY_BUDGET_BYTES || ocrTotal > OCR_BUDGET_BYTES) {
   console.error("Size budget exceeded.");
   process.exit(1);
 }

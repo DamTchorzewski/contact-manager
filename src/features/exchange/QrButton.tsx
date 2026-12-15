@@ -20,7 +20,7 @@ export function QrButton({ id, name }: { id: string; name: string }) {
     <>
       <Button onClick={() => void contactVCard(id).then(setVcard)}>
         <QrIcon aria-hidden="true" className="size-4" />
-        {t("qr.button")}
+        {t("qr.enlarge")}
       </Button>
       <dialog
         ref={dialog}

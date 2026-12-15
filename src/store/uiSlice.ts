@@ -11,6 +11,8 @@ export interface Toast {
   undoDelete?: string[];
   /** The state before a merge, put back by Undo. */
   undoMerge?: MergeUndo;
+  /** The id of a deleted timeline entry, restored by Undo. */
+  undoInteraction?: string;
 }
 
 export interface UiState {

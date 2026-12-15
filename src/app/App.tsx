@@ -28,10 +28,11 @@ export function App() {
     ) {
       void import("@/features/sync/service").then((s) => s.startSync());
     }
-    // birthday notifications are checked when the app opens and whenever it comes back to the front
+    // birthday and keep-in-touch notifications are checked when the app opens and whenever it comes back to the front
     const remind = () => {
-      if (document.visibilityState === "visible")
-        void import("@/features/birthdays/reminders").then((m) => m.checkBirthdayReminders());
+      if (document.visibilityState !== "visible") return;
+      void import("@/features/birthdays/reminders").then((m) => m.checkBirthdayReminders());
+      void import("@/features/relationships/reminders").then((m) => m.checkKeepInTouchReminders());
     };
     remind();
     document.addEventListener("visibilitychange", remind);

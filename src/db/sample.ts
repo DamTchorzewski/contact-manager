@@ -1,6 +1,9 @@
 import type { ContactInput } from "@/domain/contact";
-import { createContact } from "./contacts";
+import { addDays, isoDay, type InteractionInput } from "@/domain/interaction";
+import { createContact, updateContact } from "./contacts";
 import { db, type ContactsDb } from "./db";
+import { toFields } from "./exchange";
+import { addInteraction } from "./interactions";
 
 /**
  * A small invented address book for the demo and the screenshots. The names, numbers and addresses are made up;
@@ -106,11 +109,85 @@ export const sampleContacts: ContactInput[] = [
   },
 ];
 
-/** Adds the sample contacts; returns how many were added. */
+/**
+ * The relationship side of the demo, by first name: a keep-in-touch cadence, when they met (days before today), who
+ * introduced them, and a short interaction log. Dates are relative, so the demo always shows one person overdue,
+ * one due soon and one on track.
+ */
+const sampleRelations: Record<
+  string,
+  {
+    cadenceDays?: number;
+    metDaysAgo?: number;
+    introducedBy?: string;
+    log?: { daysAgo: number; kind: InteractionInput["kind"]; title: string; note?: string }[];
+  }
+> = {
+  Anna: {
+    cadenceDays: 60,
+    metDaysAgo: 114,
+    introducedBy: "Piotr",
+    log: [
+      { daysAgo: 114, kind: "intro", title: "Met at a design meetup", note: "Interested in offline-first apps." },
+      { daysAgo: 62, kind: "call", title: "Follow-up call", note: "Agreed to review the new mock-ups next month." },
+      { daysAgo: 3, kind: "meeting", title: "Coffee", note: "Talked about the portfolio redesign." },
+    ],
+  },
+  Bartosz: {
+    cadenceDays: 30,
+    metDaysAgo: 400,
+    log: [{ daysAgo: 41, kind: "call", title: "Catch-up call" }],
+  },
+  Claire: {
+    cadenceDays: 14,
+    metDaysAgo: 30,
+    introducedBy: "Anna",
+    log: [{ daysAgo: 12, kind: "message", title: "Sent the photos from the trip" }],
+  },
+  Zofia: { cadenceDays: 90, introducedBy: "Anna" },
+};
+
+/** Adds the sample contacts with their relationship data; returns how many were added. */
 export async function addSampleContacts(
   region: string,
   database: ContactsDb = db,
+  now = Date.now(),
 ): Promise<number> {
-  for (const input of sampleContacts) await createContact(input, region, database);
+  const today = isoDay(new Date(now));
+  const ids = new Map<string, string>();
+  for (const input of sampleContacts) {
+    const c = await createContact(input, region, database, now);
+    ids.set(c.firstName, c.id);
+  }
+  for (const [name, relation] of Object.entries(sampleRelations)) {
+    const id = ids.get(name);
+    const contact = id ? await database.contacts.get(id) : undefined;
+    if (!id || !contact) continue;
+    const introducedById = relation.introducedBy ? ids.get(relation.introducedBy) : undefined;
+    await updateContact(
+      id,
+      {
+        ...toFields(contact),
+        cadenceDays: relation.cadenceDays,
+        metOn: relation.metDaysAgo ? addDays(today, -relation.metDaysAgo) : undefined,
+        introducedById,
+      },
+      region,
+      database,
+      now,
+    );
+    for (const entry of relation.log ?? [])
+      await addInteraction(
+        {
+          contactId: id,
+          on: addDays(today, -entry.daysAgo),
+          kind: entry.kind,
+          title: entry.title,
+          note: entry.note ?? "",
+        },
+        database,
+        now,
+      );
+  }
   return sampleContacts.length;
 }

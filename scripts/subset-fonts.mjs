@@ -6,7 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 
-const families = ["inter-tight", "fraunces"];
+const families = ["inter-tight"];
 const out = "src/assets/fonts";
 mkdirSync(out, { recursive: true });
 

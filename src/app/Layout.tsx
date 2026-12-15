@@ -1,13 +1,16 @@
-import { Cake, Settings, Users } from "lucide-react";
+import { Building2, Cake, HeartHandshake, Settings, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router";
 import { Toaster } from "@/components/Toaster";
 import { SyncIndicator } from "@/features/sync/SyncIndicator";
+import { brand } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import { UpdatePrompt } from "./UpdatePrompt";
 
 const links = [
   { to: "/contacts", key: "nav.contacts", Icon: Users },
+  { to: "/keep-in-touch", key: "nav.keepInTouch", Icon: HeartHandshake },
+  { to: "/companies", key: "nav.companies", Icon: Building2 },
   { to: "/birthdays", key: "nav.birthdays", Icon: Cake },
   { to: "/settings", key: "nav.settings", Icon: Settings },
 ] as const;
@@ -23,7 +26,7 @@ export function Layout() {
       >
         {t("app.skip")}
       </a>
-      <aside className="hidden border-r border-line bg-sunken/40 md:block">
+      <aside className="hidden border-r border-line bg-sunken/60 md:block">
         <div className="sticky top-0 flex h-dvh flex-col gap-8 p-5">
           <Wordmark />
           <SyncIndicator className="w-fit" />
@@ -35,10 +38,10 @@ export function Layout() {
                     to={to}
                     className={({ isActive }) =>
                       cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors",
+                        "flex items-center gap-3 rounded-xl border px-3 py-2.5 font-medium transition-colors",
                         isActive
-                          ? "bg-card text-ink shadow-[inset_3px_0_0_var(--accent)]"
-                          : "text-muted hover:bg-card/70 hover:text-ink",
+                          ? "border-accent/50 bg-card text-ink"
+                          : "border-transparent text-muted hover:bg-card/70 hover:text-ink",
                       )
                     }
                   >
@@ -66,14 +69,14 @@ export function Layout() {
         aria-label={t("app.nav")}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-6">
           {links.map(({ to, key, Icon }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 className={({ isActive }) =>
                   cn(
-                    "flex flex-col items-center gap-1 py-2.5 text-xs font-medium",
+                    "flex flex-col items-center gap-1 px-0.5 py-2.5 text-center text-[0.6875rem] leading-tight font-medium",
                     isActive ? "text-accent" : "text-muted",
                   )
                 }
@@ -94,10 +97,11 @@ export function Layout() {
 function Wordmark() {
   const { t } = useTranslation();
   return (
-    <NavLink to="/contacts" className="flex items-center gap-2.5" aria-label={t("app.name")}>
-      <img src="/favicon.svg" alt="" width={32} height={32} className="rounded-lg" />
-      <span className="font-display text-lg leading-none font-semibold tracking-tight">
-        Contact<span className="text-accent">·</span>Manager
+    <NavLink to="/contacts" className="flex items-center gap-3" aria-label={brand.name}>
+      <img src="/favicon.svg" alt="" width={36} height={36} className="rounded-xl" />
+      <span className="grid gap-0.5">
+        <span className="text-lg leading-none font-bold tracking-tight">{brand.name}</span>
+        <span className="text-xs leading-none text-muted">{t("app.tagline")}</span>
       </span>
     </NavLink>
   );
