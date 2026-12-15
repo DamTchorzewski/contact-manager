@@ -8,7 +8,7 @@
 // The project id: the argument, else FIREBASE_PROJECT in the environment, else a FIREBASE_PROJECT= line
 // in .env.local. There is no default: the id is never written in the source. Hosting serves dist/, as set in the tracked firebase.json
 // (security headers, CSP, caching, SPA rewrite). The site address defaults to the demo address
-// (SITE_URL overrides it), like in the workflows.
+// (APP_URL overrides it), like in the workflows.
 //
 // Login: on a laptop `npx firebase-tools login` once. In CI set FIREBASE_SERVICE_ACCOUNT (the JSON key of
 // a service account with the "Firebase Hosting Admin" role); it is written to a temporary file for the
@@ -52,7 +52,7 @@ if (!project || !/^[a-z0-9-]+$/.test(project)) {
   );
   process.exit(2);
 }
-const siteUrl = process.env.SITE_URL ?? DEFAULT_SITE;
+const siteUrl = process.env.APP_URL ?? DEFAULT_SITE;
 
 /** Runs a command and returns its exit code. */
 const exec = (command, args, env = {}) => {

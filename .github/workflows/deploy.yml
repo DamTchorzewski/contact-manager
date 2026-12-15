@@ -13,7 +13,7 @@
 #                                        (Google Cloud → IAM → Service accounts → Keys)
 #   variable   FIREBASE_PROJECT          Firebase project ID (console → Project settings)
 # Repository level (Settings → Secrets and variables → Actions):
-#   variable   SITE_URL                  default https://contact-manager.damreboot.pl
+#   variable   APP_URL                  default https://contact-manager.damreboot.pl
 #   variable   VITE_FIREBASE_API_KEY     public web config of the optional sync; empty = sync off in the build
 #   variable   VITE_FIREBASE_APP_ID      public web config of the optional sync
 #   variable   VITE_FIREBASE_PROJECT_ID  mirror of FIREBASE_PROJECT for the browser (Vite reads VITE_ names only)
@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: ${{ vars.SITE_URL || 'https://contact-manager.damreboot.pl' }}
+      url: ${{ vars.APP_URL || 'https://contact-manager.damreboot.pl' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -111,5 +111,5 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_PROJECT: ${{ vars.FIREBASE_PROJECT }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://contact-manager.damreboot.pl' }}
+          APP_URL: ${{ vars.APP_URL || 'https://contact-manager.damreboot.pl' }}
         run: pnpm deploy:firebase --skip-build

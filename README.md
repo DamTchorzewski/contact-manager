@@ -37,6 +37,19 @@ the app works offline once installed, and nothing is sent anywhere unless you si
   (Google or an e-mail link) syncs between devices through Firestore.
 - **Installable and bilingual**: a PWA that works offline, Polish and English, light and dark, WCAG 2.2 AA.
 
+## How it compares
+
+Checked on 2026-12-15 against the vendors' own pages; corrections are welcome.
+
+|                               | Contact Manager             | Google Contacts     | iCloud Contacts  | Monica                          |
+| ----------------------------- | --------------------------- | ------------------- | ---------------- | ------------------------------- |
+| Account needed                | no                          | Google account      | Apple Account    | yes (hosted or self-hosted)     |
+| Works offline in the browser  | yes (PWA)                   | no                  | no               | no                              |
+| Where the data lives          | your browser; optional sync | Google              | Apple            | Monica's servers or your server |
+| Open source                   | MIT                         | no                  | no               | AGPL-3.0                        |
+| vCard / CSV import and export | both                        | both                | vCard            | vCard                           |
+| Duplicate merge               | yes, side by side           | yes ("Merge & fix") | on Apple devices | no                              |
+
 ## Tech stack
 
 |         |                                                                               |
@@ -78,7 +91,7 @@ Requirements: Node 22 (`.nvmrc`), pnpm 11 (`packageManager`).
 
 Everything works with no configuration. The optional sync reads the public Firebase web config
 (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`); left
-empty, sync is off and the Firebase code is never downloaded. The deploy and health scripts read `SITE_URL` and
+empty, sync is off and the Firebase code is never downloaded. The deploy and health scripts read `APP_URL` and
 `FIREBASE_PROJECT`. See [.env.example](.env.example) and [docs/deployment.md](docs/deployment.md).
 
 ## Structure
@@ -115,6 +128,8 @@ Work happens on `<type>/<topic>` branches merged into `develop` by pull request,
   host, which proves nothing leaves the browser while signed out.
 - A service worker: the app must work offline.
 - The demo is an indexable product demo with sample data, not a preview of a client site (no `SITE_PREVIEW`).
+- No error tracking (`testing.md` asks for it in an application with users): `open-source.md` forbids telemetry by
+  default, and a local-first app sends nothing while signed out.
 - The repository is public before `v1.0.0` (it was public before the rebuild); the owner decides.
 
 ## Documentation

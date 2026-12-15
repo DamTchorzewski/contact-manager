@@ -35,7 +35,7 @@ security rules protect the data); the rest is read by the scripts.
 
 | Name                        | Kind     | Where                      | Required  | Empty means                                                               |
 | --------------------------- | -------- | -------------------------- | --------- | ------------------------------------------------------------------------- |
-| `SITE_URL`                  | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`                                    |
+| `APP_URL`                   | variable | repository, `.env.local`   | no        | `https://contact-manager.damreboot.pl`                                    |
 | `FIREBASE_PROJECT`          | variable | `production`, `.env.local` | deploy    | the deploy stops with a message                                           |
 | `FIREBASE_SERVICE_ACCOUNT`  | secret   | `production`               | CI deploy | the upload fails (a laptop uses `firebase login`)                         |
 | `VITE_FIREBASE_API_KEY`     | variable | repository, `.env.local`   | no        | sync is off in the build                                                  |
