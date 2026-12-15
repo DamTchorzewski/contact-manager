@@ -43,6 +43,8 @@ import {
   collections,
   contactToRemote,
   groupToRemote,
+  interactionFromRemote,
+  interactionToRemote,
   resolve,
   stripUndefined,
   type CollectionName,
@@ -127,14 +129,19 @@ export async function signOutOfSync(keepLocal: boolean): Promise<void> {
   await signOut(auth);
   localStorage.removeItem(SYNC_FLAG);
   if (!keepLocal) {
-    await db.transaction("rw", [db.contacts, db.groups, db.avatars, db.meta], async () => {
-      await Promise.all([
-        db.contacts.clear(),
-        db.groups.clear(),
-        db.avatars.clear(),
-        db.meta.clear(),
-      ]);
-    });
+    await db.transaction(
+      "rw",
+      [db.contacts, db.groups, db.avatars, db.interactions, db.meta],
+      async () => {
+        await Promise.all([
+          db.contacts.clear(),
+          db.groups.clear(),
+          db.avatars.clear(),
+          db.interactions.clear(),
+          db.meta.clear(),
+        ]);
+      },
+    );
   }
 }
 
@@ -162,6 +169,7 @@ async function run(uid: string): Promise<void> {
         db.contacts.where("dirty").equals(1).count(),
         db.groups.where("dirty").equals(1).count(),
         db.avatars.where("dirty").equals(1).count(),
+        db.interactions.where("dirty").equals(1).count(),
       ])
     ).reduce((a, b) => a + b, 0),
   ).subscribe((count) => {
@@ -182,10 +190,11 @@ async function run(uid: string): Promise<void> {
 }
 
 async function markAllDirty(): Promise<void> {
-  await db.transaction("rw", [db.contacts, db.groups, db.avatars], async () => {
+  await db.transaction("rw", [db.contacts, db.groups, db.avatars, db.interactions], async () => {
     await db.contacts.toCollection().modify({ dirty: 1 });
     await db.groups.toCollection().modify({ dirty: 1 });
     await db.avatars.toCollection().modify({ dirty: 1 });
+    await db.interactions.toCollection().modify({ dirty: 1 });
   });
 }
 
@@ -207,6 +216,13 @@ async function push(uid: string): Promise<void> {
       items.push({ name: "contacts", id: c.id, updatedAt: c.updatedAt, data: contactToRemote(c) });
     for (const g of await db.groups.where("dirty").equals(1).toArray())
       items.push({ name: "groups", id: g.id, updatedAt: g.updatedAt, data: groupToRemote(g) });
+    for (const i of await db.interactions.where("dirty").equals(1).toArray())
+      items.push({
+        name: "interactions",
+        id: i.id,
+        updatedAt: i.updatedAt,
+        data: interactionToRemote(i),
+      });
     for (const a of await db.avatars.where("dirty").equals(1).toArray()) {
       const remote: RemoteAvatar = {
         id: a.id,
@@ -315,6 +331,7 @@ function fromRemote(
     if (typeof rest.base64 !== "string" || typeof rest.type !== "string") return null;
     return { ...base, blob: base64ToBlob(rest.base64, rest.type) };
   }
+  if (name === "interactions") return interactionFromRemote(id, rest);
   if (name === "groups") {
     if (typeof rest.name !== "string") return null;
     return { ...rest, ...base };
@@ -336,10 +353,12 @@ function fromRemote(
 async function purgeRemoteTombstones(firestore: Firestore, uid: string): Promise<void> {
   const cutoff = Date.now() - TRASH_DAYS * DAY_MS;
   try {
-    const old = await getDocs(
-      query(collection(firestore, "users", uid, "contacts"), where("deletedAt", "<", cutoff)),
-    );
-    await Promise.all(old.docs.map((d) => deleteDoc(d.ref)));
+    for (const name of ["contacts", "interactions"] as const) {
+      const old = await getDocs(
+        query(collection(firestore, "users", uid, name), where("deletedAt", "<", cutoff)),
+      );
+      await Promise.all(old.docs.map((d) => deleteDoc(d.ref)));
+    }
   } catch {
     // a later start tries again
   }

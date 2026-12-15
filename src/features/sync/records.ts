@@ -1,8 +1,9 @@
 import type { Contact } from "@/domain/contact";
 import type { Group } from "@/db/db";
+import { interactionInputSchema, type Interaction } from "@/domain/interaction";
 
-/** The three synced collections under `users/{uid}/`. */
-export const collections = ["contacts", "groups", "avatars"] as const;
+/** The synced collections under `users/{uid}/`. */
+export const collections = ["contacts", "groups", "avatars", "interactions"] as const;
 export type CollectionName = (typeof collections)[number];
 
 /** What every synced record has: an id, the client time of the last edit and a tombstone. */
@@ -30,6 +31,29 @@ export function contactToRemote(c: Contact): Record<string, unknown> {
 export function groupToRemote(g: Group): Record<string, unknown> {
   const { dirty: _d, ...rest } = g;
   return stripUndefined(rest);
+}
+
+export function interactionToRemote(i: Interaction): Record<string, unknown> {
+  const { dirty: _d, ...rest } = i;
+  return stripUndefined(rest);
+}
+
+/** A remote interaction as a Dexie record, validated again; null when it is broken. */
+export function interactionFromRemote(
+  id: string,
+  data: Record<string, unknown>,
+): Interaction | null {
+  const fields = interactionInputSchema.safeParse(data);
+  if (!fields.success) return null;
+  const updatedAt = Number(data.updatedAt) || 0;
+  return {
+    ...fields.data,
+    id,
+    createdAt: Number(data.createdAt) || updatedAt,
+    updatedAt,
+    ...(typeof data.deletedAt === "number" ? { deletedAt: data.deletedAt } : {}),
+    dirty: 0,
+  };
 }
 
 /** Firestore refuses `undefined`; optional fields are simply left out. */

@@ -72,4 +72,30 @@ describe("Firestore rules", () => {
     await assertSucceeds(setDoc(doc(db, "users/ada/avatars/a1"), avatar(1000)));
     await assertFails(setDoc(doc(db, "users/ada/avatars/a1"), avatar(200_001)));
   });
+
+  it("accepts a valid interaction of the owner and refuses a broken one or another user", async () => {
+    const db = env.authenticatedContext("ada").firestore();
+    const entry = (extra: Record<string, unknown> = {}) => ({
+      id: "i1",
+      contactId: "c1",
+      on: "2026-12-12",
+      kind: "meeting",
+      title: "Coffee",
+      note: "Talked about offline-first apps",
+      createdAt: 1,
+      updatedAt: 1,
+      syncedAt: serverTimestamp(),
+      ...extra,
+    });
+    await assertSucceeds(setDoc(doc(db, "users/ada/interactions/i1"), entry()));
+    await assertSucceeds(getDoc(doc(db, "users/ada/interactions/i1")));
+    await assertFails(setDoc(doc(db, "users/ada/interactions/i1"), entry({ kind: "spam" })));
+    await assertFails(setDoc(doc(db, "users/ada/interactions/i1"), entry({ on: "12.12.2026" })));
+    await assertFails(
+      setDoc(doc(db, "users/ada/interactions/i1"), entry({ note: "x".repeat(2001) })),
+    );
+    const bob = env.authenticatedContext("bob").firestore();
+    await assertFails(getDoc(doc(bob, "users/ada/interactions/i1")));
+    await assertFails(setDoc(doc(bob, "users/ada/interactions/i2"), entry({ id: "i2" })));
+  });
 });

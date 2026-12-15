@@ -32,6 +32,18 @@ export const addressSchema = z.object({
   type: z.enum(addressTypes),
 });
 
+/** A calendar day as `YYYY-MM-DD`, without time and time zone. */
+export const isoDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine(
+    (d) => {
+      const t = Date.parse(`${d}T00:00:00Z`);
+      return !Number.isNaN(t) && new Date(t).toISOString().startsWith(d);
+    },
+    { error: "invalid date" },
+  );
+
 export const birthdaySchema = z
   .object({
     year: z.number().int().min(1900).max(2100).optional(),
@@ -59,6 +71,12 @@ export const contactInputSchema = z
     groupIds: z.array(z.string()).max(50).default([]),
     favorite: z.boolean().default(false),
     avatarId: z.string().optional(),
+    /** Keep in touch every this many days (none = no reminder). */
+    cadenceDays: z.number().int().min(1).max(730).optional(),
+    /** The contact who introduced this one. */
+    introducedById: z.string().min(1).max(64).optional(),
+    /** The day the user first met this person, `YYYY-MM-DD`. */
+    metOn: isoDateSchema.optional(),
     /** vCard properties this app does not edit, kept so an import followed by an export loses nothing (ADR 0006). */
     extra: z.record(z.string(), z.array(z.string())).optional(),
   })
