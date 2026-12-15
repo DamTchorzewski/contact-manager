@@ -12,8 +12,17 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 | M5        | `feat/exchange-tidy-birthdays` | done                      | widget (today, week, month), list with ages, Web Notifications, `.ics`                                                                                                    |
 | M6        | `feat/cloud-sync`              | built, waits for Firebase | Google and e-mail link sign-in, Dexie ↔ Firestore sync (last write wins), indicator, rules tested on the emulator in CI; off until the owner sets the Firebase variables  |
 | M7        | `chore/launch`                 | done (images with M8)     | Lighthouse mobile 99–100 (fonts subset, one-frame first paint); CSP clean (Zod without JIT); `APP_URL`; history scanned for keys (none); README comparison and departures |
+| M8        | `feat/relationships`           | done                      | Circlewise name and look; keep in touch, interaction log, companies, introduced by, on-device card scan; entry JS 231 kB of 260 kB; `1.0.0` prepared, not tagged          |
+
+## Not done yet
+
+- Hero GIF: no screen recorder (ffmpeg) on the build machine.
+- gitleaks: not installed; the history (80 commits, all branches) was scanned with `git grep` patterns for Google,
+  GitHub, AWS, Slack and OpenAI keys and private keys: none. Run `gitleaks detect` before the release.
 
 ## Waiting for the owner
+
+- The word for the release: `develop` → `main` by a release PR (merge commit), then the `v1.0.0` tag.
 
 - Visibility: the repository is **public** (it was before the rebuild); `open-source.md` keeps a product private
   until `v1.0.0`. The owner decides whether to switch it to private now.
