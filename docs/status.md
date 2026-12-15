@@ -14,11 +14,12 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 | M7        | `chore/launch`                 | done (images with M8)     | Lighthouse mobile 99–100 (fonts subset, one-frame first paint); CSP clean (Zod without JIT); `APP_URL`; history scanned for keys (none); README comparison and departures |
 | M8        | `feat/relationships`           | done                      | Circlewise name and look; keep in touch, interaction log, companies, introduced by, on-device card scan; entry JS 231 kB of 260 kB; `1.0.0` prepared, not tagged          |
 
-## Not done yet
+## Launch checks
 
-- Hero GIF: no screen recorder (ffmpeg) on the build machine.
-- gitleaks: not installed; the history (80 commits, all branches) was scanned with `git grep` patterns for Google,
-  GitHub, AWS, Slack and OpenAI keys and private keys: none. Run `gitleaks detect` before the release.
+- Hero GIF: `docs/images/hero.gif` (14 s, 800 px, 2.9 MB), recorded from the build with the invented sample data
+  (Playwright video, converted by ffmpeg).
+- Secrets: gitleaks 8.30.1 scanned the full history of every branch on 2026-12-15: no leaks found.
+- Lighthouse: last measured with M7 (mobile 99–100); not measured again after M8.
 
 ## Waiting for the owner
 
