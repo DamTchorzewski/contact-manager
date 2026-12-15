@@ -3,6 +3,17 @@
 All notable changes to Circlewise. Generated from the commits by [git-cliff](https://git-cliff.org); versions
 follow [SemVer](https://semver.org).
 
+## [1.0.1] - 2026-12-15
+
+### Fixes
+
+- **deps:** Security floors for glob and minimatch
+
+### Documentation
+
+- **repository:** The short description and the website link
+- **images:** A new social preview in the shared layout
+
 ## [1.0.0] - 2026-12-15
 
 ### Features
@@ -15,7 +26,6 @@ follow [SemVer](https://semver.org).
 - **birthdays:** Add the upcoming birthdays widget, reminders and a calendar export
 - **sync:** Add optional sign-in and sync between devices through Firestore
 - **relationships:** Store an interaction log, keep-in-touch cadence and how you met
-- **relationships:** Add the keep-in-touch, timeline, companies and business card scan screens in the new look
 - **app:** Name the app Circlewise and add groups, birthdays and an interaction log to the rail
 
 ### Fixes
@@ -37,3 +47,13 @@ follow [SemVer](https://semver.org).
 - **plan:** Record the review against the standards and where each gap is handled
 - **readme:** Describe the features, the sync configuration and the rules tests
 - Describe Circlewise, its relationship features and the new look
+- **readme:** Add the banner, showcase, screenshots and the social preview image
+- **readme:** Add the hero GIF and record the gitleaks scan
+- **repository:** Record the GitHub About set on 2026-12-15 and the old Pages site
+- **readme:** Use the shared header with the icon, name, badges and hero GIF
+- **readme:** Put the icon next to the name
+
+### Wip
+
+- Relationship screens, card scan and new look (in progress)
+
