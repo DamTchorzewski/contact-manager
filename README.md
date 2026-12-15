@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="docs/images/logo.svg" alt="" width="56" height="56">
-</p>
-
-<h1 align="center">Circlewise</h1>
+<h1 align="center"><img src="docs/images/logo.svg" alt="" width="40" height="40" align="absmiddle"> Circlewise</h1>
 
 <p align="center"><b>An address book that lives in your browser and helps you keep in touch.</b><br>
 Groups, birthdays, a keep-in-touch ring and an interaction log, duplicate merge and vCard/CSV import. Offline and without an account, with optional sync between devices.</p>
