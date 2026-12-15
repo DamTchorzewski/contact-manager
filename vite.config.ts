@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 interface FirebaseHeaders {
@@ -24,6 +24,36 @@ function productionHeaders(): Record<string, string> {
   );
 }
 
+/**
+ * Preloads the two Latin font files the first screen paints with (performance.md, fonts), so the text does not
+ * wait for the stylesheet to ask for them. Runs on the built HTML, before the service worker is generated.
+ */
+function preloadFonts(): Plugin {
+  return {
+    name: "preload-fonts",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, ctx) {
+        const fonts = Object.keys(ctx.bundle ?? {}).filter((file) =>
+          /\/(inter-tight|fraunces)-latin-wght-normal-[\w-]+\.woff2$/.test(file),
+        );
+        return fonts.map((file) => ({
+          tag: "link",
+          attrs: {
+            rel: "preload",
+            href: `/${file}`,
+            as: "font",
+            type: "font/woff2",
+            crossorigin: "",
+          },
+          injectTo: "head",
+        }));
+      },
+    },
+  };
+}
+
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
 
 export default defineConfig({
@@ -31,6 +61,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    preloadFonts(),
     VitePWA({
       // The user decides when a new version takes over (UpdatePrompt), so a form is never reloaded mid-edit.
       registerType: "prompt",

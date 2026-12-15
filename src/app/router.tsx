@@ -69,4 +69,9 @@ export const routes = [
   },
 ];
 
+// "/" opens the list: rewritten before the router starts, so the first paint is the list itself and not an empty
+// frame that `<Navigate>` replaces one render later (performance.md: LCP). `<Navigate>` stays for in-app links.
+if (location.pathname === "/")
+  history.replaceState(history.state, "", `/contacts${location.search}${location.hash}`);
+
 export const router = createBrowserRouter(routes);

@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter-tight";
-@import "@fontsource-variable/fraunces";
+@import "./fonts.css";
 
 /* `dark:` follows the theme the user picked (data-theme), not only the system setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
