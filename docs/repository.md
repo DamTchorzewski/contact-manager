@@ -50,7 +50,8 @@ accept that the work in progress is visible. Nothing in the repository depends o
   - `Protect develop` on `develop`: the same pull request rule, merge method **rebase** only, the same two checks,
     branch up to date; bypass: Repository admin, always.
 - [ ] **3 Environment `production`** (Settings → Environments → New environment): Deployment branches → Selected →
-      `main`; secret `FIREBASE_SERVICE_ACCOUNT`, variable `FIREBASE_PROJECT` (see [deployment.md](deployment.md)).
+      `main`; variables `FIREBASE_PROJECT`, `GCP_SERVICE_ACCOUNT`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, no secret
+      (see [deployment.md](deployment.md)).
 - [ ] **4 Actions** (Settings → Actions → General): workflow permissions _Read repository contents and packages_;
       fork pull request workflows: _Require approval for all outside collaborators_.
 - [ ] **5 Default branch** `main` (already).
@@ -66,23 +67,27 @@ gh label create breaking --repo DamTchorzewski/contact-manager --color B60205 --
 
 ## Firebase and DNS (owner)
 
-1. Firebase console → **Add project** (Analytics off) → Build → Hosting → Get started.
-2. Hosting → **Add custom domain** `contact-manager.damreboot.pl`; add the records Firebase shows at the DNS host of
-   `damreboot.pl`.
-3. Google Cloud → IAM → Service accounts → new account with the **Firebase Hosting Admin** and **Firebase Rules Admin** roles (the deploy also
-   publishes `firestore.rules`) → Keys → JSON.
-4. GitHub environment `production`: the JSON as `FIREBASE_SERVICE_ACCOUNT`, the project id as `FIREBASE_PROJECT`.
+The Firebase project `damreboot-circlewise` exists and the custom domain `contact-manager.damreboot.pl` is connected
+and served with a valid certificate. The deploy signs in without a key (the organisation blocks JSON keys):
+
+1. In Google Cloud Shell run `reops/.scratch/firebase-keyless-setup.sh` with `PROJECT_ID="damreboot-circlewise"`,
+   `REPO="contact-manager"` and `EXTRA_ROLE="roles/firebaserules.admin"` (the deploy also publishes
+   `firestore.rules`). It creates the deploy service account (Firebase Hosting Admin, Firebase Rules Admin) and a
+   Workload Identity provider limited to this repository.
+2. GitHub environment `production`, three variables (none is a secret): `FIREBASE_PROJECT` = `damreboot-circlewise`,
+   `GCP_SERVICE_ACCOUNT` and `GCP_WORKLOAD_IDENTITY_PROVIDER` as the script prints them.
 
 For the optional sync (M6), in the same Firebase project:
 
-5. Build → **Authentication** → Get started → sign-in providers **Google** and **Email link (passwordless)**;
+3. Build → **Authentication** → Get started → sign-in providers **Google** and **Email link (passwordless)**;
    Settings → Authorized domains: add `contact-manager.damreboot.pl`.
-6. Build → **Firestore Database** → Create database (production mode, region `europe-central2`); the rules are deployed
+4. Build → **Firestore Database** → Create database (production mode, region `europe-central2`); the rules are deployed
    from the repository (`firestore.rules`) by every deploy.
-7. Project settings → General → **Your apps** → add a Web app; its `apiKey`, `appId` and `projectId` go to the
-   repository variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_PROJECT_ID`
-   ([deployment.md](deployment.md)). Google Cloud → APIs → Credentials: restrict that browser key to the
-   `contact-manager.damreboot.pl` referrer. Until these three are set the build has sync switched off.
+5. Project settings → General → **Your apps** → add a Web app; its `apiKey`, `appId`, `projectId` and `authDomain`
+   go to the repository variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_PROJECT_ID` and
+   `VITE_FIREBASE_AUTH_DOMAIN` ([deployment.md](deployment.md)); the build reads all four. `VITE_FIREBASE_AUTH_DOMAIN`
+   may stay empty: the app then uses its own address, where Firebase Hosting serves the sign-in helper. Google Cloud → APIs → Credentials: restrict that browser key to the
+   `contact-manager.damreboot.pl` referrer. Until the first three are set the build has sync switched off.
 
 Until this is done a release to `main` fails at the upload step and the weekly health check fails (both visibly);
 disable `Weekly` in Actions until the demo exists if the issue it opens is noise.
