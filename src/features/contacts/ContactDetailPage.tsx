@@ -82,7 +82,7 @@ export function ContactDetailPage() {
     : null;
 
   return (
-    <article className="grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <article className="grid max-w-[100rem] gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
       <div className="grid min-w-0 content-start gap-5">
         <Card>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
