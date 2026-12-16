@@ -49,8 +49,9 @@ export function ContactsPage() {
     [sections],
   );
 
-  const newButton = (
-    <ButtonLink to="/contacts/new" variant="primary">
+  /** Wide screens have "New contact" in the top bar; the page keeps its own on phones and when empty. */
+  const newButton = (className?: string) => (
+    <ButtonLink to="/contacts/new" variant="primary" className={className}>
       <Plus aria-hidden="true" className="size-4" />
       {t("contacts.new")}
     </ButtonLink>
@@ -75,7 +76,7 @@ export function ContactsPage() {
           <Trash2 aria-hidden="true" className="size-4" />
           {t("nav.trash")}
         </ButtonLink>
-        {contacts?.length ? newButton : null}
+        {contacts?.length ? newButton("md:hidden") : null}
       </PageHeader>
       {contacts === undefined ? null : contacts.length === 0 ? (
         <EmptyState
@@ -83,7 +84,7 @@ export function ContactsPage() {
           body={t("contacts.emptyBody")}
           icon={<BookUser className="size-7" />}
         >
-          {newButton}
+          {newButton()}
           <Button
             onClick={() => void import("@/db/sample").then((m) => m.addSampleContacts(region))}
           >
@@ -95,7 +96,7 @@ export function ContactsPage() {
         <div className="flex max-w-3xl gap-2 sm:gap-6">
           <div className="min-w-0 flex-1">
             {results ? null : <BirthdayWidget />}
-            <div className="relative mb-3">
+            <div className="relative mb-3 md:hidden">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"

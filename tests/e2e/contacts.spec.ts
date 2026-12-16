@@ -16,7 +16,7 @@ test("create, edit, favourite, delete and undo a contact", async ({ page, baseUR
 
   await addContact(page, "Ada", "Lovelace", "+48 600-100-200");
   // stored as E.164, shown in the national format of the default region (PL)
-  await expect(page.getByRole("link", { name: "600 100 200" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "600 100 200", exact: true })).toHaveAttribute(
     "href",
     "tel:+48600100200",
   );
@@ -67,7 +67,7 @@ test("sample contacts fill an A–Z list with favourites first", async ({ page }
     .getByRole("listitem")
     .getByRole("link", { name: "Claire Dubois" })
     .click();
-  await expect(page.getByRole("link", { name: "+33 6 12 34 56 78" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "+33 6 12 34 56 78", exact: true })).toBeVisible();
 });
 
 test("contacts can be added with the network off", async ({ page, context }) => {

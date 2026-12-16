@@ -189,7 +189,9 @@
     "call": "Call",
     "write": "Write",
     "details": "Contact details",
-    "side": "Relationship and sharing"
+    "side": "Relationship and sharing",
+    "privateNotes": "Private notes",
+    "sms": "Send a text"
   },
   "avatar": {
     "title": "Photo",
@@ -459,5 +461,9 @@
   },
   "rail": {
     "groups": "Groups"
+  },
+  "topbar": {
+    "searchPlaceholder": "Search {{count}} contacts by name, company or notes…",
+    "import": "Import vCard/CSV"
   }
 }

@@ -203,7 +203,9 @@
     "call": "Zadzwoń",
     "write": "Napisz",
     "details": "Dane kontaktu",
-    "side": "Relacja i udostępnianie"
+    "side": "Relacja i udostępnianie",
+    "privateNotes": "Prywatne notatki",
+    "sms": "Wyślij SMS"
   },
   "avatar": {
     "title": "Zdjęcie",
@@ -519,5 +521,9 @@
   },
   "rail": {
     "groups": "Grupy"
+  },
+  "topbar": {
+    "searchPlaceholder": "Szukaj po imieniu, firmie lub notatkach…",
+    "import": "Import vCard/CSV"
   }
 }

@@ -4,6 +4,7 @@ import {
   Globe,
   Mail,
   MapPin,
+  MessageSquare,
   Pencil,
   Phone,
   Star,
@@ -116,17 +117,47 @@ export function ContactDetailPage() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             {firstPhone ? (
-              <a href={telHref(firstPhone)} className={buttonClass("secondary")}>
-                <Phone aria-hidden="true" className="size-4" />
-                {t("detail.call")}
-              </a>
+              <span className="inline-flex items-center rounded-xl border border-line bg-sunken/50 pl-1">
+                <a
+                  href={telHref(firstPhone)}
+                  aria-label={`${t("detail.call")} ${formatPhone(firstPhone, region)}`}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 font-medium tabular-nums hover:text-accent"
+                >
+                  <Phone aria-hidden="true" className="size-4" />
+                  {formatPhone(firstPhone, region)}
+                </a>
+                <CopyButton
+                  value={firstPhone.e164 ?? firstPhone.raw}
+                  label={formatPhone(firstPhone, region)}
+                />
+              </span>
             ) : null}
             {firstEmail ? (
-              <a href={`mailto:${firstEmail.address}`} className={buttonClass("secondary")}>
-                <Mail aria-hidden="true" className="size-4" />
-                {t("detail.write")}
+              <span className="inline-flex min-w-0 items-center rounded-xl border border-line bg-sunken/50 pl-1">
+                <a
+                  href={`mailto:${firstEmail.address}`}
+                  aria-label={`${t("detail.write")} ${firstEmail.address}`}
+                  className="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-lg px-2.5 font-medium hover:text-accent"
+                >
+                  <Mail aria-hidden="true" className="size-4 shrink-0" />
+                  <span className="truncate">{firstEmail.address}</span>
+                </a>
+                <CopyButton value={firstEmail.address} label={firstEmail.address} />
+              </span>
+            ) : null}
+            {firstPhone ? (
+              <a
+                href={`sms:${firstPhone.e164 ?? firstPhone.raw}`}
+                aria-label={t("detail.sms")}
+                title={t("detail.sms")}
+                className={buttonClass("secondary", "px-3")}
+              >
+                <MessageSquare aria-hidden="true" className="size-4" />
               </a>
             ) : null}
+          </div>
+
+          <div className="mt-3 flex flex-wrap gap-2">
             <ButtonLink to={`/contacts/${contact.id}/edit`} variant="primary">
               <Pencil aria-hidden="true" className="size-4" />
               {t("contacts.edit")}
@@ -275,11 +306,6 @@ export function ContactDetailPage() {
               {birthday}
             </Item>
           ) : null}
-          {contact.notes ? (
-            <Item icon={<StickyNote />} label={t("editor.notes")}>
-              <p className="whitespace-pre-line">{contact.notes}</p>
-            </Item>
-          ) : null}
         </dl>
       </div>
 
@@ -307,6 +333,11 @@ export function ContactDetailPage() {
         ) : null}
         <ShareCard id={contact.id} name={name} updatedAt={contact.updatedAt} />
         <InsightsCard contact={contact} items={timeline ?? []} introducer={introducer} />
+        {contact.notes ? (
+          <Card id="notes" title={t("detail.privateNotes")} icon={<StickyNote />}>
+            <p className="whitespace-pre-line">{contact.notes}</p>
+          </Card>
+        ) : null}
       </aside>
 
       <InteractionDialog
