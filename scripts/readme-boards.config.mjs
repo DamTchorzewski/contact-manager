@@ -1,4 +1,4 @@
-// Boards for the README (see scripts/readme-boards.mjs): Circlewise palette, plum black with a peach accent.
+// Boards for the README (see scripts/readme-showcase.mjs): Circlewise palette, plum black with a peach accent.
 export default {
   name: "Circlewise",
   tagline: "An address book that lives in your browser and helps you keep in touch",
