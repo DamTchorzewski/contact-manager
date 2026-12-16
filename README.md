@@ -12,7 +12,7 @@ Groups, birthdays, a keep-in-touch ring and an interaction log, duplicate merge 
   <img alt="PWA offline" src="https://img.shields.io/badge/PWA-offline-8b6fd1?style=flat">
 </p>
 
-<p align="center"><img src="docs/images/boards/hero.png" alt="Circlewise on a laptop and a phone: a contact with a keep-in-touch ring, interaction log, QR code and insights, and the keep-in-touch list on the phone" width="100%"></p>
+<p align="center"><img src="docs/images/showcase.gif" alt="Circlewise on a laptop and a phone: a contact, the contact list, keep in touch, interactions, duplicates and birthdays" width="100%"></p>
 
 ## About
 
@@ -68,24 +68,6 @@ Checked on 2026-12-15 on the vendors' own pages (Google Contacts Help, Apple Sup
 | Hosting | Firebase Hosting (static), GitHub Actions                                   |
 
 Code, comments, commits and `docs/` are in English.
-
-## Screenshots
-
-<p align="center"><img src="docs/images/hero.gif" alt="Circlewise in 14 seconds: sample contacts, a search, a profile with its keep-in-touch ring and timeline, the keep-in-touch list and the interaction log" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/contacts.png" alt="The contact list with favourites, groups, the A–Z index and the birthdays card" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/keep-in-touch.png" alt="Keep in touch: four people with their cadence rings, the most overdue first" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/interactions.png" alt="The interaction log: meetings, calls and messages, newest first" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/duplicates.png" alt="Two contacts that may be one person, compared field by field before merging" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/birthdays.png" alt="Birthdays this month and later this year, with reminders" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/phones.png" alt="Circlewise on three phones: the contact list, a contact and keep in touch" width="100%"></p>
-
-All data in the images is invented sample data. Regenerate them with `pnpm readme:shots` and `pnpm readme:boards`.
 
 ## Quick start
 
@@ -182,7 +164,7 @@ See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md); issues labelled `good fi
 
 ---
 
-<p align="center"><a href="https://damreboot.pl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/company-dark.svg"><img src="docs/images/damreboot/company-light.svg" alt="damreboot.pl: company website" height="36"></picture></a><a href="https://www.linkedin.com/in/damian-tchorzewski-3b2388275/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/linkedin-dark.svg"><img src="docs/images/damreboot/linkedin-light.svg" alt="LinkedIn: let's connect" height="36"></picture></a><a href="mailto:damianchabracki@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/email-dark.svg"><img src="docs/images/damreboot/email-light.svg" alt="E-mail: write to me" height="36"></picture></a><a href="https://github.com/DamTchorzewski/contact-manager/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/release-dark.svg"><img src="docs/images/damreboot/release-light.svg" alt="MIT licence and the latest release" height="36"></picture></a></p>
+<p align="center"><a href="https://damreboot.pl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/company-dark.svg"><img src="docs/images/damreboot/company-light.svg" alt="damreboot.pl: company website" height="36"></picture></a><a href="https://www.linkedin.com/in/damian-tchorzewski-3b2388275/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/linkedin-dark.svg"><img src="docs/images/damreboot/linkedin-light.svg" alt="LinkedIn: let's connect" height="36"></picture></a><a href="mailto:damianchabracki@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/email-dark.svg"><img src="docs/images/damreboot/email-light.svg" alt="E-mail: write to me" height="36"></picture></a><a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/license-dark.svg"><img src="docs/images/damreboot/license-light.svg" alt="MIT License" height="36"></picture></a><a href="https://github.com/DamTchorzewski/contact-manager/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/version-dark.svg"><img src="docs/images/damreboot/version-light.svg" alt="Latest release v1.0.1" height="36"></picture></a></p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/engineered-dark.svg"><img src="docs/images/damreboot/engineered-light.svg" alt="" height="33" align="middle"></picture> Engineered by <b>Damian Chabracki</b> (DamReboot IT)
