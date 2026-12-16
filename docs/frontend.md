@@ -17,8 +17,11 @@ around a dot (`public/favicon.svg`; `node scripts/icons.mjs` renders the PNG ico
 
 ## Layout
 
-- Wide screens: a left rail (wordmark, sync state, navigation, groups as quick filters with counts, the next two
-  birthdays), content on the right; the contact detail has a side column (duplicate hint, vCard QR, insights).
+- Wide screens: a top bar across the window (wordmark, one search for every page focused with Ctrl K or ⌘K,
+  New contact, Import vCard/CSV, sync state), under it a left rail (navigation, groups as quick filters with
+  counts, the next two birthdays) and the content. The contacts page hides its own search and New contact there.
+- The contact detail: the first phone and e-mail as large chips with a copy button and a text button, then Edit,
+  Favourite and Delete; a side column with the duplicate hint, vCard QR, insights and the private notes.
 - Phones: a top bar with the wordmark and a bottom tab bar (Contacts, Keep in touch, Companies, Birthdays,
   Settings), clear of the safe area; the interaction log opens from Keep in touch.
 - One `<h1>` per page (`PageHeader`), a skip link to `#main`, focus rings in `--focus`.

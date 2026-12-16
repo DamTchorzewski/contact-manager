@@ -31,7 +31,7 @@ test("two contacts with one number are compared, merged without loss and the mer
   await expect(page.getByText("1 contact", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Anna Kowalska" }).click();
   await expect(page.getByText("Studio Lumen")).toBeVisible();
-  await expect(page.getByRole("link", { name: "anna@example.com" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "anna@example.com", exact: true })).toBeVisible();
   await expect(page.getByText(/Company: Lumen/)).toBeVisible();
 
   await page.goto("/duplicates");

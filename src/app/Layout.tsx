@@ -6,6 +6,7 @@ import { SyncIndicator } from "@/features/sync/SyncIndicator";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import { SidebarPanel } from "./SidebarPanel";
+import { TopBar } from "./TopBar";
 import { UpdatePrompt } from "./UpdatePrompt";
 
 /** `rail` links show on wide screens only; on phones the log opens from "Keep in touch". */
@@ -22,17 +23,18 @@ const links = [
 export function Layout() {
   const { t } = useTranslation();
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] md:grid-rows-[auto_1fr]">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {t("app.skip")}
       </a>
+      <TopBar>
+        <Wordmark />
+      </TopBar>
       <aside className="hidden border-r border-line bg-sunken/60 md:block">
-        <div className="sticky top-0 flex h-dvh flex-col gap-6 overflow-y-auto p-5">
-          <Wordmark />
-          <SyncIndicator className="w-fit" />
+        <div className="sticky top-[4.25rem] flex h-[calc(100dvh-4.25rem)] flex-col gap-6 overflow-y-auto p-5">
           <nav aria-label={t("app.nav")}>
             <ul className="flex flex-col gap-1">
               {links.map(({ to, key, Icon }) => (
@@ -59,7 +61,7 @@ export function Layout() {
         </div>
       </aside>
 
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-dvh flex-col md:min-h-0">
         <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3 md:hidden">
           <Wordmark />
           <SyncIndicator />
