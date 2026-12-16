@@ -16,7 +16,7 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 
 ## Launch checks
 
-- Hero GIF: `docs/images/hero.gif` (14 s, 800 px, 2.9 MB), recorded from the build with the invented sample data
+- README showcase: `docs/images/showcase.gif` (1600 px, laptop and phone), built by `pnpm readme:showcase` from the `pnpm readme:shots` screenshots with the invented sample data
   (Playwright video, converted by ffmpeg).
 - Secrets: gitleaks 8.30.1 scanned the full history of every branch on 2026-12-15: no leaks found.
 - Lighthouse: last measured with M7 (mobile 99–100); not measured again after M8.

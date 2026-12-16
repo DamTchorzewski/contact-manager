@@ -31,7 +31,7 @@
     "release:package": "node scripts/release-package.mjs",
     "prepare": "husky",
     "readme:shots": "node scripts/readme-shots.mjs",
-    "readme:boards": "node scripts/readme-boards.mjs"
+    "readme:showcase": "node scripts/readme-showcase.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
